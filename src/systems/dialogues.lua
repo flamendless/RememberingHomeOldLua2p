@@ -2,6 +2,10 @@ local DialogueHandlers = require("dialogue_handlers")
 
 local DialoguesSystem = Concord.system()
 
+local BG_PAD_X = 8
+local BG_PAD_BOTTOM = 8
+local BG_PAD_TOP = 8
+
 local function is_light_switch_dialogue_knot(dialogue_key)
 	return dialogue_key == Enums.dialogue_knot.__light_switch_on__
 		or dialogue_key == Enums.dialogue_knot.__light_switch_off__
@@ -14,7 +18,7 @@ local function build_dialogue_cfg(cam)
 	local _, _, _, h = cam:getWindow()
 	local barh = h * CAM_BAR_RATIO
 	local basey = wh - barh + 12
-	local offx = 32
+	local offx = 16
 
 	return {
 		textbox = {
@@ -75,6 +79,28 @@ function DialoguesSystem:setup_dialogue_ui(cam)
 		BloodBar({speed = 1, opacity = 0, enabled = true}),
 	}
 
+	self.dialogue_bg = DialogueSmear({
+		palette = "red",
+		speed = 0.72,
+		opacity = 0.61,
+		enabled = true,
+		fade_top = 0.01,
+		intensity = 2,
+		noise_intensity = 1,
+		min_shade = 0.09,
+		tint = 4,
+		shade_strength = 0.36,
+		highlight = 1.76,
+		shadow = 0.4,
+	})
+	self.bg_pad_x = BG_PAD_X
+	self.bg_pad_top = BG_PAD_TOP
+	self.bg_pad_bottom = BG_PAD_BOTTOM
+	if DEV then
+		self.debug_preview_smear = false
+		self.debug_show_smear_rect = false
+	end
+
 	self.ui = LoveInk.DialogueUI.new(self.cfg)
 	self.ui.on_choice_made = function(index)
 		self.current_content = self.dialogue:choose(index)
@@ -84,6 +110,39 @@ function DialoguesSystem:setup_dialogue_ui(cam)
 
 	if not self.e_simple_dialogue then
 		self.e_simple_dialogue = Concord.entity(self.world):give("id", "simple_dialogue")
+	end
+end
+
+function DialoguesSystem:dialogue_bg_rect()
+	local ww, wh = love.graphics.getDimensions()
+	local top_y = self.cfg and self.cfg.textbox.y or wh
+	if self.ui then
+		for _, component in ipairs(self.ui.components) do
+			if component.visible and (component.id == "textbox" or component.id == "choicelist") then
+				top_y = math.min(top_y, component.y)
+			end
+		end
+	end
+	local pad_x = self.bg_pad_x or BG_PAD_X
+	local pad_top = self.bg_pad_top or BG_PAD_TOP
+	local pad_bottom = self.bg_pad_bottom or BG_PAD_BOTTOM
+	top_y = top_y - pad_top
+	local h = wh - top_y - pad_bottom
+	if h <= 0 then
+		return pad_x, top_y, ww - pad_x * 2, 0
+	end
+	return pad_x, top_y, ww - pad_x * 2, h
+end
+
+function DialoguesSystem:draw_dialogue_smear()
+	if not self.dialogue_bg then return end
+	local x, y, w, h = self:dialogue_bg_rect()
+	if h <= 0 then return end
+	self.dialogue_bg:draw(x, y, w, h)
+	if DEV and self.debug_show_smear_rect then
+		love.graphics.setColor(0, 1, 0, 0.85)
+		love.graphics.rectangle("line", x, y, w, h)
+		love.graphics.setColor(1, 1, 1, 1)
 	end
 end
 
@@ -99,7 +158,6 @@ function DialoguesSystem:state_setup()
 
 	self.dialogue = LoveInk.Dialogue.new(data, Enums.dialogue_knot.start)
 	self.choices_history = {}
-	self.bars_shown_for_dialogue = false
 	self.await_interact_release = false
 	self.require_interact_release_before_use = false
 	self.dialogue_advance_pending = false
@@ -146,12 +204,6 @@ function DialoguesSystem:start_dialogue(e, e_other, override_dialogue_key)
 		end
 		self.dialogue_advance_pending = false
 
-		local cam = self.world:getSystem(ECS.get_system_class("camera"))
-		if cam and not cam.bars then
-			self.world:emit("display_bars")
-			self.bars_shown_for_dialogue = true
-		end
-
 		--TODO: Implement pause (b)
 		Log.debug("TODO: Implement pause (b)")
 		if e_other:has("dialogue_force_pause") then
@@ -190,11 +242,6 @@ function DialoguesSystem:check_if_fin()
 		self.current_content = nil
 		self.e_dialogue = nil
 		self.ui:showContent({ type = "end" })
-
-		if self.bars_shown_for_dialogue then
-			self.world:emit("hide_bars")
-			self.bars_shown_for_dialogue = false
-		end
 	end
 end
 
@@ -303,6 +350,12 @@ function DialoguesSystem:state_update(dt)
 		bb.data.opacity = hovered and 1.0 or 0
 		bb:update(dt)
 	end
+
+	local smear_active = self.dialogue_bg
+		and (self.current_content or (DEV and self.debug_preview_smear))
+	if smear_active then
+		self.dialogue_bg:update(dt)
+	end
 end
 
 function DialoguesSystem:state_draw()
@@ -310,6 +363,9 @@ end
 
 function DialoguesSystem:draw_ui()
 	if not self.dialogue then return end
+	if DEV and self.debug_preview_smear and not self.current_content then
+		self:draw_dialogue_smear()
+	end
 	if self.current_content and not self.dialogue:hasEnded() then
 		local f = love.graphics.getFont()
 		self:custom_dialogue_ui_draw()
@@ -322,13 +378,6 @@ function DialoguesSystem:custom_textbox_ui_draw(component)
 	assert:type(component, "table")
 	if not component.visible then return end
 	local fh = component.font:getHeight()
-
-	love.graphics.setColor(component.background_color)
-	love.graphics.rectangle("fill", component.x, component.y, component.width, component.height)
-
-	love.graphics.setColor(component.border_color)
-	love.graphics.rectangle("line", component.x, component.y, component.width, component.height)
-
 	local text_y = component.y + component.padding
 
 	love.graphics.setColor(component.text_color)
@@ -425,6 +474,7 @@ local mapping = {
 }
 
 function DialoguesSystem:custom_dialogue_ui_draw()
+	self:draw_dialogue_smear()
 	for _, component in ipairs(self.ui.components) do
 		local fn = mapping[component.id]
 		if DEV then
@@ -435,6 +485,15 @@ function DialoguesSystem:custom_dialogue_ui_draw()
 end
 
 if DEV then
+	local function sorted_story_knot_names(dialogue)
+		local names = {}
+		for knot_name in pairs(dialogue.story_data) do
+			names[#names + 1] = knot_name
+		end
+		table.sort(names)
+		return names
+	end
+
 	function DialoguesSystem:debug_update(dt)
 	assert:type(dt, "number")
 		if not self.debug_show then return end
@@ -454,15 +513,26 @@ if DEV then
 			self.ui:showContent(self.current_content)
 		end
 
-		--TODO: Maybe store knots in a map so that map[knot_name]count
-		Log.debug("TODO: Maybe store knots in a map so that map[knot_name]count")
 		Slab.Text("Dialogue:")
 		Slab.Indent()
 		if self.e_dialogue then
 			Slab.Text("Dialogue Entity ID: " .. self.e_dialogue:get("id").value)
 		end
-		Slab.Text("Current Knot: " .. self.dialogue:getCurrentKnot())
-		Slab.Text("Visit Count: " .. self.dialogue:getKnotVisitCount(self.dialogue:getCurrentKnot()))
+		if self.dialogue then
+			local current_knot = self.dialogue:getCurrentKnot()
+			Slab.Text("Current Knot: " .. current_knot)
+			if Slab.BeginTree("dialogues.knot_visits", { Label = "Knot visit counts" }) then
+				for _, knot_name in ipairs(sorted_story_knot_names(self.dialogue)) do
+					local count = self.dialogue:getKnotVisitCount(knot_name)
+					local line = knot_name .. ": " .. count
+					if knot_name == current_knot then
+						line = line .. " (current)"
+					end
+					Slab.Text(line)
+				end
+				Slab.EndTree()
+			end
+		end
 		Slab.Unindent()
 
 		local _ = Slab.CheckBox(self.ui:isTextComplete(), "Is Text Complete")
@@ -475,17 +545,61 @@ if DEV then
 			Slab.Unindent()
 		end
 
-		-- if self.blood_bar_mid then
-		-- 	Slab.Text("BloodBar Mid:")
-		-- 	Slab.Indent()
-		-- 	Slab.Text("X: " .. self.blood_bar_mid.x)
-		-- 	Slab.Text("Y: " .. self.blood_bar_mid.y)
-		-- 	Slab.Text("W: " .. self.blood_bar_mid.w)
-		-- 	Slab.Text("H: " .. self.blood_bar_mid.h)
-		-- 	Slab.Text("Opacity: " .. self.blood_bar_mid.instance.data.opacity)
-		-- 	Slab.Text("Tint: " .. self.blood_bar_mid.instance.data.tint)
-		-- 	Slab.Unindent()
-		-- end
+		if self.dialogue_bg then
+			Slab.Separator()
+			Slab.Text("Dialogue smear")
+			Slab.Indent()
+			local bg = self.dialogue_bg
+			local d = bg.data
+			local _
+			if Slab.CheckBox(self.debug_preview_smear, "Preview without dialogue") then
+				self.debug_preview_smear = not self.debug_preview_smear
+			end
+			if Slab.CheckBox(self.debug_show_smear_rect, "Show layout rect") then
+				self.debug_show_smear_rect = not self.debug_show_smear_rect
+			end
+			if Slab.CheckBox(bg.enabled, "Enabled") then
+				bg.enabled = not bg.enabled
+			end
+			if Slab.CheckBox(d.palette >= 0.5, "Black palette") then
+				if d.palette >= 0.5 then
+					d.palette = 0
+				else
+					d.palette = 1
+				end
+			end
+			d.opacity, _ = UIWrapper.edit_range("opacity", d.opacity, 0, 1, false)
+			d.speed, _ = UIWrapper.edit_range("speed", d.speed, 0, 4, false)
+			d.fade_top, _ = UIWrapper.edit_range("fade_top", d.fade_top, 0.01, 0.8, false)
+			d.intensity, _ = UIWrapper.edit_range("intensity", d.intensity, 0, 2, false)
+			d.noise_intensity, _ = UIWrapper.edit_range("noise_intensity", d.noise_intensity, 0, 1, false)
+			d.min_shade, _ = UIWrapper.edit_range("min_shade", d.min_shade, 0, 1, false)
+			d.tint, _ = UIWrapper.edit_range("tint", d.tint, 0.25, 4, false)
+			d.shade_strength, _ = UIWrapper.edit_range("shade_strength", d.shade_strength, 0, 1.5, false)
+			d.highlight, _ = UIWrapper.edit_range("highlight", d.highlight, 0, 3, false)
+			d.shadow, _ = UIWrapper.edit_range("shadow", d.shadow, 0, 2, false)
+			self.bg_pad_x, _ = UIWrapper.edit_range("pad_x", self.bg_pad_x, 0, 120, true)
+			self.bg_pad_top, _ = UIWrapper.edit_range("pad_top", self.bg_pad_top, 0, 120, true)
+			self.bg_pad_bottom, _ = UIWrapper.edit_range("pad_bottom", self.bg_pad_bottom, 0, 120, true)
+			Slab.Text("Time: " .. string.format("%.2f", d.time))
+			local x, y, w, h = self:dialogue_bg_rect()
+			Slab.Text(string.format("Rect: %.0f, %.0f  %.0fx%.0f", x, y, w, h))
+			if Slab.Button("Print smear") then
+				print("dialogue_smear opacity", d.opacity)
+				print("dialogue_smear speed", d.speed)
+				print("dialogue_smear fade_top", d.fade_top)
+				print("dialogue_smear intensity", d.intensity)
+				print("dialogue_smear noise_intensity", d.noise_intensity)
+				print("dialogue_smear min_shade", d.min_shade)
+				print("dialogue_smear tint", d.tint)
+				print("dialogue_smear shade_strength", d.shade_strength)
+				print("dialogue_smear highlight", d.highlight)
+				print("dialogue_smear shadow", d.shadow)
+				print("dialogue_smear palette", d.palette)
+				print("dialogue_smear pad", self.bg_pad_x, self.bg_pad_top, self.bg_pad_bottom)
+			end
+			Slab.Unindent()
+		end
 		Slab.EndWindow()
 	end
 end

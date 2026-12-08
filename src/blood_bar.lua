@@ -19,12 +19,17 @@ function BloodBar:new(opts)
 	else
 		self.enabled = false
 	end
+	local palette = 0
+	if opts.palette == "black" then
+		palette = 1
+	end
 	self.data = {
 		time = 0,
 		speed = opts.speed or 1,
 		opacity = opts.opacity or 1.0,
 		fade_width = opts.fade_width or 0.15,
 		tint = opts.tint or 1.0,
+		palette = palette,
 		direction = opts.direction or {1, 0},
 	}
 end
@@ -45,6 +50,7 @@ function BloodBar:draw(x, y, w, h)
 	self.shader:send("opacity", self.data.opacity)
 	self.shader:send("fade_width", self.data.fade_width)
 	self.shader:send("tint", self.data.tint)
+	self.shader:send("palette", self.data.palette)
 	self.shader:send("direction", self.data.direction)
 
 	local prev_shader = love.graphics.getShader()

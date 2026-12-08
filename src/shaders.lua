@@ -13,6 +13,7 @@ Shaders.paths = {
 	vignette_ex = "shaders/vignette_ex.glsl",
 	hand = "shaders/hand.glsl",
 	blood_bar = "shaders/blood_bar.glsl",
+	dialogue_smear = "shaders/dialogue_smear.glsl",
 	interactive_blood = "shaders/interactive_blood.glsl",
 
 	ngrading = true,

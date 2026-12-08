@@ -75,6 +75,7 @@ function love.load()
 		WindowMode,
 		Shaders,
 		BloodBar,
+		DialogueSmear,
 		LoadingScreen,
 		Info,
 		Save,

@@ -86,6 +86,7 @@ return {
 		"Generator",
 		"Helper",
 		"BloodBar",
+		"DialogueSmear",
 		"Image",
 		"Info",
 		"Inputs",
