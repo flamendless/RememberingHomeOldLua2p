@@ -122,6 +122,7 @@ function BillboardGlow:draw_billboard_glow(camera)
 		return
 	end
 
+	GameLayout.apply_camera(camera)
 	self:create_blocker_mask(camera)
 
 	local prev_blend = love.graphics.getBlendMode()

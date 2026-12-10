@@ -1,5 +1,15 @@
 local ShowKeys = Concord.system()
 
+local function screen_bottom_right(world)
+	local camera = world:getResource("camera")
+	if camera then
+		local wl, wt, ww, wh = camera:getWindow()
+		return wl + ww - 8, wt + wh - 8
+	end
+	local ww, wh = love.graphics.getDimensions()
+	return ww - 8, wh - 8
+end
+
 local function asm(e, key)
 	assert:entity(e)
 	assert:type(key, T_STR)
@@ -20,11 +30,11 @@ function ShowKeys:create_key_with_text(id, txt, key)
 	assert:type(txt, T_STR)
 	assert:type(key, T_STR)
 
-	local ww, wh = love.graphics.getDimensions()
+	local px, py = screen_bottom_right(self.world)
 	self.keys[id] = Concord.entity(self.world)
 		:assemble(asm, key)
 		:give("id", "key_" .. id)
-		:give("pos", ww - 8, wh - 8)
+		:give("pos", px, py)
 		:give("transform", 0, 1, 1, 0.5, 1)
 		:give("quad_transform", 0, 3, 3, 1, 1)
 		:give("color", { 1, 1, 1, 1 })
@@ -82,11 +92,18 @@ end
 function ShowKeys:show_skip()
 	self:destroy_skip_hand()
 
-	local ww, wh = love.graphics.getDimensions()
+	local camera = self.world:getResource("camera")
+	local wl, wt, ww, wh
+	if camera then
+		wl, wt, ww, wh = camera:getWindow()
+	else
+		wl, wt = 0, 0
+		ww, wh = love.graphics.getDimensions()
+	end
 	local hand_size = SKIP_HAND_TEX * SPLASH_HAND_SCALE
 	local half = hand_size / 2
-	local hx = ww - SPLASH_HAND_MARGIN - half
-	local hy = wh - SPLASH_HAND_MARGIN - half
+	local hx = wl + ww - SPLASH_HAND_MARGIN - half
+	local hy = wt + wh - SPLASH_HAND_MARGIN - half
 
 	self.skip_hand = Concord.entity(self.world):assemble(
 		Assemblages.HandDecal.create,
@@ -155,12 +172,12 @@ end
 
 function ShowKeys:create_dialogue_key()
 	if not Settings.current.show_keys then return end
-	local w, h = love.graphics.getDimensions()
+	local px, py = screen_bottom_right(self.world)
 	self.keys.dialogue = Concord.entity(self.world)
 		:assemble(asm, Inputs.rev_map[Enums.input.interact])
 		:give("id", "dialogue_proceed_key")
 		:give("key", "dialogue_proceed_key")
-		:give("pos", w - 8, h - 8)
+		:give("pos", px, py)
 		:give("quad_transform", 0, 2, 2, 0.5, 0.5)
 		-- :give("fake_pulse", 3, 3, 0.5)
 		:give("color", { 1, 1, 1, 1 })
@@ -169,12 +186,12 @@ end
 
 function ShowKeys:create_lighter_key()
 	if not Settings.current.show_keys then return end
-	local w, h = love.graphics.getDimensions()
+	local px, py = screen_bottom_right(self.world)
 	self.keys.lighter = Concord.entity(self.world)
 		:assemble(asm, Inputs.rev_map[Enums.input.lighter])
 		:give("id", "dialogue_lighter_key")
 		:give("key", "dialogue_lighter_key")
-		:give("pos", w - 8, h - 8)
+		:give("pos", px, py)
 		:give("quad_transform", 0, 2, 2, 0.5, 0.5)
 		-- :give("fake_pulse", 3, 3, 0.5)
 		:give("color", { 1, 1, 1, 1 })
@@ -183,12 +200,12 @@ end
 
 function ShowKeys:create_left_key()
 	if not Settings.current.show_keys then return end
-	local w, h = love.graphics.getDimensions()
+	local px, py = screen_bottom_right(self.world)
 	self.keys.left = Concord.entity(self.world)
 		:assemble(asm, Inputs.rev_map[Enums.input.left])
 		:give("id", "left_proceed_key")
 		:give("key", "left_proceed_key")
-		:give("pos", w - 8, h - 8)
+		:give("pos", px, py)
 		:give("quad_transform", 0, 2, 2, 0.5, 0.5)
 		:give("color", { 1, 1, 1, 1 })
 		:give("hidden")
@@ -196,12 +213,12 @@ end
 
 function ShowKeys:create_right_key()
 	if not Settings.current.show_keys then return end
-	local w, h = love.graphics.getDimensions()
+	local px, py = screen_bottom_right(self.world)
 	self.keys.right = Concord.entity(self.world)
 		:assemble(asm, Inputs.rev_map[Enums.input.right])
 		:give("id", "right_proceed_key")
 		:give("key", "right_proceed_key")
-		:give("pos", w - 8, h - 8)
+		:give("pos", px, py)
 		:give("quad_transform", 0, 2, 2, 0.5, 0.5)
 		:give("color", { 1, 1, 1, 1 })
 		:give("hidden")

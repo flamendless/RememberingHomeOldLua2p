@@ -117,12 +117,11 @@ function SceneBootstrap.setup_interior_camera(state_sys, state_id)
 	local doc = Data.RoomRegistry.get_by_state(state_id)
 	assert(doc and doc.kind == Enums.room_kind.interior, state_id)
 	local rw, h, mult = SceneBootstrap.bg_dimensions(doc)
-	local ww, wh = love.graphics.getDimensions()
 
-	state_sys.canvas = Canvas.create_main()
-	state_sys.scale = math.min(ww / (rw / mult), wh / h)
+	state_sys.canvas = Canvas.create_game_framebuffer()
+	state_sys.scale = GameLayout.fit_scale(rw / mult, h)
 	state_sys.camera = Gamera.new(0, 0, rw, h)
-	state_sys.camera:setWindow(0, 0, ww, wh)
+	GameLayout.apply_camera(state_sys.camera)
 	state_sys.id = doc.scene
 
 	local world = state_sys.world

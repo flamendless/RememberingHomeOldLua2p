@@ -81,8 +81,8 @@ function DeferredLighting:init(world)
 	self.groups = {}
 	self.mesh = self:create_mesh_point()
 	self.buffers = {
-		Canvas.create_main(),
-		Canvas.create_main(),
+		Canvas.create_game_framebuffer(),
+		Canvas.create_game_framebuffer(),
 	}
 
 	self.pool.onAdded = function(pool, e)
@@ -537,6 +537,7 @@ function DeferredLighting:update_light_rings(e)
 end
 
 function DeferredLighting:begin_deferred_lighting(camera, canvas)
+	GameLayout.apply_camera(camera)
 	camera:attach()
 	love.graphics.setCanvas(self.buffers[1].canvas, self.buffers[2].canvas)
 	love.graphics.clear()
@@ -581,7 +582,7 @@ function DeferredLighting:draw_lights()
 end
 
 function DeferredLighting:cull_and_draw_lights(camera)
-	local sw, sh = love.graphics.getDimensions()
+	local sw, sh = GameLayout.get_game_size()
 	local cx, cy = sw * 0.5, sh * 0.5
 	local cam_x, cam_y = camera:getPosition()
 	local cam_z = camera._z or 0

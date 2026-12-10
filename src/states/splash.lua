@@ -9,7 +9,7 @@ function Splash:init(world)
 end
 
 function Splash:state_setup()
-	self.canvas = Canvas.create_main()
+	self.canvas = Canvas.create_game_framebuffer()
 	--TODO: (Brandon) maybe add glitch effect to other sub-splash screens?
 	Log.debug("TODO: (Brandon) maybe add glitch effect to other sub-splash screens?")
 	self.world:emit("setup_post_process", {

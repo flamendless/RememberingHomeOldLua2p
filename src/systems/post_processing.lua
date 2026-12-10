@@ -3,8 +3,8 @@ local PostProcessing = Concord.system()
 function PostProcessing:init(world)
 	assert:world(world)
 	self.world = world
-	self.buffer1 = Canvas.create_main()
-	self.buffer2 = Canvas.create_main()
+	self.buffer1 = Canvas.create_game_framebuffer()
+	self.buffer2 = Canvas.create_game_framebuffer()
 	self.effects = {}
 end
 
@@ -81,7 +81,7 @@ function PostProcessing:apply_post_process(canvas)
 		end
 	end
 
-	self.buffer1:render_n()
+	GameLayout.present_canvas(self.buffer1)
 end
 
 function PostProcessing:debug_update(dt)

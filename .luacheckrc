@@ -9,6 +9,7 @@ return {
 		"love.math.setRandomSeed",
 
 		"DEV",
+		"EDITOR",
 		"TEST",
 		"TestHooks",
 		"TestRunner",
@@ -87,6 +88,7 @@ return {
 		"Config",
 		"Dialogues",
 		"DevTools",
+		"GameLayout",
 		"ErrorHandler",
 		"Fade",
 		"Generator",

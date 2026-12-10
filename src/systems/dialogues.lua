@@ -14,17 +14,16 @@ end
 local function build_dialogue_cfg(cam)
 	assert:type(cam, T_TAB)
 	local font = Resources.data.fonts.dialogue
-	local ww, wh = love.graphics.getDimensions()
-	local _, _, _, h = cam:getWindow()
-	local barh = h * CAM_BAR_RATIO
-	local basey = wh - barh + 12
-	local offx = 16
+	local wl, wt, ww, wh = cam:getWindow()
+	local barh = wh * CAM_BAR_RATIO
+	local basey = wt + wh - barh + 12
+	local offx = wl + 16
 
 	return {
 		textbox = {
 			x = offx,
 			y = basey,
-			width = ww - offx * 2,
+			width = ww - 32,
 			height = font:getHeight(),
 			typewriter_speed = 40,
 			font = font,
@@ -35,7 +34,7 @@ local function build_dialogue_cfg(cam)
 		choicelist = {
 			x = offx,
 			y = basey,
-			width = ww - offx * 2,
+			width = ww - 32,
 			button_height = font:getHeight(),
 			font = font,
 			padding = 48,
@@ -114,8 +113,15 @@ function DialoguesSystem:setup_dialogue_ui(cam)
 end
 
 function DialoguesSystem:dialogue_bg_rect()
-	local ww, wh = love.graphics.getDimensions()
-	local top_y = self.cfg and self.cfg.textbox.y or wh
+	local cam = self.world:getResource("camera")
+	local wl, wt, ww, wh
+	if cam then
+		wl, wt, ww, wh = cam:getWindow()
+	else
+		wl, wt = 0, 0
+		ww, wh = love.graphics.getDimensions()
+	end
+	local top_y = self.cfg and self.cfg.textbox.y or (wt + wh)
 	if self.ui then
 		for _, component in ipairs(self.ui.components) do
 			if component.visible and (component.id == "textbox" or component.id == "choicelist") then
@@ -127,11 +133,12 @@ function DialoguesSystem:dialogue_bg_rect()
 	local pad_top = self.bg_pad_top or BG_PAD_TOP
 	local pad_bottom = self.bg_pad_bottom or BG_PAD_BOTTOM
 	top_y = top_y - pad_top
-	local h = wh - top_y - pad_bottom
+	local bottom = wt + wh
+	local h = bottom - top_y - pad_bottom
 	if h <= 0 then
-		return pad_x, top_y, ww - pad_x * 2, 0
+		return wl + pad_x, top_y, ww - pad_x * 2, 0
 	end
-	return pad_x, top_y, ww - pad_x * 2, h
+	return wl + pad_x, top_y, ww - pad_x * 2, h
 end
 
 function DialoguesSystem:draw_dialogue_smear()

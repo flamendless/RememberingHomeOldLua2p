@@ -14,13 +14,13 @@ end
 
 function Intro:state_setup()
 	local w, h = Resources.data.images.intro:getDimensions()
-	local ww, wh = love.graphics.getDimensions()
-	local ww2 = ww * 2
+	local gw, gh = GameLayout.get_game_size()
+	local ww2 = gw * 2
 
-	self.canvas = Canvas.create_main()
-	self.scale = math.min(ww / w, wh / h)
+	self.canvas = Canvas.create_game_framebuffer()
+	self.scale = GameLayout.fit_scale(w, h)
 	self.camera = Gamera.new(0, 0, w, h)
-	self.camera:setWindow(0, 0, ww, wh)
+	GameLayout.apply_camera(self.camera)
 	Concord.entity(self.world):assemble(Assemblages.Common.camera, self.camera, self.scale, w, h)
 	Concord.entity(self.world):assemble(Assemblages.Common.bg, self.id)
 
@@ -105,7 +105,7 @@ function Intro:state_setup()
 		:give("intro_text")
 		:give("animation", Animation.new_single(Animation.get("splat"), true))
 
-	self.e_title_sheet = Concord.entity(self.world):assemble(Assemblages.Intro.sheet_title, ww, wh)
+	self.e_title_sheet = Concord.entity(self.world):assemble(Assemblages.Intro.sheet_title, gw, gh)
 
 	if Save.data.intro_done or true then
 		self.world:emit("show_skip")

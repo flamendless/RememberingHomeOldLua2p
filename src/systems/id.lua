@@ -93,7 +93,7 @@ if DEV then
 			return
 		end
 		local mx, my = love.mouse.getPosition()
-		mx, my = camera:toWorld(mx, my)
+		mx, my = GameLayout.camera_to_world(camera, mx, my)
 		local v = vec2(mx, my)
 		local r, g, b, a = love.graphics.getColor()
 		love.graphics.push()

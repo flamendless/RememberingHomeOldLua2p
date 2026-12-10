@@ -50,6 +50,13 @@ function Camera:update(dt)
 	end
 end
 
+function Camera:editor_viewport_changed()
+	if not GameLayout.active() or not self.main_camera then
+		return
+	end
+	GameLayout.apply_camera(self.main_camera)
+end
+
 function Camera:set_camera_transform(camera, t)
 	assert(Gamera.isCamera(camera), camera)
 	assert:type(t, T_TAB)

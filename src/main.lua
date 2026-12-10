@@ -71,6 +71,10 @@ function love.load()
 	love.math.setRandomSeed(TEST.mode and TEST.seed or love.timer.getTime())
 	love.graphics.setDefaultFilter("nearest", "nearest")
 
+	if GameLayout.active() then
+		GameLayout.init()
+	end
+
 	local modules = {
 		WindowMode,
 		Shaders,
@@ -190,6 +194,10 @@ function love.draw()
 		hang_watch("draw:loading ok")
 	end
 
+	if GameLayout.active() then
+		GameLayout.draw_border()
+	end
+
 	if DEV then
 		JPROF.push("dev draw")
 		hang_watch("draw:devtools")
@@ -230,6 +238,15 @@ function love.draw()
 	love.graphics.setColor(1, 1, 1, 1)
 
 	JPROF.pop("frame")
+end
+
+function love.resize(_w, _h)
+	if GameLayout.active() then
+		GameLayout.refresh()
+		if GameStates.is_ready and GameStates.world then
+			GameStates.world:emit("editor_viewport_changed")
+		end
+	end
 end
 
 function love.quit()

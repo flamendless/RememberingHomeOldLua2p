@@ -17,18 +17,18 @@ end
 function Outside:state_setup()
 	local bg_house = Data.BgAssets.get_image("bg_house", Data.BgAssets.get_use_gen(self.world))
 	local w, h = bg_house:getDimensions()
-	local ww, wh = love.graphics.getDimensions()
+	local gw, gh = GameLayout.get_game_size()
 
-	self.canvas = Canvas.create_main()
-	self.scale = math.min(ww / w, wh / h)
+	self.canvas = Canvas.create_game_framebuffer()
+	self.scale = GameLayout.fit_scale(w, h)
 
 	self.camera = Gamera.new(0, 0, w, h)
-	self.camera:setWindow(0, 0, ww, wh)
+	GameLayout.apply_camera(self.camera)
 	Concord.entity(self.world):assemble(Assemblages.Common.camera, self.camera, self.scale, w, h)
 
 	self.world:setResource("room_size", { width = w, height = h })
 	self.world:emit("setup_for_scene", w, h, { scene_id = self.id })
-	Concord.entity(self.world):assemble(Assemblages.Common.bg, "bg_sky", ww, wh)
+	Concord.entity(self.world):assemble(Assemblages.Common.bg, "bg_sky", gw, gh)
 
 	local _, _, cw, _ = self.camera:getVisible()
 	self.ps1 = ParticleSystems.RainOutside(Resources.data.images.rain_drop, 128, cw)
@@ -288,6 +288,7 @@ function Outside:state_draw()
 		love.graphics.pop()
 	end
 	self.world:emit("end_deferred_lighting")
+	GameLayout.apply_camera(self.camera)
 	love.graphics.setCanvas(self.canvas.canvas)
 	self.world:emit("draw_outside_tutorial_overlays", self.camera)
 	love.graphics.setCanvas()
@@ -296,6 +297,7 @@ function Outside:state_draw()
 	self.world:emit("draw_ui")
 
 	if self.overlay_flag then
+		GameLayout.apply_camera_screen(self.camera)
 		self.camera:attach()
 		local l, t, w, h = self.camera:getVisible()
 		love.graphics.setColor(self.overlay)

@@ -201,9 +201,19 @@ function run2p()
 	echo "Completed run.sh"
 }
 
+function get_git_tag()
+{
+	echo "--git=$(git rev-parse --verify HEAD)"
+}
+
 function run()
 {
-	love "$dir_source" --dev --git="$(git rev-parse --verify HEAD)"
+	love "$dir_source" --dev "$(get_git_tag)"
+}
+
+function dev()
+{
+	love "$dir_source" --dev --editor "$(get_git_tag)"
 }
 
 function gen_bg_assets()
@@ -216,7 +226,7 @@ function profile()
 {
 	data=prof
 	dir_output=output_dev
-	love "$dir_source" --dev --prof --git="$(git rev-parse --verify HEAD)" && prof_viewer
+	love "$dir_source" --dev --prof "$(get_git_tag)" && prof_viewer
 }
 
 function test()
@@ -282,7 +292,7 @@ function lovebuild() {
 
 if [ $# -eq 0 ]; then
 	echo "Must pass command:"
-	echo "  init, rebuild, clean, run, test"
+	echo "  init, rebuild, clean, run, dev, test"
 	echo "  gen_atlas, gen_bg_assets, copy_res, copy_modules, new_room, check"
 else
 	"$@"

@@ -51,6 +51,18 @@ function Canvas.init_canvases(canvases)
 	end
 end
 
+function Canvas.create_game_framebuffer()
+	local ww, wh = GameLayout.get_game_size()
+	local main_canvas_prop = {
+		width = ww,
+		height = wh,
+		x = 0,
+		y = 0,
+		scale = 1,
+	}
+	return Canvas(main_canvas_prop)
+end
+
 function Canvas.create_main(canvases)
 	canvases = canvases or {}
 	local ww, wh = love.graphics.getDimensions()

@@ -1,4 +1,5 @@
 DEV = false
+EDITOR = false
 PROF = false
 GEN_BG_ASSETS = false
 GIT_COMMIT = ""
@@ -33,15 +34,22 @@ for _, v in pairs(args) do
 		elseif arg[1] == "--gen-bg-assets" then
 			DEV = true
 			GEN_BG_ASSETS = true
+		elseif arg[1] == "--editor" then
+			EDITOR = true
 		end
 	end
 end
 
 if TEST.mode then
 	DEV = false
+	EDITOR = false
 	if TEST.scenario and GAME_SPEED_MULT == 1 then
 		GAME_SPEED_MULT = 20
 	end
+end
+
+if not DEV then
+	EDITOR = false
 end
 
 if not DEV and not TEST.mode then
@@ -59,6 +67,7 @@ if not DEV and not TEST.mode then
 end
 
 print("Running with DEV", DEV)
+print("             EDITOR", EDITOR)
 print("             COMMIT", GIT_COMMIT)
 if TEST.mode then
 	print("             TEST", TEST.scenario, "speed", GAME_SPEED_MULT)
@@ -89,13 +98,17 @@ function love.conf(t)
 		prefix = "[TEST] "
 	elseif DEV then
 		prefix = "[DEV] "
+		if EDITOR then
+			prefix = prefix .. "[EDITOR] "
+		end
 	end
 	if PROF then prefix = prefix .. "[PROF] " end
 
 	t.window.title = prefix .. "Remembering Home"
 	t.window.width = 1024
 	t.window.height = 640
-	t.window.resizable = false
+	t.window.resizable = EDITOR
+	t.window.fullscreen = false
 	t.window.icon = "res/icon.png"
 
 	t.identity = TEST.mode and "rememberinghome_test" or "rememberinghome"

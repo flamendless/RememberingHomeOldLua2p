@@ -534,7 +534,7 @@ function RoomMap.draw(graph, opts)
 		else
 			love.graphics.setColor(0.15, 0.15, 0.2, 0.95)
 		end
-		love.graphics.rectangle("fill", rect.x, rect.y, rect.w, rect.h, 4, 4)
+		love.graphics.rectangle(Enums.mode.fill, rect.x, rect.y, rect.w, rect.h, 4, 4)
 
 		if is_current then
 			love.graphics.setColor(0.5, 1, 0.6, 1)
@@ -546,7 +546,7 @@ function RoomMap.draw(graph, opts)
 			love.graphics.setColor(1, 1, 1, 0.9)
 			love.graphics.setLineWidth(2 / draw_zoom)
 		end
-		love.graphics.rectangle("line", rect.x, rect.y, rect.w, rect.h, 4, 4)
+		love.graphics.rectangle(Enums.mode.line, rect.x, rect.y, rect.w, rect.h, 4, 4)
 
 		local label = tostring(id)
 		local label_w = map_font:getWidth(label)

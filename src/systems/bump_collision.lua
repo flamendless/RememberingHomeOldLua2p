@@ -78,7 +78,7 @@ local function get_query_point(self)
 	local mx, my = love.mouse.getPosition()
 	local camera = self.world:getResource("camera")
 	if camera then
-		mx, my = camera:toWorld(mx, my)
+		mx, my = GameLayout.camera_to_world(camera, mx, my)
 	end
 	return mx, my
 end

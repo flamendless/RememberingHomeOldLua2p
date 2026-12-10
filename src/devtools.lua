@@ -169,7 +169,7 @@ local list = {
 local function rect_selector_world(mx, my)
 	local camera = DevTools.camera
 	if camera then
-		return camera:toWorld(mx, my)
+		return GameLayout.camera_to_world(camera, mx, my)
 	end
 	return mx, my
 end
@@ -394,7 +394,7 @@ function DevTools.draw()
 	if DevTools.cli.show then
 		local ww, wh = love.graphics.getDimensions()
 		love.graphics.setColor(0.2, 0.2, 0.2, 0.6)
-		love.graphics.rectangle("fill", 0, 0, ww, wh * 0.1)
+		love.graphics.rectangle(Enums.mode.fill, 0, 0, ww, wh * 0.1)
 
 		local temp_fnt = love.graphics.getFont()
 		love.graphics.setColor(1, 0, 0, 1)
@@ -435,6 +435,7 @@ function DevTools.draw()
 
 	love.graphics.setFont(font)
 	if DevTools.camera then
+		GameLayout.apply_camera_screen(DevTools.camera)
 		DevTools.camera:attach()
 	end
 
@@ -449,7 +450,7 @@ function DevTools.draw()
 		for _, e in ipairs(DevTools.debug_pos) do
 			local x, y, w, h = Helper.get_ltwh(e)
 			love.graphics.setColor(1, 0, 0, 0.5)
-			love.graphics.rectangle("line", x, y, w, h)
+			love.graphics.rectangle(Enums.mode.line, x, y, w, h)
 			love.graphics.setColor(1, 1, 1, 1)
 		end
 	end
@@ -457,9 +458,9 @@ function DevTools.draw()
 	if rect_selector.show then
 		for _, box in ipairs(rect_selector.boxes) do
 			love.graphics.setColor(0, 1, 0, 0.15)
-			love.graphics.rectangle("fill", box.x, box.y, box.w, box.h)
+			love.graphics.rectangle(Enums.mode.fill, box.x, box.y, box.w, box.h)
 			love.graphics.setColor(0, 1, 0, 1)
-			love.graphics.rectangle("line", box.x, box.y, box.w, box.h)
+			love.graphics.rectangle(Enums.mode.line, box.x, box.y, box.w, box.h)
 		end
 		if rect_selector.dragging then
 			local x, y, w, h = normalize_rect(
@@ -469,9 +470,9 @@ function DevTools.draw()
 				rect_selector.drag_end_y
 			)
 			love.graphics.setColor(0, 1, 1, 0.15)
-			love.graphics.rectangle("fill", x, y, w, h)
+			love.graphics.rectangle(Enums.mode.fill, x, y, w, h)
 			love.graphics.setColor(0, 1, 1, 1)
-			love.graphics.rectangle("line", x, y, w, h)
+			love.graphics.rectangle(Enums.mode.line, x, y, w, h)
 		end
 		love.graphics.setColor(1, 1, 1, 1)
 	end
@@ -623,7 +624,7 @@ function DevTools.draw_mouse()
 	local cx, cy = 0, 0
 	local camera = DevTools.camera
 	if camera then
-		cx, cy = camera:toWorld(mx, my)
+		cx, cy = GameLayout.camera_to_world(camera, mx, my)
 	end
 	local str_m = string.format("Mouse: (%d, %d)", mx, my)
 	local str_c = string.format("Camera: (%d, %d)", cx, cy)
@@ -1275,7 +1276,7 @@ function DevTools.draw_room_map()
 	local prev_line_width = love.graphics.getLineWidth()
 
 	love.graphics.setColor(0, 0, 0, 0.75)
-	love.graphics.rectangle("fill", 0, 0, ww, wh)
+	love.graphics.rectangle(Enums.mode.fill, 0, 0, ww, wh)
 
 	love.graphics.push()
 	love.graphics.translate(ww / 2 + room_map.pan_x, wh / 2 + room_map.pan_y)
@@ -1427,7 +1428,7 @@ function DevTools.draw_bg_asset_processor()
 	local pad = 16
 
 	love.graphics.setColor(0.12, 0.12, 0.14, 0.35)
-	love.graphics.rectangle("fill", preview_x, 0, preview_w + 8, wh)
+	love.graphics.rectangle(Enums.mode.fill, preview_x, 0, preview_w + 8, wh)
 	love.graphics.setColor(0.35, 0.35, 0.4, 0.6)
 	love.graphics.setLineWidth(1)
 	love.graphics.line(panel_w + 4, 0, panel_w + 4, wh)
@@ -1702,7 +1703,7 @@ function DevTools.mousepressed(mx, my, mb)
 		local camera = DevTools.camera
 		local world_x, world_y = mx, my
 		if camera then
-			world_x, world_y = camera:toWorld(mx, my)
+			world_x, world_y = GameLayout.camera_to_world(camera, mx, my)
 		end
 
 		local pos = designer.selected_e:get("pos")
@@ -1808,7 +1809,7 @@ function DevTools.mousemoved(mx, my, dx, dy)
 		local camera = DevTools.camera
 		local world_x, world_y = mx, my
 		if camera then
-			world_x, world_y = camera:toWorld(mx, my)
+			world_x, world_y = GameLayout.camera_to_world(camera, mx, my)
 		end
 
 		local pos = designer.selected_e:get("pos")
