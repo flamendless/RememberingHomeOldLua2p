@@ -65,7 +65,7 @@ local options = { "Play", "Settings", "About", "Exit" }
 local options_sub = { "Continue", "New Game" }
 
 local function color_to(color, target_color, dur)
-	assert:type(color, "table")
+	assert:type(color, T_TAB)
 	Flux.to(color.value, dur, {
 		[1] = target_color[1],
 		[2] = target_color[2],
@@ -211,7 +211,7 @@ function Menu:state_init()
 end
 
 function Menu:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.is_transition then
 		return
 	end
@@ -455,7 +455,7 @@ function Menu:show_main_menu()
 end
 
 function Menu:hide_main_menu(duration)
-	assert:type_or_nil(duration, "number")
+	assert:type_or_nil(duration, T_NUM)
 	for _, e in ipairs(self.pool_main_menu) do
 		e:give("target_color", Palette.get("white", 0), duration or duration_hide)
 			:give("lerp_on_finish_multi", { signal = "hide_entity", args = { e } }, { signal = "menu_unpause" })
@@ -479,7 +479,7 @@ function Menu:show_sub_menu()
 end
 
 function Menu:hide_sub_menu(duration)
-	assert:type_or_nil(duration, "number")
+	assert:type_or_nil(duration, T_NUM)
 	for _, e in ipairs(self.pool_sub_menu) do
 		e:give("target_color", Palette.get("white", 0), duration or duration_hide)
 			:give("lerp_on_finish", "hide_entity", 0, e)
@@ -634,7 +634,7 @@ function Menu:state_mousepressed(mx, my, mb)
 end
 
 function Menu:open_url(str)
-	assert:type(str, "string")
+	assert:type(str, T_STR)
 	love.system.openURL(str)
 end
 

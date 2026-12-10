@@ -98,7 +98,7 @@ state_systems[G.Outside] = {
 	"post_processing",
 	"randomize_uv",
 	"timeline",
-	"behavior_tree",
+	-- "behavior_tree",
 	"enemy_controller",
 	"path",
 	"fireflies",
@@ -511,6 +511,27 @@ function ECS.load_systems(id, world, prev_id)
 	world:addSystem(main_sys)
 end
 
+function ECS.system_active_in_state(state_id, system_name)
+	assert:type(state_id, T_STR)
+	assert:type(system_name, T_STR)
+	if system_name == "id" or system_name == "log" then
+		return true
+	end
+	if string.lower(state_id) == system_name then
+		return true
+	end
+	local list = state_systems[state_id]
+	if not list then
+		return false
+	end
+	for _, v in ipairs(list) do
+		if v == system_name then
+			return true
+		end
+	end
+	return false
+end
+
 function ECS.get_system_class(id)
 	assert:type(id, T_STR)
 	local l_id = string.lower(id)
@@ -523,6 +544,19 @@ function ECS.get_state_class(id)
 	local l_id = string.lower(id)
 	assert(states[l_id], "state " .. id .. " not found")
 	return states[l_id]
+end
+
+if DEV then
+	function ECS.debug_system_names()
+		local names = {}
+		for name, class in pairs(systems) do
+			if class.debug_update or class.debug_draw then
+				names[#names + 1] = name
+			end
+		end
+		table.sort(names)
+		return names
+	end
 end
 
 return ECS

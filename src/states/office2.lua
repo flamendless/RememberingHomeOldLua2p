@@ -55,7 +55,7 @@ function Office2:state_init()
 end
 
 function Office2:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	self.world:emit("preupdate", dt)
 	self.world:emit("update", dt)
 end

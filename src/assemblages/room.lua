@@ -1,7 +1,7 @@
 local Room = {}
 
 function Room.ground(e, w, h, opt)
-	assert:type_or_nil(opt, "table")
+	assert:type_or_nil(opt, T_TAB)
 	assert(opt and opt.room_id, "room_id required")
 
 	local b = Data.Rooms.get_bounds(opt.room_id)
@@ -18,7 +18,7 @@ function Room.ground(e, w, h, opt)
 end
 
 function Room.left_bound(e, w, h, opt)
-	assert:type_or_nil(opt, "table")
+	assert:type_or_nil(opt, T_TAB)
 	assert(opt and opt.room_id, "room_id required")
 
 	local b = Data.Rooms.get_bounds(opt.room_id)
@@ -33,7 +33,7 @@ function Room.left_bound(e, w, h, opt)
 end
 
 function Room.right_bound(e, w, h, opt)
-	assert:type_or_nil(opt, "table")
+	assert:type_or_nil(opt, T_TAB)
 	assert(opt and opt.room_id, "room_id required")
 
 	local s = Data.Rooms.right_width(opt.room_id, opt)

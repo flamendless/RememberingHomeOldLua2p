@@ -228,7 +228,7 @@ function Intro:state_init()
 end
 
 function Intro:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	self.world:emit("preupdate", dt)
 
 	if DEV and Inputs.pressed(Enums.input.play) then
@@ -272,7 +272,7 @@ function Intro:ev_draw_ex()
 end
 
 function Intro:state_keypressed(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	if key == "space" then
 		self.world:emit("start_trees")
 	end
@@ -301,7 +301,7 @@ function Intro:car_reflection_flicker()
 end
 
 function Intro:update_rain(amount)
-	assert:type(amount, "number")
+	assert:type(amount, T_NUM)
 	self.is_raining = true
 	self.world:emit("set_particle_system", "PSRainIntro", "setEmissionRate", amount)
 end

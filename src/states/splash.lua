@@ -129,8 +129,8 @@ end
 
 local c = { none = 0.7, reset = 0.25, glitch = 0.05 }
 function Splash:do_glitch(time, delay)
-	assert:type(time, "number")
-	assert:type_or_nil(delay, "number")
+	assert:type(time, T_NUM)
+	assert:type_or_nil(delay, T_NUM)
 	GameStates.after(delay or 0, function()
 		Timer.during(time, function()
 			local res = Lume.weightedchoice(c)
@@ -146,7 +146,7 @@ function Splash:do_glitch(time, delay)
 end
 
 function Splash:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.timer_skip then
 		self.timer_skip:update(dt)
 	end

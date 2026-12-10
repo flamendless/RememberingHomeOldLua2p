@@ -1,8 +1,8 @@
 local BgAssets = {}
 
 local function make_entry(key, label, rel_path, light_defaults, container)
-	assert:type(key, "string")
-	assert:type(label, "string")
+	assert:type(key, T_STR)
+	assert:type(label, T_STR)
 	return {
 		key = key,
 		label = label,
@@ -38,7 +38,7 @@ for _, entry in ipairs(BgAssets.list) do
 end
 
 function BgAssets.is_bg_key(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	if BgAssets.keys[id] then
 		return true
 	end
@@ -47,7 +47,7 @@ function BgAssets.is_bg_key(id)
 end
 
 function BgAssets.base_key(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	if BgAssets.keys[id] then
 		return id
 	end
@@ -71,7 +71,7 @@ function BgAssets.get_use_gen(world)
 end
 
 function BgAssets.get_resource_id(key, use_gen)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	assert(BgAssets.keys[key], key .. " is not a bg asset key")
 	if use_gen == nil then
 		use_gen = true
@@ -83,7 +83,7 @@ function BgAssets.get_resource_id(key, use_gen)
 end
 
 function BgAssets.get_image(key, use_gen)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	assert(BgAssets.keys[key], key .. " is not a bg asset key")
 	if use_gen == nil then
 		use_gen = true

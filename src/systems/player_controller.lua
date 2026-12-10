@@ -634,11 +634,11 @@ end
 
 if DEV then
 	local function view_number(id, value, sameline)
-	assert:type(id, T_STR)
-	assert:type(value, T_BOO)
+		assert:type(id, T_STR)
+		assert:type(value, T_NUM)
 		Slab.Text(id)
 		Slab.SameLine()
-		Slab.Input(id, { Text = value, ReadOnly = true, NumbersOnly = true })
+		Slab.Input(id, { Text = tostring(value), ReadOnly = true, NumbersOnly = true })
 		if sameline then
 			Slab.SameLine()
 		end

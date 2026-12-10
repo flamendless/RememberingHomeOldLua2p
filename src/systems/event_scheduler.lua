@@ -35,7 +35,7 @@ function EventScheduler:clear_state()
 end
 
 function EventScheduler:sequence_done(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	if not Save.data.events then
 		Save.data.events = {}
 	end
@@ -65,7 +65,7 @@ function EventScheduler:start_sequence(seq)
 end
 
 function EventScheduler:setup_events(scene_id)
-	assert:type(scene_id, "string")
+	assert:type(scene_id, T_STR)
 	self:clear_state()
 	self.scene_id = scene_id
 
@@ -139,10 +139,10 @@ function EventScheduler:fire_event(def)
 	elseif event_type == Enums.event.sound then
 		self.world:emit("play_event_sound", opts)
 	elseif event_type == Enums.event.dust_ceiling then
-		assert:type(opts.key, "string")
+		assert:type(opts.key, T_STR)
 		self.world:emit("trigger_dust_burst", Enums.dust_kind.emitter, opts.key)
 	elseif event_type == Enums.event.dust_foot then
-		assert:type(opts.key, "string")
+		assert:type(opts.key, T_STR)
 		self.world:emit("trigger_dust_burst", Enums.dust_kind.foot, opts.key)
 	elseif event_type == Enums.event.light_wind_pass then
 		self.world:emit("wind_pass_lights", opts)
@@ -150,7 +150,7 @@ function EventScheduler:fire_event(def)
 end
 
 function EventScheduler:update_ambient(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local ambient = self.config and self.config.ambient
 	if not ambient or not ambient.enabled or not ambient.events then
 		return
@@ -171,7 +171,7 @@ function EventScheduler:update_ambient(dt)
 end
 
 function EventScheduler:update_sequence(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.sequence then
 		return
 	end
@@ -201,7 +201,7 @@ function EventScheduler:update_sequence(dt)
 end
 
 function EventScheduler:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.config then
 		return
 	end
@@ -226,7 +226,7 @@ if DEV then
 	}
 
 	function EventScheduler:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

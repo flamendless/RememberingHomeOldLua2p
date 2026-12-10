@@ -25,7 +25,7 @@ function Room:apply_bg_gen()
 end
 
 function Room:set_bg_gen(use_gen)
-	assert:type(use_gen, "boolean")
+	assert:type(use_gen, T_BOO)
 	self.use_gen = use_gen
 	self:apply_bg_gen()
 	Log.info("BG assets use_gen:", self.use_gen)
@@ -36,7 +36,7 @@ function Room:toggle_bg_gen()
 end
 
 function Room:parse_room_items(res)
-	assert:type(res, "string")
+	assert:type(res, T_STR)
 	self.current_res = res
 	self.world:setResource("scene_id", res)
 
@@ -73,19 +73,19 @@ function Room:parse_room_items(res)
 end
 
 local function apply_interact_box(e, pos_x, pos_y, interact_box)
-	assert:type(interact_box.x, "number")
-	assert:type(interact_box.y, "number")
-	assert:type(interact_box.w, "number")
-	assert:type(interact_box.h, "number")
+	assert:type(interact_box.x, T_NUM)
+	assert:type(interact_box.y, T_NUM)
+	assert:type(interact_box.w, T_NUM)
+	assert:type(interact_box.h, T_NUM)
 	e:give("collider", interact_box.w, interact_box.h, Enums.bump_filter.cross)
 	e:give("collider_offset", interact_box.x - pos_x, interact_box.y - pos_y)
 end
 
 function Room:create_room_item(frames, spr_res, t, g_id)
-	assert:type(frames, "table")
-	assert:type(spr_res, "string")
-	assert:type(t, "table")
-	assert:type_or_nil(g_id, "string")
+	assert:type(frames, T_TAB)
+	assert:type(spr_res, T_STR)
+	assert:type(t, T_TAB)
+	assert:type_or_nil(g_id, T_STR)
 
 	local id = g_id or t.id
 	local item = frames[id]
@@ -105,7 +105,7 @@ function Room:create_room_item(frames, spr_res, t, g_id)
 
 	local e = Concord.entity(self.world):give("id", t.name or id)
 	if t.key then
-		assert:type(t.key, "string")
+		assert:type(t.key, T_STR)
 		e:give("key", t.key)
 	end
 	e:give("sprite", spr_res)
@@ -128,11 +128,11 @@ function Room:create_room_item(frames, spr_res, t, g_id)
 			e:give("interactive")
 		end
 		if t.dialogue_key then
-			assert:type(t.dialogue_key, "string")
+			assert:type(t.dialogue_key, T_STR)
 			e:give("dialogue_key", t.dialogue_key)
 			-- e:give("dialogue_meta", unpack(t.dialogue))
 			if t.dialogue_force_pause then
-				assert:type(t.dialogue_force_pause, "table")
+				assert:type(t.dialogue_force_pause, T_TAB)
 				e:give("dialogue_force_pause", t.dialogue_force_pause)
 			end
 		end
@@ -158,10 +158,10 @@ function Room:create_room_item(frames, spr_res, t, g_id)
 end
 
 function Room:create_grouped_items(group, group_t, frames, list)
-	assert:type(group, "table")
-	assert:type(group_t, "table")
-	assert:type(frames, "table")
-	assert:type(list, "table")
+	assert:type(group, T_TAB)
+	assert:type(group_t, T_TAB)
+	assert:type(frames, T_TAB)
+	assert:type(list, T_TAB)
 
 	for id, t in pairs(group) do
 		local x, y = math.huge, math.huge
@@ -200,7 +200,7 @@ function Room:create_grouped_items(group, group_t, frames, list)
 end
 
 function Room:create_room_bounds(w, h, opt)
-	assert:type_or_nil(opt, "table")
+	assert:type_or_nil(opt, T_TAB)
 
 	for _, v in pairs(Assemblages.Room) do
 		Concord.entity(self.world):assemble(v, w, h, opt)

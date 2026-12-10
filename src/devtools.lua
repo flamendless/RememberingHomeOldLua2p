@@ -870,20 +870,40 @@ function DevTools.draw_debug_list()
 		Title = debug_list.title,
 		IsOpen = debug_list.show,
 	})
-	Slab.BeginLayout("layout_debug", { Columns = 2 })
-	local states = GameStates.world:getSystems()
-	local i = 1
 	local slab_disabled = DevTools.slab_warmup > 0
-	for _, v in ipairs(states) do
-		if v.debug_update or v.debug_draw then
-			local title = v.debug_title or "?"
-			dev_hang_enter("debug list:" .. title)
-			Slab.SetLayoutColumn(i)
-			local shown = v.debug_show == true
-			if Slab.CheckBox(shown, title, {
-				Id = "devtools.debug_sys." .. title,
-				Disabled = slab_disabled,
-			}) then
+	local state_id = GameStates.current_id
+	local world = GameStates.world
+	local active_names = {}
+	local inactive_names = {}
+	for _, name in ipairs(ECS.debug_system_names()) do
+		if ECS.system_active_in_state(state_id, name) then
+			active_names[#active_names + 1] = name
+		else
+			inactive_names[#inactive_names + 1] = name
+		end
+	end
+
+	local col = 1
+	local function draw_debug_sys(name, togglable)
+		local sys_class = ECS.get_system_class(name)
+		local v = world:hasSystem(sys_class) and world:getSystem(sys_class)
+		local title = (v and v.debug_title) or name
+		dev_hang_enter("debug list:" .. title)
+		Slab.SetLayoutColumn(col)
+		local shown
+		if v then
+			shown = v.debug_show == true
+		elseif DevTools.flags[name] ~= nil then
+			shown = DevTools.flags[name] == true
+		else
+			shown = false
+		end
+		local id_suffix = togglable and title or ("inactive." .. name)
+		if Slab.CheckBox(shown, title, {
+			Id = "devtools.debug_sys." .. id_suffix,
+			Disabled = slab_disabled or not togglable,
+		}) then
+			if togglable and v then
 				if v.debug_on_toggle then
 					v:debug_on_toggle(title)
 				else
@@ -893,14 +913,32 @@ function DevTools.draw_debug_list()
 					DevTools.flags[title] = v.debug_show == true
 				end
 			end
-			dev_hang_leave("debug list:" .. title)
-			i = i + 1
-			if i > 2 then
-				i = 1
-			end
+		end
+		dev_hang_leave("debug list:" .. title)
+		col = col + 1
+		if col > 2 then
+			col = 1
 		end
 	end
+
+	Slab.BeginLayout("layout_debug", { Columns = 2 })
+	for _, name in ipairs(active_names) do
+		draw_debug_sys(name, true)
+	end
 	Slab.EndLayout()
+
+	if #inactive_names > 0 then
+		local label = string.format("Not in state (%d)", #inactive_names)
+		if Slab.BeginTree("devtools.debug_inactive", { Label = label }) then
+			col = 1
+			Slab.BeginLayout("layout_debug_inactive", { Columns = 2 })
+			for _, name in ipairs(inactive_names) do
+				draw_debug_sys(name, false)
+			end
+			Slab.EndLayout()
+			Slab.EndTree()
+		end
+	end
 	Slab.EndWindow()
 end
 

@@ -11,7 +11,7 @@ function Flies:generate_flies(n, start_p, min_dist, motion)
 	assert(type(n) == "number" and n > 0, n)
 	assert(start_p:type() == "vec2", start_p)
 	assert(type(min_dist) == "number" and min_dist > 0, min_dist)
-	assert:type(motion, "table")
+	assert:type(motion, T_TAB)
 
 	local sx, sy = start_p:unpack()
 
@@ -34,8 +34,8 @@ function Flies:generate_flies(n, start_p, min_dist, motion)
 end
 
 function Flies:generate_flies_for_room_lights(room_id, motion)
-	assert:type(room_id, "string")
-	assert:type(motion, "table")
+	assert:type(room_id, T_STR)
+	assert:type(motion, T_TAB)
 
 	local d = Data.Lights[room_id]
 	for i, lp in ipairs(d.pl.pos) do
@@ -61,7 +61,7 @@ function Flies:generate_flies_for_room_lights(room_id, motion)
 end
 
 function Flies:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local pos = e:get("pos")
 		local ref = e:get("ref_pos_vec2").value
@@ -113,7 +113,7 @@ function Flies:update(dt)
 end
 
 function Flies:set_flies_visibility(bool)
-	assert:type(bool, "boolean")
+	assert:type(bool, T_BOO)
 
 	if #self.pool == 0 then
 		Log.warn("pool is 0")

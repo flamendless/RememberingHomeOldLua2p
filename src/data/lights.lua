@@ -134,9 +134,9 @@ Lights[Enums.game_state.Office2] = {
 }
 
 function Lights.get_light_y(room_id, group_key, index)
-	assert:type(room_id, "string")
-	assert:type(group_key, "string")
-	assert:type(index, "number")
+	assert:type(room_id, T_STR)
+	assert:type(group_key, T_STR)
+	assert:type(index, T_NUM)
 	local room = Lights[room_id]
 	local group = room[group_key]
 	local pos = group.pos[index]

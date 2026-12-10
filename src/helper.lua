@@ -1,20 +1,20 @@
 local Helper = {}
 
 function Helper.check_point_rect(px, py, x, y, w, h)
-	assert:type(px, "number")
-	assert:type(py, "number")
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(px, T_NUM)
+	assert:type(py, T_NUM)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	return px > x and px < x + w and py > y and py < y + h
 end
 
 function Helper.horizontal_rect_gap(ax, aw, bx, bw)
-	assert:type(ax, "number")
-	assert:type(aw, "number")
-	assert:type(bx, "number")
-	assert:type(bw, "number")
+	assert:type(ax, T_NUM)
+	assert:type(aw, T_NUM)
+	assert:type(bx, T_NUM)
+	assert:type(bw, T_NUM)
 	if ax + aw < bx then
 		return bx - (ax + aw)
 	end
@@ -25,23 +25,23 @@ function Helper.horizontal_rect_gap(ax, aw, bx, bw)
 end
 
 function Helper.interact_range_margin(aw, _, bw, _, reach_scale)
-	assert:type(aw, "number")
-	assert:type(bw, "number")
-	assert:type_or_nil(reach_scale, "number")
+	assert:type(aw, T_NUM)
+	assert:type(bw, T_NUM)
+	assert:type_or_nil(reach_scale, T_NUM)
 	reach_scale = reach_scale or 0.58
 	return math.max(2, math.min(aw, bw) * reach_scale * 0.5)
 end
 
 function Helper.is_in_interact_range(ax, ay, aw, ah, bx, by, bw, bh, reach_scale)
-	assert:type(ax, "number")
-	assert:type(ay, "number")
-	assert:type(aw, "number")
-	assert:type(ah, "number")
-	assert:type(bx, "number")
-	assert:type(by, "number")
-	assert:type(bw, "number")
-	assert:type(bh, "number")
-	assert:type_or_nil(reach_scale, "number")
+	assert:type(ax, T_NUM)
+	assert:type(ay, T_NUM)
+	assert:type(aw, T_NUM)
+	assert:type(ah, T_NUM)
+	assert:type(bx, T_NUM)
+	assert:type(by, T_NUM)
+	assert:type(bw, T_NUM)
+	assert:type(bh, T_NUM)
+	assert:type_or_nil(reach_scale, T_NUM)
 	if ay >= by + bh or ay + ah <= by then
 		return false
 	end
@@ -255,15 +255,15 @@ function Helper.can_proceed_interact(e_player, e_target)
 end
 
 function Helper.get_fly_ref_xy(room_id, group_key, index)
-	assert:type(room_id, "string")
-	assert:type(group_key, "string")
-	assert:type(index, "number")
+	assert:type(room_id, T_STR)
+	assert:type(group_key, T_STR)
+	assert:type(index, T_NUM)
 
 	local pos = Data.Lights[room_id][group_key].pos[index]
 	local x = pos.x
 	local y = Data.Lights.get_light_y(room_id, group_key, index)
 	if pos.bulb_quad_h then
-		assert:type(pos.y, "number")
+		assert:type(pos.y, T_NUM)
 		y = pos.y + pos.bulb_quad_h - 8
 	end
 	if pos.bulb_quad_w then

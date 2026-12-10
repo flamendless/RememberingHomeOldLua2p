@@ -268,7 +268,7 @@ function Outside:state_init()
 end
 
 function Outside:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	self.world:emit("preupdate", dt)
 
 	if DEV and Inputs.pressed(Enums.input.play) then
@@ -366,7 +366,7 @@ local function restore_car_light_diffuses(world, pool)
 end
 
 function Outside:start_car_headlight_flicker(on_after, opts)
-	assert:type_or_nil(on_after, "function")
+	assert:type_or_nil(on_after, T_FUN)
 	opts = opts or {}
 	self.car_flicker_on_after = on_after
 	self.car_flicker_end_on = opts.end_on == true
@@ -409,7 +409,7 @@ end
 
 function Outside:get_flashlight(e, dialogues_t)
 	assert((e.__isEntity and e:has("dialogue_meta")), e)
-	assert:type(dialogues_t, "table")
+	assert:type(dialogues_t, T_TAB)
 	local has_flashlight = Items.has(Enums.item_id.flashlight)
 	if not has_flashlight then
 		Items.add(Enums.item_id.flashlight)
@@ -441,7 +441,7 @@ function Outside:toggle_car_power(ent)
 end
 
 function Outside:toggle_car_power_after(ent, flag)
-	assert:type(flag, "string")
+	assert:type(flag, T_STR)
 	for _, e in ipairs(self.pool_car_lights) do
 		if flag then
 			e:remove("light_disabled")
