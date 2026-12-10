@@ -9,7 +9,7 @@ function PostProcessing:init(world)
 end
 
 function PostProcessing:setup_post_process(t)
-	assert((type(t) == "table" and #t > 0), t)
+	assert((type(t) == T_TAB and #t > 0), t)
 	local t_names = functional.map(t, function(v)
 		return v:type()
 	end)

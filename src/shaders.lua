@@ -34,7 +34,7 @@ function Shaders.init()
 	local is_mobile = false
 	Log.debug("Validating shaders... GL ES:", is_mobile)
 	for k, path in pairs(Shaders.paths) do
-		if type(path) == "string" and not stringx.starts_with(k, "ngrading_") then
+		if type(path) == T_STR and not stringx.starts_with(k, "ngrading_") then
 			Log.debug("checking:", path)
 			local status, message = love.graphics.validateShader(is_mobile, path)
 			assert(status, path .. "- error with validateShader: " .. (message or ""))

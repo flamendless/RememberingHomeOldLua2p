@@ -63,8 +63,8 @@ function RandomizeUV:reset_uv()
 end
 
 function RandomizeUV:multi_randomize_uv(dur, chance)
-	assert((type(dur) == "number" and dur > 0), dur)
-	assert((type(chance) == "number" and chance > 0), chance)
+	assert((type(dur) == T_NUM and dur > 0), dur)
+	assert((type(chance) == T_NUM and chance > 0), chance)
 	Timer.during(dur, function()
 		local r = love.math.random()
 		if r <= chance then

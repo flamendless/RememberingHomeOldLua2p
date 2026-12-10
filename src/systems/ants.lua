@@ -55,7 +55,7 @@ function Ants:init(world)
 end
 
 function Ants:generate_ants(n, start_p, end_p, path_repeat, ms, opts)
-	assert(type(n) == "number" and n > 0, n)
+	assert(type(n) == T_NUM and n > 0, n)
 	assert(start_p:type() == "vec2", start_p)
 	assert(end_p:type() == "vec2", end_p)
 	assert:type(path_repeat, T_BOO)
@@ -97,16 +97,19 @@ function Ants:generate_ants(n, start_p, end_p, path_repeat, ms, opts)
 		end
 
 		if opts then
+			local layout_only = {
+				ant_id_prefix = true,
+				path_segment_count = true,
+				path_sway = true,
+				uniform_path_speed = true,
+			}
 			for k, v in pairs(opts) do
-				if k == "ant_id_prefix"
-					or k == "path_segment_count"
-					or k == "path_sway"
-					or k == "uniform_path_speed" then
-					-- generate_ants layout flags only
-				elseif type(v) == "table" then
-					e:give(k, unpack(v))
-				else
-					e:give(k, v)
+				if not layout_only[k] then
+					if type(v) == T_TAB then
+						e:give(k, unpack(v))
+					else
+						e:give(k, v)
+					end
 				end
 			end
 		end

@@ -366,7 +366,7 @@ function Menu:setup_about()
 		:give("list_group", Enums.list_group.about)
 
 	for i, el in ipairs(about) do
-		if type(el[1]) == "string" and el[1] ~= "_IMAGES" then
+		if type(el[1]) == T_STR and el[1] ~= "_IMAGES" then
 			local str = el[1]
 			local resource_id = el[2] or "about_20"
 			local font = Resources.data.fonts[resource_id]

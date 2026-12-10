@@ -1309,7 +1309,7 @@ function DevTools.draw_room_map()
 end
 
 function DevTools.draw_bg_asset_processor_panel()
-	local ww, wh = love.graphics.getDimensions()
+	local _, wh = love.graphics.getDimensions()
 	local panel_w = bg_asset_processor.panel_width
 
 	bg_asset_processor.show = Slab.BeginWindow("bg_asset_processor", {
@@ -1791,9 +1791,9 @@ function DevTools.mousemoved(mx, my, dx, dy)
 				rect_selector.press_pending = false
 				return
 			end
-			local dx = world_x - rect_selector.drag_start_x
-			local dy = world_y - rect_selector.drag_start_y
-			if math.abs(dx) >= 1 or math.abs(dy) >= 1 then
+			local drag_dx = world_x - rect_selector.drag_start_x
+			local drag_dy = world_y - rect_selector.drag_start_y
+			if math.abs(drag_dx) >= 1 or math.abs(drag_dy) >= 1 then
 				rect_selector.dragging = true
 			end
 		end

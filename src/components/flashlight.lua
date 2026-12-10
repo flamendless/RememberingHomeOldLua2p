@@ -3,7 +3,7 @@ Concord.component("flashlight_light")
 
 Concord.component("battery", function(c, pct)
 	if pct then
-		assert((type(pct) == "number" and pct > 0 and pct <= 100), pct)
+		assert((type(pct) == T_NUM and pct > 0 and pct <= 100), pct)
 	end
 	c.pct = pct
 	c.orig_pct = pct

@@ -4,7 +4,7 @@ Concord.component("ground")
 Concord.component("skip_collider_update")
 
 Concord.component("req_col_dir", function(c, dir)
-	assert((type(dir) == "number" and (dir == -1 or dir == 1)), dir)
+	assert((type(dir) == T_NUM and (dir == -1 or dir == 1)), dir)
 	c.value = dir
 end)
 

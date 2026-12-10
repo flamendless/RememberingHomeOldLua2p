@@ -119,7 +119,7 @@ function Utils.math.n_digits(x)
 end
 
 function Utils.math.lerp_range(range, t)
-	assert((type(range) == "table" and range.min and range.max), range)
+	assert((type(range) == T_TAB and range.min and range.max), range)
 	assert:type(t, T_NUM)
 	return mathx.lerp(range.min, range.max, t)
 end

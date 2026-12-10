@@ -9,7 +9,7 @@ end
 
 local function draw(self, img, ...)
 	local quad = (...)
-	if type(quad) == "userdata" then
+	if type(quad) == T_USR then
 		local sx, sy = quad:getTextureDimensions()
 		aux[1], aux[2], aux[3], aux[4] = quad:getViewport()
 		aux[1] = aux[1] / sx

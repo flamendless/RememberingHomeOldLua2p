@@ -6,7 +6,7 @@ end)
 Concord.component("decals_shaders", function(c, shader, data)
 	assert(Enums.shaders[shader], shader)
 	assert(Shaders.paths[shader], shader)
-	assert(data and type(data) == "table")
+	assert(data and type(data) == T_TAB)
 	c.value = shader
 	c.shader = nil -- INFO: to be created in Decals system
 	c.data = data

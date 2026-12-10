@@ -1,8 +1,8 @@
 local Dialogues = {}
 
 function Dialogues.get(main, sub)
-	assert((#main ~= 0 and type(main) == "string"), main)
-	assert((#sub ~= 0 and type(sub) == "string"), sub)
+	assert((#main ~= 0 and type(main) == T_STR), main)
+	assert((#sub ~= 0 and type(sub) == T_STR), sub)
 	assert(Data.Dialogues[main], "there is no " .. main .. " in dialogue table")
 	assert(Data.Dialogues[main][sub], "there is no " .. sub .. " in dialogue table")
 	return tablex.copy(Data.Dialogues[main][sub])

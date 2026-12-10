@@ -11,7 +11,7 @@ local MAX_COORD = 1e6
 
 local function is_sane_number(n)
 	assert:type(n, T_NUM)
-	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
+	return type(n) == T_NUM and n == n and n ~= math.huge and n ~= -math.huge
 end
 
 local function is_sane_rect(x, y, w, h)
@@ -51,7 +51,7 @@ local function get_query_rect(self)
 
 	local function sane(n)
 	assert:type(n, T_NUM)
-		return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
+		return type(n) == T_NUM and n == n and n ~= math.huge and n ~= -math.huge
 	end
 
 	if not sane(x) or not sane(y) or not sane(w) or not sane(h) or w <= 0 or h <= 0 then
@@ -233,7 +233,7 @@ function BumpCollision:update_body(e)
 
 	if body.vel_x == 0 and body.vel_y > 0 then
 		local rx, ry, rw, rh = pool:getRect(e)
-		local _, py, cols, len = pool:projectMove(e, rx, ry, rw, rh, rx, ry + body.vel_y, filter)
+		local _, py, cols = pool:projectMove(e, rx, ry, rw, rh, rx, ry + body.vel_y, filter)
 		pool.freeCollisions(cols)
 		if py <= ry + 1e-6 then
 			body.vel_y = 0

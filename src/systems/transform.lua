@@ -272,13 +272,11 @@ function Transform:debug_update(dt)
 			if not t then
 				t = e:get("quad_transform")
 			end
-			local changed = false
 			local bx
 			pos.x, bx = UIWrapper.edit_number("x", pos.x, true)
-			changed = bx
 			local cy
 			pos.y, cy = UIWrapper.edit_number("y", pos.y, true)
-			changed = changed or cy
+			local changed = bx or cy
 			local z_index = e:get("z_index")
 			if z_index and z_index.sortable then
 				local cz

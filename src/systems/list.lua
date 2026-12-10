@@ -56,11 +56,11 @@ end
 function List:create_list_group(id, vertical_only, per_page, use_max_threshold, limit)
 	assert(Enums.list_group[id], id)
 	assert:type(vertical_only, T_BOO)
-	assert((type(per_page) == "number" and per_page > 0), per_page)
+	assert((type(per_page) == T_NUM and per_page > 0), per_page)
 	assert:equal(self.groups[id], nil, id .. " was already added")
 	assert:type_or_nil(use_max_threshold, T_BOO)
 	if limit then
-		assert((use_max_threshold and type(limit) == "number" and limit > 0), limit)
+		assert((use_max_threshold and type(limit) == T_NUM and limit > 0), limit)
 	end
 	self.groups[id] = {
 		entities = {},
@@ -77,8 +77,8 @@ end
 function List:create_list_group_grid(id, rows, cols)
 	assert(Enums.list_group[id], id)
 	assert:equal(self.groups[id], nil, id .. " was already added")
-	assert(type(rows) == "number" and rows > 0, rows)
-	assert(type(cols) == "number" and cols > 0, cols)
+	assert(type(rows) == T_NUM and rows > 0, rows)
+	assert(type(cols) == T_NUM and cols > 0, cols)
 	self.groups[id] = {
 		entities = {},
 		cursor = 1,
@@ -190,7 +190,7 @@ end
 
 function List:update_cursor(index)
 	if index then
-		assert((type(index) == "number" and index > 0), index)
+		assert((type(index) == T_NUM and index > 0), index)
 	end
 	local group = self.groups[self.focused]
 	local cursor_new_index = index or (group.per_page * group.offset + group.cursor)

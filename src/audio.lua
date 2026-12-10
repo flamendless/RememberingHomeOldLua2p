@@ -44,10 +44,10 @@ end
 
 function Audio.resolve_source(source_or_id)
 	assert:type(source_or_id, T_STR)
-	if type(source_or_id) == "userdata" and source_or_id:type() == "Source" then
+	if type(source_or_id) == T_USR and source_or_id:type() == "Source" then
 		return source_or_id
 	end
-	if type(source_or_id) == "string" and Resources.data.sources then
+	if type(source_or_id) == T_STR and Resources.data.sources then
 		return Resources.data.sources[source_or_id]
 	end
 	return nil

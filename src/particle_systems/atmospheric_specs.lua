@@ -35,7 +35,7 @@ end
 
 local function resolve_range(range, fallback)
 	assert:type(range, T_TAB)
-	if type(range) == "table" then
+	if type(range) == T_TAB then
 		return range.min or fallback.min, range.max or fallback.max
 	end
 	return fallback.min, fallback.max

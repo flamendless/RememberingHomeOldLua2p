@@ -32,7 +32,7 @@ Concord.component("change_animation_tag_old", function(c, new_tag, override)
 end)
 
 Concord.component("animation_pause_at_old", function(c, at_frame)
-	if type(at_frame) == "string" then
+	if type(at_frame) == T_STR then
 		assert(Enums.pause_at[at_frame], "Invalid 'at_frame'. Got " .. at_frame)
 	end
 	c.at_frame = at_frame
@@ -45,7 +45,7 @@ end)
 
 Concord.component("current_frame", function(c, max)
 	if max then
-		assert((type(max) == "number" and max > 0), max)
+		assert((type(max) == T_NUM and max > 0), max)
 	end
 	c.value = 0
 	c.max = max

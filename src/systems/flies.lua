@@ -8,9 +8,9 @@ function Flies:init(world)
 end
 
 function Flies:generate_flies(n, start_p, min_dist, motion)
-	assert(type(n) == "number" and n > 0, n)
+	assert(type(n) == T_NUM and n > 0, n)
 	assert(start_p:type() == "vec2", start_p)
-	assert(type(min_dist) == "number" and min_dist > 0, min_dist)
+	assert(type(min_dist) == T_NUM and min_dist > 0, min_dist)
 	assert:type(motion, T_TAB)
 
 	local sx, sy = start_p:unpack()
@@ -38,7 +38,7 @@ function Flies:generate_flies_for_room_lights(room_id, motion)
 	assert:type(motion, T_TAB)
 
 	local d = Data.Lights[room_id]
-	for i, lp in ipairs(d.pl.pos) do
+	for i in ipairs(d.pl.pos) do
 		local x, y = Helper.get_fly_ref_xy(room_id, "pl", i)
 		self:generate_flies(
 			love.math.random(8, 16),
@@ -48,7 +48,7 @@ function Flies:generate_flies_for_room_lights(room_id, motion)
 		)
 	end
 	if d.pl_mid then
-		for i, lp in ipairs(d.pl_mid.pos) do
+		for i in ipairs(d.pl_mid.pos) do
 			local x, y = Helper.get_fly_ref_xy(room_id, "pl_mid", i)
 			self:generate_flies(
 				love.math.random(8, 16),

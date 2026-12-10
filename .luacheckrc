@@ -111,6 +111,19 @@ return {
 		"WindowMode",
 		"ECS",
 		"GameStates",
+
+		-- Set in conf.lua / global.lua / main.lua (strict)
+		"GEN_BG_ASSETS",
+		"BloodHighlight",
+		"Screenshot",
+		"Session",
+		"BgAssetProcessor",
+		"NOOP",
+		"global",
+
+		-- Hang-watch tracing (main.lua); not required to be clean in source
+		"HANG_WATCH",
+		"hang_watch",
 	},
 	ignore = {
 		'212',  -- unused argument
@@ -118,5 +131,11 @@ return {
 	exclude_files = {
 		'./src/modules/*',
 		'./modules/*',
-	}
+	},
+	files = {
+		["src/main.lua"] = {
+			-- hang-watch locals (intentionally unused / long comment)
+			ignore = { "231", "631" },
+		},
+	},
 }

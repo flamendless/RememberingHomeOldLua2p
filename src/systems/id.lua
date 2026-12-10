@@ -72,7 +72,7 @@ if DEV then
 				IsOpen = flags.right_clicked,
 			})
 			for _, c in pairs(e_right_clicked) do
-				if type(c) == "table" and c.__isComponent then
+				if type(c) == T_TAB and c.__isComponent then
 					Slab.Text(c.__name)
 				end
 			end

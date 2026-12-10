@@ -172,7 +172,7 @@ function PositionalAudio:play_sound_on_player(source, opts)
 end
 
 function PositionalAudio:resolve_event_source(source)
-	if type(source) == "string" and Enums.sfx[source] then
+	if type(source) == T_STR and Enums.sfx[source] then
 		return Enums.sfx[source]
 	end
 	return source
@@ -213,7 +213,7 @@ if DEV or TEST.mode then
 	local DEBUG_SOUND_ICON = 8
 
 	local function resolve_debug_sound_name(source)
-		if type(source) == "string" then
+		if type(source) == T_STR then
 			return source
 		end
 		return "unknown"

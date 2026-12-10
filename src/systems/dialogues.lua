@@ -426,7 +426,7 @@ function DialoguesSystem:custom_choicelist_ui_draw(component)
 
 	local max_tw = 0
 	for _, choice in ipairs(component.choices) do
-		local choice_text = type(choice) == "string" and choice or choice[1]
+		local choice_text = type(choice) == T_STR and choice or choice[1]
 		max_tw = math.max(max_tw, component.font:getWidth(choice_text))
 	end
 
@@ -440,7 +440,7 @@ function DialoguesSystem:custom_choicelist_ui_draw(component)
 	)
 
 	for i, choice in ipairs(component.choices) do
-		local choice_text = type(choice) == "string" and choice or choice[1]
+		local choice_text = type(choice) == T_STR and choice or choice[1]
 
 		local rw = max_tw + component.padding * 2
 		local rh = fh + component.padding/3

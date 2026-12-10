@@ -20,15 +20,6 @@ local CLOSE_LIGHTER_TAGS = {
 	[Enums.anim_state.close_lighter_left] = true,
 }
 
-local function shed_interact_anchor(e_shed)
-	assert:entity(e_shed)
-	local x, y, w, h = Helper.get_collider_rect(e_shed)
-	local door_center_x = x + w * 0.5
-	local door_right_x = x + w
-	local hand_y = y + h * 0.5
-	return door_center_x, hand_y, door_right_x
-end
-
 local function tutorial_reached_x(pos_x, target_x, dir)
 	assert:type(dir, T_NUM)
 	if dir < 0 then

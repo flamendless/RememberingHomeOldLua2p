@@ -1,6 +1,6 @@
 local c_anim_data = Concord.component("animation_data_old", function(c, data)
 	assert:type(data, T_TAB)
-	assert((data.resource_id and type(data.resource_id) == "string"), data.resource_id)
+	assert((data.resource_id and type(data.resource_id) == T_STR), data.resource_id)
 	assert:type(data.frames, T_TAB)
 	assert:type(data.rows_count, T_NUM)
 	assert:type(data.columns_count, T_NUM)

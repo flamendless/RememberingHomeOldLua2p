@@ -7,7 +7,7 @@ Concord.component("draw_mode", function(c, draw_mode)
 end)
 
 Concord.component("point", function(c, size)
-	assert(type(size) == "number" and size >= 1, size)
+	assert(type(size) == T_NUM and size >= 1, size)
 	c.value = size
 end)
 

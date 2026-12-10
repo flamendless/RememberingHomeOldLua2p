@@ -248,7 +248,7 @@ function Rooms.emitter_rect(room_id, room_w, opts)
 end
 
 function Rooms.get_next(current_id, door_id)
-	assert((type(current_id) == "string" and type(door_id) == "string"), current_id)
+	assert((type(current_id) == T_STR and type(door_id) == T_STR), current_id)
 	local node = Rooms.nodes[current_id]
 	assert(node, "No defined current_id " .. current_id .. " in Rooms data")
 	assert(node.doors and node.doors[door_id], "No defined door_id " .. door_id .. " for current_id " .. current_id)
@@ -261,7 +261,7 @@ function Rooms.get_spawn(current_id, prev_id)
 	assert(d, "No spawn data given current_id " .. tostring(current_id) .. " and prev_id " .. tostring(prev_id))
 	local face = d[3] or Enums.face_dir.left
 	assert(
-		type(face) == "string" and (face == Enums.face_dir.left or face == Enums.face_dir.right),
+		type(face) == T_STR and (face == Enums.face_dir.left or face == Enums.face_dir.right),
 		face
 	)
 	return d[1], d[2], face

@@ -121,7 +121,7 @@ function Camera:draw_clip()
 end
 
 function Camera:force(dir)
-	assert((type(dir) == "number" and (dir == 1 or dir == -1)), dir)
+	assert((type(dir) == T_NUM and (dir == 1 or dir == -1)), dir)
 	self.flux:stop()
 	self.main_camera:setScale(self.target_scale)
 	self.state = self.target_state
@@ -131,7 +131,7 @@ function Camera:force(dir)
 end
 
 function Camera:tween_camera(dir)
-	assert((type(dir) == "number" and (dir == 1 or dir == -1)), dir)
+	assert((type(dir) == T_NUM and (dir == 1 or dir == -1)), dir)
 	local cs = self.main_camera:getScale()
 	self.target_scale = dir == 1 and cs + 0.25 or cs - 0.25
 	self.target_state = dir == 1 and Enums.camera_state.zoomed_in or Enums.camera_state.zoomed_out
@@ -216,8 +216,8 @@ function Camera:finalize_screen_shake(very_final)
 end
 
 function Camera:screen_shake(dur, intensity)
-	assert(type(dur) == "number" and dur > 0, dur)
-	assert(type(intensity) == "number" and intensity > 0.0 and intensity < 1.0, intensity)
+	assert(type(dur) == T_NUM and dur > 0, dur)
+	assert(type(intensity) == T_NUM and intensity > 0.0 and intensity < 1.0, intensity)
 	assert(self.init_screen_shake ~= nil, "make sure to emit 'prepare_screen_shake' first")
 	local world_intensity = intensity * self.init_screen_shake.scale
 	Timer.during(

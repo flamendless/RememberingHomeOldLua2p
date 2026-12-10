@@ -21,7 +21,7 @@ end
 local function is_current_node_bt(e, ...)
 	assert(e.__isEntity and e:has("behavior_tree"), e)
 	local nodes = { ... }
-	assert((type(nodes) == "table" and #nodes > 0), nodes)
+	assert((type(nodes) == T_TAB and #nodes > 0), nodes)
 	return function()
 		local behavior_tree = e:get("behavior_tree")
 		local current_node = behavior_tree.current_node
@@ -110,7 +110,7 @@ local function is_other_behind(world, e)
 end
 
 local function random(tbl)
-	assert((type(tbl) == "table" and #tbl > 0), tbl)
+	assert((type(tbl) == T_TAB and #tbl > 0), tbl)
 
 	for _, bt in ipairs(tbl) do
 		assert:type(bt, T_FUN)
@@ -121,7 +121,7 @@ local function random(tbl)
 end
 
 local function random_bt(tbl)
-	assert((type(tbl) == "table" and #tbl > 0), tbl)
+	assert((type(tbl) == T_TAB and #tbl > 0), tbl)
 
 	for _, bt in ipairs(tbl) do
 		assert:type(bt, T_FUN)

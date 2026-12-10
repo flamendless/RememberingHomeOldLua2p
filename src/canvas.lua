@@ -115,13 +115,13 @@ function Canvas:new(x, y, width, height, rotation, scale)
 	assert:type_or_nil(height, T_NUM)
 	assert:type_or_nil(rotation, T_NUM)
 	assert:type_or_nil(scale, T_NUM)
-	if type(x) == "table" then
+	if type(x) == T_TAB then
 		if x.type and x:type() == "Canvas" then
 			self:new_from_canvas(x)
 		else
 			self:new_from_table(x)
 		end
-	elseif type(x) == "number" then
+	elseif type(x) == T_NUM then
 		self:new_default(x, y, width, height, rotation, scale)
 	end
 end
@@ -135,14 +135,14 @@ function Canvas:set(x, y, width, height, rotation, scale)
 	assert:type_or_nil(scale, T_NUM)
 	local _x, _y, _w, _h, _rotation, _scale
 
-	if type(x) == "number" then
+	if type(x) == T_NUM then
 		_x = x
 		_y = y
 		_w = width
 		_h = height
 		_rotation = rotation
 		_scale = scale or 1
-	elseif type(x) == "table" then
+	elseif type(x) == T_TAB then
 		if x.type and x:type() == "Canvas" then
 			local c = x
 

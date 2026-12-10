@@ -238,7 +238,7 @@ function Animation:pause()
 end
 
 function Animation:goto_frame(n)
-	assert(type(n) == "number" and n > 0, n)
+	assert(type(n) == T_NUM and n > 0, n)
 	self.anim8:gotoFrame(n)
 	self.frame = self.anim8.position
 	return self

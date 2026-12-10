@@ -16,11 +16,11 @@ function ParticleSystem:setup_particle_system(t)
 end
 
 function ParticleSystem:set_particle_system(id_or_ids, mode, ...)
-	local is_str = type(id_or_ids) == "string"
-	local is_tbl = type(id_or_ids) == "table"
+	local is_str = type(id_or_ids) == T_STR
+	local is_tbl = type(id_or_ids) == T_TAB
 	assert(is_str or is_tbl, id_or_ids)
 	assert(
-		type(mode) == "string"
+		type(mode) == T_STR
 			and (mode == "stop" or mode == "pause" or mode == "start" or mode == "reset" or mode == "setEmissionRate"),
 		mode
 	)

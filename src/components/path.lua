@@ -1,7 +1,7 @@
 Concord.component("path", function(c, points, max, current_point)
 	assert:type(points, T_TAB)
 	if max then
-		assert((type(max) == "number" and max > 0), max)
+		assert((type(max) == T_NUM and max > 0), max)
 	end
 	assert:type_or_nil(current_point, T_NUM)
 

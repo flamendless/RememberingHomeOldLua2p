@@ -46,7 +46,7 @@ end)
 
 Concord.component("light_fading", function(c, amount, dir)
 	assert:type(amount, T_NUM)
-	assert((type(dir) == "number" and (dir == -1 or dir == 1)), dir)
+	assert((type(dir) == T_NUM and (dir == -1 or dir == 1)), dir)
 	c.amount = amount
 	c.dir = dir
 end)
@@ -55,8 +55,8 @@ Concord.component("d_light_flicker_remove_after")
 Concord.component("d_light_flicker_sure_on_after")
 Concord.component("d_light_flicker", function(c, during, on_chance, off_chance)
 	assert:type(during, T_NUM)
-	assert((type(on_chance) == "number" and on_chance >= 0 and on_chance <= 1), on_chance)
-	assert((type(off_chance) == "number" and off_chance >= 0 and off_chance <= 1), off_chance)
+	assert((type(on_chance) == T_NUM and on_chance >= 0 and on_chance <= 1), on_chance)
+	assert((type(off_chance) == T_NUM and off_chance >= 0 and off_chance <= 1), off_chance)
 	c.during = during
 	c.on_chance = on_chance
 	c.off_chance = off_chance

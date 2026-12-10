@@ -144,13 +144,13 @@ function AnimationOld:init(world)
 		end
 
 		local pause_at = e:get("animation_pause_at_old")
-		if type(pause_at.at_frame) == "string" then
+		if type(pause_at.at_frame) == T_STR then
 			if pause_at.at_frame == Enums.pause_at.first then
 				animation.anim8:pauseAtStart()
 			elseif pause_at.at_frame == Enums.pause_at.last then
 				animation.anim8:pauseAtEnd()
 			end
-		elseif type(pause_at.at_frame) == "number" then
+		elseif type(pause_at.at_frame) == T_NUM then
 			assert(pause_at.at_frame <= data.n_frames, pause_at.at_frame)
 			animation.anim8:gotoFrame(pause_at.at_frame)
 			animation.anim8:pause()
@@ -264,7 +264,7 @@ end
 
 function AnimationOld:anim_loop_over_to(e, frame)
 	assert:entity(e)
-	assert(type(frame) == "number" and frame > 0, frame)
+	assert(type(frame) == T_NUM and frame > 0, frame)
 	local anim = e:get("animation_old")
 	anim.anim8:gotoFrame(frame)
 end

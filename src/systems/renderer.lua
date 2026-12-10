@@ -31,12 +31,12 @@ end
 Renderer.draw_bg = Renderers.Sprite.render_bg
 
 local function get_list(self, e_or_bool)
-	if e_or_bool ~= nil and type(e_or_bool) ~= "boolean" then
+	if e_or_bool ~= nil and type(e_or_bool) ~= T_BOO then
 		assert:entity(e_or_bool)
 	end
 	local is_ui = false
 	if e_or_bool then
-		if type(e_or_bool) == "boolean" then
+		if type(e_or_bool) == T_BOO then
 			is_ui = e_or_bool
 		else
 			is_ui = e_or_bool:has("ui_element")
@@ -228,7 +228,7 @@ if DEV then
 	assert:type(id, T_STR)
 		if Slab.BeginTree(id .. " size: " .. #list) then
 			Slab.Indent()
-			for i, e in ipairs(list) do
+			for _, e in ipairs(list) do
 				local culled = false
 				local cullable = e:get("cullable")
 				if cullable then

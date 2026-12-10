@@ -56,7 +56,7 @@ end
 
 function Dissolve:draw_emit(world, ev_name)
 	assert:world(world)
-	assert((type(ev_name) == "string" and ev_name ~= ""), ev_name)
+	assert((type(ev_name) == T_STR and ev_name ~= ""), ev_name)
 	if self.flag_process then
 		love.graphics.setShader(self.shader_code)
 		world:emit(ev_name)
