@@ -12,7 +12,7 @@ local function is_light_switch_dialogue_knot(dialogue_key)
 end
 
 local function build_dialogue_cfg(cam)
-	assert:type(cam, "table")
+	assert:type(cam, T_TAB)
 	local font = Resources.data.fonts.dialogue
 	local ww, wh = love.graphics.getDimensions()
 	local _, _, _, h = cam:getWindow()
@@ -69,7 +69,7 @@ function DialoguesSystem:init(world)
 end
 
 function DialoguesSystem:setup_dialogue_ui(cam)
-	assert:type(cam, "table")
+	assert:type(cam, T_TAB)
 
 	self.cfg = build_dialogue_cfg(cam)
 
@@ -164,17 +164,17 @@ function DialoguesSystem:state_setup()
 end
 
 function DialoguesSystem:ev_main_camera_setup(cam)
-	assert:type(cam, "table")
+	assert:type(cam, T_TAB)
 	self:setup_dialogue_ui(cam)
 end
 
 function DialoguesSystem:start_dialogue(e, e_other, override_dialogue_key)
 	assert:entity(e)
 	assert:entity(e_other)
-	assert:type_or_nil(override_dialogue_key, "string")
+	assert:type_or_nil(override_dialogue_key, T_STR)
 	assert(self.ui, "dialogue ui not ready")
 	local dialogue_key = override_dialogue_key or e_other:get("dialogue_key").value
-	assert:type(dialogue_key, "string")
+	assert:type(dialogue_key, T_STR)
 	dialogue_key = DialogueHandlers.resolve_interact_dialogue_key(self.world, dialogue_key)
 
 	if dialogue_key == Enums.dialogue_knot.__light_switch_on_min__
@@ -220,7 +220,7 @@ function DialoguesSystem:start_dialogue(e, e_other, override_dialogue_key)
 end
 
 function DialoguesSystem:start_dialogue_simple(dialogue_key)
-	assert:type(dialogue_key, "string")
+	assert:type(dialogue_key, T_STR)
 	assert(self.e_simple_dialogue, "simple dialogue entity not ready")
 	local e_player = self.world:getResource("e_player")
 	assert(e_player ~= nil, "player entity must be alive at this point")
@@ -263,7 +263,7 @@ function DialoguesSystem:ev_advance()
 end
 
 function DialoguesSystem:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.dialogue then return end
 
 	-- if self.dialogue:getCurrentKnot() == Enums.dialogue_knot.fin then
@@ -375,7 +375,7 @@ function DialoguesSystem:draw_ui()
 end
 
 function DialoguesSystem:custom_textbox_ui_draw(component)
-	assert:type(component, "table")
+	assert:type(component, T_TAB)
 	if not component.visible then return end
 	local fh = component.font:getHeight()
 	local text_y = component.y + component.padding
@@ -412,7 +412,7 @@ function DialoguesSystem:custom_textbox_ui_draw(component)
 end
 
 function DialoguesSystem:custom_choicelist_ui_draw(component)
-	assert:type(component, "table")
+	assert:type(component, T_TAB)
 	if not component.visible or #component.choices == 0 then return end
 	local fh = component.font:getHeight()
 	local draw_y = component.y
@@ -495,7 +495,7 @@ if DEV then
 	end
 
 	function DialoguesSystem:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then return end
 
 		self.debug_show = Slab.BeginWindow("dialogues", {

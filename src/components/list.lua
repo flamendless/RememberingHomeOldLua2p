@@ -5,7 +5,7 @@ Concord.component("list_item", function(c)
 end)
 
 Concord.component("list_cursor", function(c, cursor_index)
-	assert:type(cursor_index, "number")
+	assert:type(cursor_index, T_NUM)
 	c.value = cursor_index
 end)
 

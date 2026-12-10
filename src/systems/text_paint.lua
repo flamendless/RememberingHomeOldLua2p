@@ -8,7 +8,7 @@ local def_delay_task = 1
 local dur_flash = 0.15
 
 local function flash_to_color(source, target_a, target_b, dur, count, current)
-	assert:type(count, "number")
+	assert:type(count, T_NUM)
 	local n = current or 0
 
 	Flux.to(source, dur, {
@@ -30,8 +30,8 @@ end
 
 function TextPaint:show_text_paint(e, dur, widest)
 	assert((e.__isEntity and e:has("text_with_paint")), e)
-	assert:type(dur, "number")
-	assert:type_or_nil(widest, "string")
+	assert:type(dur, T_NUM)
+	assert:type_or_nil(widest, T_STR)
 	self:show_paint(e, dur, widest)
 	e:remove("hidden")
 	Flux.to(e:get("color").value, dur, { [4] = 1 })
@@ -41,8 +41,8 @@ function TextPaint:fade_text_paint(e, dur, on_complete)
 	assert:entity(e)
 	assert(e:has("text_with_paint"), e)
 	assert(e:get("text_with_paint").e_paint:has("paint"), e)
-	assert:type(dur, "number")
-	assert:type_or_nil(on_complete, "function")
+	assert:type(dur, T_NUM)
+	assert:type_or_nil(on_complete, T_FUN)
 	local delay = 0
 
 	if e:has("task") then
@@ -68,8 +68,8 @@ end
 
 function TextPaint:show_paint(e, dur_in, widest)
 	assert:entity(e)
-	assert:type(dur_in, "number")
-	assert:type_or_nil(widest, "string")
+	assert:type(dur_in, T_NUM)
+	assert:type_or_nil(widest, T_STR)
 	if e:has("static_text") then
 		local static_text = e:get("static_text")
 		assert(static_text ~= nil, static_text)
@@ -124,9 +124,9 @@ end
 
 function TextPaint:fade_paint(paint, dur, delay)
 	assert(paint.__isEntity, paint)
-	assert:type(dur, "number")
+	assert:type(dur, T_NUM)
 	assert(paint:has("paint"), paint)
-	assert:type_or_nil(delay, "number")
+	assert:type_or_nil(delay, T_NUM)
 	Flux.to(paint:get("color").value, dur, { [4] = 0 }):delay(delay or def_delay_paint):oncomplete(function()
 		paint:destroy()
 	end)

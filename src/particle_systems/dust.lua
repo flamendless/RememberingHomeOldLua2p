@@ -24,7 +24,7 @@ local TEXTURE_SIZE = 4
 local BUFFER = 80
 
 local function dust_colors_from_base(color)
-	assert:type(color, "table")
+	assert:type(color, T_TAB)
 	local r, g, b = color[1], color[2], color[3]
 	local a = color[4] or 1
 	return
@@ -35,7 +35,7 @@ local function dust_colors_from_base(color)
 end
 
 local function generate_dust_texture(size)
-	assert:type(size, "number")
+	assert:type(size, T_NUM)
 	Log.trace("generating dust texture", size, "x", size)
 	local data = love.image.newImageData(size, size)
 	local cx = (size - 1) * 0.5
@@ -90,7 +90,7 @@ function PSDust:create_system()
 end
 
 function PSDust:configure(config)
-	assert:type(config, "table")
+	assert:type(config, T_TAB)
 	self.system = self:create_system()
 	local ps = self.system
 	local strength = config.strength or 1
@@ -122,7 +122,7 @@ function PSDust:trigger()
 end
 
 function PSDust:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.system or self.system:getCount() == 0 then
 		return
 	end
@@ -135,8 +135,8 @@ function PSDust:is_alive()
 end
 
 function PSDust:draw(x, y)
-	assert:type_or_nil(x, "number")
-	assert:type_or_nil(y, "number")
+	assert:type_or_nil(x, T_NUM)
+	assert:type_or_nil(y, T_NUM)
 	if not self:is_alive() then
 		return
 	end
@@ -167,7 +167,7 @@ function DustPool:acquire()
 end
 
 function DustPool:trigger(config)
-	assert:type(config, "table")
+	assert:type(config, T_TAB)
 	local burst = self:acquire()
 	burst:configure(config)
 	burst:trigger()
@@ -175,7 +175,7 @@ function DustPool:trigger(config)
 end
 
 function DustPool:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, burst in ipairs(self.pool) do
 		burst:update(dt)
 	end

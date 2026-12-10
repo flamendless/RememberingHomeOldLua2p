@@ -56,7 +56,7 @@ function Dust:init(world)
 end
 
 function Dust:resolve_entity(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	local e = self.world:getEntityByKey(key)
 	assert(e, "dust: entity not found: " .. key)
 	return e
@@ -94,8 +94,8 @@ function Dust:trigger_dust(e)
 end
 
 function Dust:merge_burst_config(config, defaults)
-	assert:type_or_nil(config, "table")
-	assert:type(defaults, "table")
+	assert:type_or_nil(config, T_TAB)
+	assert:type(defaults, T_TAB)
 	config = config or {}
 	return {
 		x = config.x or 0,
@@ -116,7 +116,7 @@ function Dust:merge_burst_config(config, defaults)
 end
 
 function Dust:floor_y_at(px)
-	assert:type(px, "number")
+	assert:type(px, T_NUM)
 	local bump = self.world:getSystem(ECS.get_system_class("bump_collision"))
 	if not bump then
 		return nil
@@ -156,7 +156,7 @@ end
 
 function Dust:entity_foot_direction(e, lift)
 	assert(e.__isEntity and e:has("body"), e)
-	assert:type_or_nil(lift, "number")
+	assert:type_or_nil(lift, T_NUM)
 	lift = lift or FOOT_BURST_DEFAULTS.direction_lift or 0.35
 	local dx = self:entity_move_dx(e)
 	if dx > 0 then
@@ -254,7 +254,7 @@ end
 
 function Dust:trigger_dust_burst(kind, key)
 	assert(Enums.dust_kind[kind], kind)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 
 	if kind == Enums.dust_kind.emitter then
 		local e = self:resolve_entity(key)
@@ -290,7 +290,7 @@ function Dust:trigger_dust_burst(kind, key)
 end
 
 function Dust:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	self.bursts:update(dt)
 
 	for e, burst in pairs(self.active) do
@@ -331,7 +331,7 @@ if DEV then
 	end
 
 	function Dust:debug_update(dt)
-		assert:type(dt, "number")
+		assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

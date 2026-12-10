@@ -11,7 +11,7 @@ Concord.component("can_move_left_only")
 Concord.component("can_move_right_only")
 
 Concord.component("scripted_move_dir", function(c, dir)
-	assert:type(dir, "number")
+	assert:type(dir, T_NUM)
 	assert(dir == -1 or dir == 1, dir)
 	c.dir = dir
 end)

@@ -14,7 +14,7 @@ local save_filename = "save_data"
 local key_filename = "data_store"
 
 local function validate_checkpoints(data)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 end
 
 function Save.init()
@@ -57,9 +57,9 @@ function Save.overwrite()
 end
 
 function Save.toggle_flag(id, should_overwrite)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	assert(Save.data[id] ~= nil, id)
-	assert:type_or_nil(should_overwrite, "boolean")
+	assert:type_or_nil(should_overwrite, T_BOO)
 	Save.data[id] = not Save.data[id]
 	if should_overwrite then
 		Save.overwrite()
@@ -67,10 +67,10 @@ function Save.toggle_flag(id, should_overwrite)
 end
 
 function Save.set_flag(id, value, should_overwrite)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	assert(Save.data[id] ~= nil, id)
-	assert:type(value, "boolean")
-	assert:type_or_nil(should_overwrite, "boolean")
+	assert:type(value, T_BOO)
+	assert:type_or_nil(should_overwrite, T_BOO)
 	Save.data[id] = value
 	if should_overwrite then
 		Save.overwrite()

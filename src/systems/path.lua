@@ -38,7 +38,7 @@ function Path:get_points(e)
 end
 
 function Path:move_linear(dt, e, points)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	assert:entity(e)
 	local pos = e:get("pos")
 	local speed = e:get("path_speed").value
@@ -67,7 +67,7 @@ function Path:move_linear(dt, e, points)
 end
 
 function Path:move_curve(dt, e, points)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	assert:entity(e)
 	local pos = e:get("pos")
 	local speed = e:get("path_speed").value
@@ -87,7 +87,7 @@ function Path:move_curve(dt, e, points)
 end
 
 function Path:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_move) do
 		local path = e:get("path")
 		local points, _ = self:get_points(e)
@@ -132,15 +132,15 @@ if DEV then
 	local alpha = 0.01
 
 	function Path:debug_toggle_path(bool, filter)
-		assert:type(bool, "boolean")
-		assert:type_or_nil(filter, "string")
+		assert:type(bool, T_BOO)
+		assert:type_or_nil(filter, T_STR)
 		self.debug_show = bool
 		flags.path = bool
 		component_filter = filter
 	end
 
 	function Path:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

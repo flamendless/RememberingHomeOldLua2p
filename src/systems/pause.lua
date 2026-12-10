@@ -51,7 +51,7 @@ function Pause:create_pause_entities()
 end
 
 function Pause:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.is_paused then
 		self.timer:update(dt)
 	end

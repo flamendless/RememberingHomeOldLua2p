@@ -1,7 +1,7 @@
 Concord.component("textured_line")
 
 Concord.component("draw_mode", function(c, draw_mode)
-	assert:type(draw_mode, "string")
+	assert:type(draw_mode, T_STR)
 	assert(Enums.mode[draw_mode])
 	c.value = draw_mode
 end)
@@ -12,10 +12,10 @@ Concord.component("point", function(c, size)
 end)
 
 Concord.component("circle", function(c, radius, segments, start_angle, end_angle)
-	assert:type(radius, "number")
-	assert:type_or_nil(segments, "number")
-	assert:type_or_nil(start_angle, "number")
-	assert:type_or_nil(end_angle, "number")
+	assert:type(radius, T_NUM)
+	assert:type_or_nil(segments, T_NUM)
+	assert:type_or_nil(start_angle, T_NUM)
+	assert:type_or_nil(end_angle, T_NUM)
 	c.radius = radius
 	c.segments = segments or radius
 
@@ -27,8 +27,8 @@ Concord.component("circle", function(c, radius, segments, start_angle, end_angle
 end)
 
 Concord.component("rect", function(c, w, h)
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	c.w = w
 	c.h = h
 	c.half_w = w/2
@@ -36,14 +36,14 @@ Concord.component("rect", function(c, w, h)
 end)
 
 Concord.component("rect_border", function(c, rx, ry)
-	assert:type(rx, "number")
-	assert:type(ry, "number")
+	assert:type(rx, T_NUM)
+	assert:type(ry, T_NUM)
 	c.rx = rx
 	c.ry = ry
 end)
 
 Concord.component("line_width", function(c, line_width)
-	assert:type(line_width, "number")
+	assert:type(line_width, T_NUM)
 	c.value = line_width
 end)
 

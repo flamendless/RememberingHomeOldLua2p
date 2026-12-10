@@ -9,9 +9,9 @@ Concord.component("req_col_dir", function(c, dir)
 end)
 
 Concord.component("collider", function(c, w, h, filter)
-	assert:type(w, "number")
-	assert:type(h, "number")
-	assert:type_or_nil(filter, "string")
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
+	assert:type_or_nil(filter, T_STR)
 	c.w = w
 	c.h = h
 	c.w_h = w/2
@@ -22,16 +22,16 @@ Concord.component("collider", function(c, w, h, filter)
 end)
 
 Concord.component("collider_offset", function(c, ox, oy)
-	assert:type(ox, "number")
-	assert:type(oy, "number")
+	assert:type(ox, T_NUM)
+	assert:type(oy, T_NUM)
 	c.ox = ox
 	c.oy = oy
 end)
 
 Concord.component("collider_circle", function(c, size, ox, oy)
-	assert:type(size, "number")
-	assert:type_or_nil(ox, "number")
-	assert:type_or_nil(oy, "number")
+	assert:type(size, T_NUM)
+	assert:type_or_nil(ox, T_NUM)
+	assert:type_or_nil(oy, T_NUM)
 	c.size = size
 	c.ox = ox
 	c.oy = oy

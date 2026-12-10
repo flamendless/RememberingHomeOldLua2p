@@ -23,8 +23,8 @@ function PostProcessing:setup_post_process(t)
 end
 
 function PostProcessing:set_post_process_effect(id, bool)
-	assert:type(id, "string")
-	assert:type(bool, "boolean")
+	assert:type(id, T_STR)
+	assert:type(bool, T_BOO)
 	for _, effect in ipairs(self.effects) do
 		local t = effect.get_type and effect:get_type() or effect:type()
 		if t == id then
@@ -36,8 +36,8 @@ function PostProcessing:set_post_process_effect(id, bool)
 end
 
 function PostProcessing:ev_pp_invoke(id, str_fn, ...)
-	assert:type(id, "string")
-	assert:type(str_fn, "string")
+	assert:type(id, T_STR)
+	assert:type(str_fn, T_STR)
 	for _, effect in ipairs(self.effects) do
 		local t = effect.get_type and effect:get_type() or effect:type()
 		if t == id then
@@ -49,7 +49,7 @@ function PostProcessing:ev_pp_invoke(id, str_fn, ...)
 end
 
 function PostProcessing:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, effect in ipairs(self.effects) do
 		if DEV then
 			effect.debug_show = effect.is_active
@@ -85,7 +85,7 @@ function PostProcessing:apply_post_process(canvas)
 end
 
 function PostProcessing:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

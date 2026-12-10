@@ -6,7 +6,7 @@ local DEFAULT_EXCLUDE_GROUPS = {
 
 local function group_allowed(e, opts)
 	assert:entity(e)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	if e:has("flashlight") or e:has("flame") then
 		if not opts.include_flames then
 			return false
@@ -52,7 +52,7 @@ function LightWindPass:init(world)
 end
 
 function LightWindPass:collect_lights(dl, opts)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	local lights = {}
 	for _, e in ipairs(dl.pool) do
 		if not e:has("light_disabled") and group_allowed(e, opts) then
@@ -180,7 +180,7 @@ end
 
 function LightWindPass:apply_instant(dl, e, opts)
 	assert:entity(e)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	local diffuse = e:get("diffuse")
 	local target = self:dim_target(diffuse.value, opts.strength)
 
@@ -192,7 +192,7 @@ end
 
 function LightWindPass:apply_dim(dl, e, opts)
 	assert:entity(e)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	local diffuse = e:get("diffuse")
 	local target = self:dim_target(diffuse.value, opts.strength)
 	local ramp = opts.recover or 0.3
@@ -208,7 +208,7 @@ end
 
 function LightWindPass:apply_flicker(dl, e, opts)
 	assert:entity(e)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	self:clear_flicker(dl, e)
 
 	local during = opts.flicker_during or 0.2
@@ -221,7 +221,7 @@ end
 
 function LightWindPass:affect_light(dl, e, opts, mode)
 	assert:entity(e)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	self:snapshot_light(e)
 
 	if mode == "instant" then
@@ -241,7 +241,7 @@ function LightWindPass:affect_light(dl, e, opts, mode)
 end
 
 function LightWindPass:play_pass_sound(opts)
-	assert:type(opts, "table")
+	assert:type(opts, T_TAB)
 	local sound = opts.sound
 	if not sound then
 		return
@@ -250,7 +250,7 @@ function LightWindPass:play_pass_sound(opts)
 end
 
 function LightWindPass:wind_pass_lights(opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 
 	local dl = self.world:getSystem(ECS.get_system_class("deferred_lighting"))

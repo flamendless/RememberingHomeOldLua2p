@@ -69,16 +69,16 @@ function Light:init(world)
 end
 
 function Light:set_ambient_light(color)
-	assert:type(color, "table")
+	assert:type(color, T_TAB)
 	self.ambient = color
 end
 
 function Light:create_light_map(x, y, w, h, scale)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
-	assert:type_or_nil(scale, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
+	assert:type_or_nil(scale, T_NUM)
 	self.x = x
 	self.y = y
 	self.w = w
@@ -88,7 +88,7 @@ function Light:create_light_map(x, y, w, h, scale)
 end
 
 function Light:update_light(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local light = e:get("light")
 		local timer = e:get("light_timer")
@@ -182,8 +182,8 @@ function Light:draw_light()
 end
 
 function Light:draw_light_end(x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	love.graphics.setBlendMode("multiply", "premultiplied")
 	love.graphics.draw(self.light_map, x, y, 0, self.scale, self.scale)
 	love.graphics.setBlendMode("alpha")
@@ -197,7 +197,7 @@ function Light:cleanup()
 end
 
 function Light:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

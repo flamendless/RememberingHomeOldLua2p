@@ -19,8 +19,8 @@ local reset_tbl = {
 }
 
 function Glitch:new(values, is_active)
-	assert:type_or_nil(values, "table")
-	assert:type_or_nil(is_active, "boolean")
+	assert:type_or_nil(values, T_TAB)
+	assert:type_or_nil(is_active, T_BOO)
 	self.is_active = not not is_active --default is false
 	self.values = values or tablex.copy(reset_tbl)
 
@@ -31,7 +31,7 @@ function Glitch:new(values, is_active)
 end
 
 function Glitch:send_values_to_shader(new_values)
-	assert:type(new_values, "table")
+	assert:type(new_values, T_TAB)
 	for k, v in pairs(new_values) do
 		self.values[k] = v
 		self.shader:send(k, v)
@@ -41,7 +41,7 @@ function Glitch:send_values_to_shader(new_values)
 end
 
 function Glitch:do_random_glitch(reset_after)
-	assert:type_or_nil(reset_after, "number")
+	assert:type_or_nil(reset_after, T_NUM)
 	self:send_values_to_shader({
 		u_dis_amount = love.math.random() * 0.1,
 		u_dis_size = love.math.random() * 2.0,
@@ -63,7 +63,7 @@ function Glitch:reset_glitch()
 end
 
 function Glitch:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.timer then
 		self.timer:update(dt)
 	end
@@ -77,7 +77,7 @@ if DEV then
 	}
 
 	function Glitch:debug_slider(id, min, max)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 		local val = debug_values[id]
 		Slab.Text(id)
 		Slab.SameLine()
@@ -89,7 +89,7 @@ if DEV then
 	end
 
 	function Glitch:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show or not self.is_active then return end
 		self.debug_show = Slab.BeginWindow("glitch_shader", {
 			Title = self:type(),

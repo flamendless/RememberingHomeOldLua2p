@@ -218,7 +218,7 @@ function Flame:update_flame_pos(e)
 end
 
 function Flame:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local lit = self:is_lit(e)
 		local health = e:get("flame_health")
@@ -262,7 +262,7 @@ if DEV then
 	}
 
 	function Flame:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

@@ -70,7 +70,7 @@ function PlayerController:anim_idle(e, should_stop)
 	if not e then return end
 	local animation = e:get("animation")
 	if not animation then return end
-	assert:type_or_nil(should_stop, "boolean")
+	assert:type_or_nil(should_stop, T_BOO)
 	if e:has("override_animation") then return end
 	local body = e:get("body")
 	if body.dir == -1 then
@@ -128,7 +128,7 @@ end
 
 function PlayerController:anim_open_locked_door(e_player, opts)
 	assert:entity(e_player)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	TODO("play door locked sound")
 	local animation = e_player:get("animation")
@@ -295,7 +295,7 @@ function PlayerController:is_lighter_closing()
 end
 
 function PlayerController:spawn_player(fn)
-	assert:type_or_nil(fn, "function")
+	assert:type_or_nil(fn, T_FUN)
 	assert:equal(self.player, nil, "Player already exists")
 
 	local x, y, face = Data.Rooms.get_spawn(GameStates.current_id, GameStates.prev_id)
@@ -356,7 +356,7 @@ function PlayerController:player_is_walking_or_running()
 end
 
 function PlayerController:update_foot_dust(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self:player_is_walking_or_running() then
 		self.foot_dust_timer = 0
 		return
@@ -380,7 +380,7 @@ function PlayerController:update_foot_dust(dt)
 end
 
 function PlayerController:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.player then return end
 
 	local skip_lighter_input = self.lighter_opened_this_frame
@@ -530,7 +530,7 @@ function PlayerController:update(dt)
 end
 
 function PlayerController:player_force_face_dir(dir)
-	assert:type(dir, "number")
+	assert:type(dir, T_NUM)
 	local body = self.player:get("body")
 	body.dir = dir
 	local anim_name = self:player_update_animation()
@@ -634,8 +634,8 @@ end
 
 if DEV then
 	local function view_number(id, value, sameline)
-	assert:type(id, "string")
-	assert:type(value, "boolean")
+	assert:type(id, T_STR)
+	assert:type(value, T_BOO)
 		Slab.Text(id)
 		Slab.SameLine()
 		Slab.Input(id, { Text = value, ReadOnly = true, NumbersOnly = true })
@@ -646,7 +646,7 @@ if DEV then
 
 	local function capability_checkbox(player, cap, label)
 	assert:entity(player)
-	assert:type(label, "string")
+	assert:type(label, T_STR)
 		local has = player:has(cap)
 		if Slab.CheckBox(has, label, { Id = "player_cap." .. label }) then
 			if has then
@@ -658,7 +658,7 @@ if DEV then
 	end
 
 	function PlayerController:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

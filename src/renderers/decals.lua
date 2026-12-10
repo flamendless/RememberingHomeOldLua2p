@@ -179,7 +179,7 @@ if DEV then
 	local debug_outline = false
 
 	function Decals.debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not Decals.debug_show then return end
 		Decals.debug_show = Slab.BeginWindow("renderer_decals", {
 			Title = "Decals",

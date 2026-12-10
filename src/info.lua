@@ -6,8 +6,8 @@ local Info = {
 local filename = "info.txt"
 
 local function insert_str(src, dest)
-	assert:type(src, "table")
-	assert:type(dest, "table")
+	assert:type(src, T_TAB)
+	assert:type(dest, T_TAB)
 	for k, v in pairs(src) do
 		local str = string.format("\t%s: %s\n", k, v)
 		table.insert(dest, str)

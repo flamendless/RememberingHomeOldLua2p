@@ -6,7 +6,7 @@ local Move = Concord.system({
 
 local function internal_move_by(e, is_repeat)
 	assert:entity(e)
-	assert:type(is_repeat, "boolean")
+	assert:type(is_repeat, T_BOO)
 	local pos = e:get("pos")
 	local move_by = e:get("move_by")
 

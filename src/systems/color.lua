@@ -13,7 +13,7 @@ local Color = Concord.system({
 Log.debug("TODO: (Brandon) implement checking for alpha_range")
 
 local function lerp_colors(lc, color)
-	assert:type(color, "string")
+	assert:type(color, T_TAB)
 	local duration = lc.duration
 	local delay = lc.delay
 	local next_value = lc.index + 1
@@ -243,9 +243,9 @@ end
 
 function Color:lerp_color(e, color, dur, ease)
 	assert((e.__isEntity and e:has("color")), e)
-	assert:type(color, "table")
-	assert:type(dur, "number")
-	assert:type_or_nil(ease, "string")
+	assert:type(color, T_TAB)
+	assert:type(dur, T_NUM)
+	assert:type_or_nil(ease, T_STR)
 	local e_color = e:get("color")
 	Flux.to(e_color.value, dur, {
 		[1] = color[1],

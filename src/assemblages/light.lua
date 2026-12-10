@@ -2,12 +2,12 @@ local Light = {}
 
 function Light.point(e, x, y, z, size, diffuse, dir)
 	assert:entity(e)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(z, "number")
-	assert:type(size, "number")
-	assert:type(diffuse, "table")
-	assert:type_or_nil(dir, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(z, T_NUM)
+	assert:type(size, T_NUM)
+	assert:type(diffuse, T_TAB)
+	assert:type_or_nil(dir, T_NUM)
 
 	e:give("id", "point_light")
 		:give("pos", x, y, z)
@@ -23,12 +23,12 @@ end
 
 function Light.spot(e, x, y, z, dir, size, diffuse)
 	assert:entity(e)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(z, "number")
-	assert:type(dir, "table")
-	assert:type(size, "number")
-	assert:type(diffuse, "table")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(z, T_NUM)
+	assert:type(dir, T_TAB)
+	assert:type(size, T_NUM)
+	assert:type(diffuse, T_TAB)
 
 	e:give("id", "spot_light")
 		:give("pos", x, y, z)
@@ -40,7 +40,7 @@ end
 function Light.fl_spot(e, e_player, sync_data)
 	assert:entity(e)
 	assert:entity(e_player)
-	assert:type(sync_data, "table")
+	assert:type(sync_data, T_TAB)
 
 	local p = 16
 	e:assemble(Light.spot, 0, 0, 1, { 1, 0, 0, 0.85 }, 164, { p, p, p })
@@ -68,14 +68,14 @@ end
 
 function Light.flame_stack(e, x, y, z, power, diffuse_key, max_health, consumption_rate, id)
 	assert:entity(e)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(z, "number")
-	assert:type(power, "number")
-	assert:type(diffuse_key, "string")
-	assert:type(max_health, "number")
-	assert:type(consumption_rate, "number")
-	assert:type(id, "string")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(z, T_NUM)
+	assert:type(power, T_NUM)
+	assert:type(diffuse_key, T_STR)
+	assert:type(max_health, T_NUM)
+	assert:type(consumption_rate, T_NUM)
+	assert:type(id, T_STR)
 
 	e:assemble(Light.point, x, y, z, power, Palette.get_diffuse(diffuse_key))
 		:give("id", id)
@@ -93,7 +93,7 @@ end
 
 function Light.lighter_flame(e, power)
 	assert:entity(e)
-	assert:type(power, "number")
+	assert:type(power, T_NUM)
 
 	Light.flame_stack(e, 0, 0, 9, power, "lighter_flame", 100, 0.15, "lighter_flame_pl")
 		:give("lighter_flame", power)
@@ -128,8 +128,8 @@ end
 
 function Light.player_ambient(e, power, diffuse_key)
 	assert:entity(e)
-	assert:type(power, "number")
-	assert:type(diffuse_key, "string")
+	assert:type(power, T_NUM)
+	assert:type(diffuse_key, T_STR)
 
 	Light.point(e, 0, 0, 9, power, Palette.get_diffuse(diffuse_key))
 	e:give("id", "player_ambient_pl")
@@ -138,8 +138,8 @@ end
 
 function Light.candle_flame(e, x, y, power)
 	assert:entity(e)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	power = power or 14
 
 	Light.flame_stack(e, x, y, 9, power, "candle_flame", 100, 0.08, "candle_flame_pl")

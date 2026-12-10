@@ -9,7 +9,7 @@ local EMPTY_FN = function() end
 
 function AnimationOld:setup_animation_data(e, new_tag)
 	assert(e.__isEntity and e:has("animation_old"), e)
-	assert:type(new_tag, "string")
+	assert:type(new_tag, T_STR)
 	if not e:has("multi_animation_data_old") then return end
 	local multi = e:get("multi_animation_data_old")
 	local data = multi.data[new_tag]
@@ -27,7 +27,7 @@ end
 
 function AnimationOld:setup_on_loop(e, animation)
 	assert:entity(e)
-	assert:type(animation, "string")
+	assert:type(animation, T_STR)
 	assert(animation.__isComponent, animation)
 	local on_loop = e:get("animation_on_loop")
 	local on_finish = e:get("animation_on_finish")
@@ -53,8 +53,8 @@ end
 
 function AnimationOld:setup_animation(e, data, on_loop)
 	assert:entity(e)
-	assert:type(data, "table")
-	assert:type(on_loop, "function")
+	assert:type(data, T_TAB)
+	assert:type(on_loop, T_FUN)
 
 	local animation = e:get("animation_old")
 	local current_tag = animation.current_tag
@@ -172,9 +172,9 @@ end
 
 function AnimationOld:switch_animation_tag(e, new_tag, base_tag, override)
 	assert:entity(e)
-	assert:type(new_tag, "string")
-	assert:type_or_nil(base_tag, "string")
-	assert:type_or_nil(override, "boolean")
+	assert:type(new_tag, T_STR)
+	assert:type_or_nil(base_tag, T_STR)
+	assert:type_or_nil(override, T_BOO)
 	self:setup_animation_data(e, new_tag)
 	local animation = e:get("animation_old")
 	local on_loop = self:setup_on_loop(e, animation)
@@ -199,7 +199,7 @@ function AnimationOld:switch_animation_tag(e, new_tag, base_tag, override)
 end
 
 function AnimationOld:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local animation = e:get("animation_old")
 		local anim8 = animation.anim8
@@ -244,7 +244,7 @@ end
 
 function AnimationOld:anim_pause_at_start(e, signal)
 	assert(e.__isEntity and e:has("animation_old"), e)
-	assert:type_or_nil(signal, "string")
+	assert:type_or_nil(signal, T_STR)
 	local anim = e:get("animation_old")
 	anim.anim8:pauseAtStart()
 	if signal then
@@ -254,7 +254,7 @@ end
 
 function AnimationOld:anim_pause_at_end(e, signal)
 	assert(e.__isEntity and e:has("animation_old"), e)
-	assert:type_or_nil(signal, "string")
+	assert:type_or_nil(signal, T_STR)
 	local anim = e:get("animation_old")
 	anim.anim8:pauseAtEnd()
 	if signal then
@@ -280,7 +280,7 @@ if DEV then
 	}
 
 	function Animation:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			DevTools.debug_anim.tag = nil
 			return

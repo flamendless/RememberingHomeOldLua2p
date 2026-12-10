@@ -9,7 +9,7 @@ function Dialogues.get(main, sub)
 end
 
 function Dialogues.check_signal(str)
-	assert:type(str, "string")
+	assert:type(str, T_STR)
 	local bool = stringx.starts_with(str, "_")
 	if not bool then
 		return false, "", true
@@ -26,7 +26,7 @@ function Dialogues.check_signal(str)
 end
 
 function Dialogues.validate(dialogue_t)
-	assert:type(dialogue_t, "table")
+	assert:type(dialogue_t, T_TAB)
 	if #dialogue_t == 0 then
 		return true
 	end

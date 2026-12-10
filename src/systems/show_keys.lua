@@ -2,7 +2,7 @@ local ShowKeys = Concord.system()
 
 local function asm(e, key)
 	assert:entity(e)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	e:give("atlas", Atlases.AtlasKeys.frames[key])
 	:give("sprite", "atlas_keys")
 	:give("ui_element")
@@ -17,8 +17,8 @@ end
 
 function ShowKeys:create_key_with_text(id, txt, key)
 	assert(Enums.show_keys[id], id)
-	assert:type(txt, "string")
-	assert:type(key, "string")
+	assert:type(txt, T_STR)
+	assert:type(key, T_STR)
 
 	local ww, wh = love.graphics.getDimensions()
 	self.keys[id] = Concord.entity(self.world)
@@ -50,8 +50,8 @@ local SKIP_HAND_TEX = Assemblages.HandDecal.HAND_TEX
 
 local function fade_ui_color(e, duration, on_complete)
 	assert:entity(e)
-	assert:type(duration, "number")
-	assert:type(on_complete, "function")
+	assert:type(duration, T_NUM)
+	assert:type_or_nil(on_complete, T_FUN)
 	Flux.to(e:get("color").value, duration, { [4] = 0 }):oncomplete(function()
 		e:destroy()
 		if on_complete then
@@ -123,7 +123,7 @@ function ShowKeys:show_skip()
 end
 
 function ShowKeys:fade_skip_hand(duration)
-	assert:type(duration, "number")
+	assert:type(duration, T_NUM)
 	duration = duration or 0.5
 
 	local hand = self.skip_hand or self.world:getEntityByKey("skip_hand")
@@ -210,7 +210,7 @@ end
 function ShowKeys:show_key(id, bool)
 	if not Settings.current.show_keys then return end
 	assert(Enums.show_keys[id], id)
-	assert:type(bool, "boolean")
+	assert:type(bool, T_BOO)
 
 	local e = self.keys[id]
 	assert(e ~= nil, id)
@@ -234,7 +234,7 @@ end
 function ShowKeys:show_key_at(id, bool, pos)
 	if not Settings.current.show_keys then return end
 	assert(Enums.show_keys[id], id)
-	assert:type(bool, "boolean")
+	assert:type(bool, T_BOO)
 	assert(pos:type() == "vec2")
 
 	local e = self.keys[id]
@@ -245,7 +245,7 @@ function ShowKeys:show_key_at(id, bool, pos)
 end
 
 function ShowKeys:destroy_key(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	if id == "skip" then
 		self:fade_skip_hand(0)
 		return
@@ -260,7 +260,7 @@ function ShowKeys:destroy_key(id)
 end
 
 function ShowKeys:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	self:sync_skip_labels()
 
 	if not Settings.current.show_keys then return end

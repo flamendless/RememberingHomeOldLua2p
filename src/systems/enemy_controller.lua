@@ -23,9 +23,9 @@ function EnemyController:init(world)
 end
 
 function EnemyController:spawn_enemy(enemy_type, x, y)
-	assert:type(enemy_type, "string")
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(enemy_type, T_STR)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	Concord.entity(self.world):assemble(Assemblages.Enemy.base, enemy_type, x, y)
 end
 
@@ -34,7 +34,7 @@ local function base_tag_for(anim_name)
 end
 
 function EnemyController:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local body = e:get("body")
 		body.dx = 0
@@ -75,7 +75,7 @@ end
 local cb_line_of_sight = true
 
 function EnemyController:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

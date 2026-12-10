@@ -18,7 +18,7 @@ end
 Resources.meta = Data.ResourcesList
 
 function Resources.get_meta(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	local src = Resources.meta[key]
 	assert(src, key .. " is invalid")
 	local t = tablex.copy(src)
@@ -30,7 +30,7 @@ function Resources.get_meta(key)
 end
 
 function Resources.set_resources(t)
-	assert:type(t, "table")
+	assert:type(t, T_TAB)
 	tablex.clear(Resources.data)
 	assert(#Resources.data == 0, Resources.data)
 	for k, _ in pairs(t) do
@@ -41,7 +41,7 @@ function Resources.set_resources(t)
 end
 
 function Resources.copy_array_images(resources)
-	assert:type(resources, "table")
+	assert:type(resources, T_TAB)
 	for k, v in pairs(resources.array_images) do
 		resources.images[k] = v
 	end

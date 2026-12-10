@@ -10,7 +10,7 @@ Concord.component("trigger", function(c, dir, once)
 end)
 
 Concord.component("on_trigger", function(c, signal, ...)
-	assert:type(signal, "string")
+	assert:type(signal, T_STR)
 	c.signal = signal
 	c.args = { ... }
 end)

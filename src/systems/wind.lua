@@ -54,9 +54,9 @@ function Wind:apply_gust(e, strength)
 end
 
 function Wind:on_blow_wind(strength, x, y, radius)
-	assert:type(strength, "number")
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(strength, T_NUM)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	radius = radius or DEFAULT_BLOW_RADIUS
 	local r2 = radius * radius
 
@@ -71,7 +71,7 @@ function Wind:on_blow_wind(strength, x, y, radius)
 end
 
 function Wind:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local blend = math.min(1, dt * 8)
 	for _, e in ipairs(self.pool) do
 		local windable = e:get("flame_windable")
@@ -83,7 +83,7 @@ end
 
 if DEV then
 	function Wind:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

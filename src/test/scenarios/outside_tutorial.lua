@@ -13,6 +13,7 @@ end
 
 local BACKDOOR_X = 485
 local FRONTDOOR_X = 351
+local SHED_INTERACT_X = 88
 local DOOR_APPROACH_SLOW_RADIUS = 96
 local DEFAULT_TEST_SPEED = 20
 local use_normal_game_speed = false
@@ -25,7 +26,10 @@ local function explore_door_approach_slow()
 		return false
 	end
 	local wait = TestHooks.get_tutorial() and TestHooks.get_tutorial().wait_kind
-	if wait ~= "reach_shed" and wait ~= "reach_house_window" then
+	if wait == "reach_shed" or wait == "shed_locked" then
+		return TestHooks.player_near_x(SHED_INTERACT_X, DOOR_APPROACH_SLOW_RADIUS)
+	end
+	if wait ~= "reach_house_window" then
 		return false
 	end
 	return TestHooks.player_near_x(BACKDOOR_X, DOOR_APPROACH_SLOW_RADIUS)
@@ -68,6 +72,23 @@ return {
 			hold = "left",
 			until_fn = function()
 				return TestHooks.tutorial_wait_is("shed_locked")
+			end,
+		},
+		{
+			label = "approach shed (locked)",
+			hold = "left",
+			until_fn = function()
+				if TestHooks.player_ready_to_interact_shed() then
+					return true
+				end
+				return TestHooks.player_west_of_shed_door()
+			end,
+		},
+		{
+			label = "align at shed (locked)",
+			hold = "right",
+			until_fn = function()
+				return TestHooks.player_ready_to_interact_shed()
 			end,
 		},
 		{

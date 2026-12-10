@@ -4,7 +4,7 @@ local TEXTURE_SIZE = 4
 local BUFFER = 256
 
 local function colors_from_base(color)
-	assert:type(color, "table")
+	assert:type(color, T_TAB)
 	local r, g, b = color[1], color[2], color[3]
 	local a = color[4] or 1
 	return
@@ -16,7 +16,7 @@ local function colors_from_base(color)
 end
 
 local function generate_texture(size)
-	assert:type(size, "number")
+	assert:type(size, T_NUM)
 	local data = love.image.newImageData(size, size)
 	local cx = (size - 1) * 0.5
 	local cy = (size - 1) * 0.5
@@ -34,7 +34,7 @@ local function generate_texture(size)
 end
 
 local function resolve_range(range, fallback)
-	assert:type(range, "table")
+	assert:type(range, T_TAB)
 	if type(range) == "table" then
 		return range.min or fallback.min, range.max or fallback.max
 	end
@@ -48,7 +48,7 @@ local PSAtmosphericSpecs = class({
 })
 
 function PSAtmosphericSpecs:new(config)
-	assert:type(config, "table")
+	assert:type(config, T_TAB)
 	local defs = Data.AtmosphericSpecs.defaults
 	self.blend_mode = config.blend_mode or defs.blend_mode
 	self.x = 0
@@ -57,7 +57,7 @@ function PSAtmosphericSpecs:new(config)
 end
 
 function PSAtmosphericSpecs:configure(config)
-	assert:type(config, "table")
+	assert:type(config, T_TAB)
 	local defs = Data.AtmosphericSpecs.defaults
 	local zone = config
 	local speed = zone.speed or config.speed or defs.speed
@@ -139,15 +139,15 @@ function PSAtmosphericSpecs:get_emission_rect(draw_x, draw_y)
 end
 
 function PSAtmosphericSpecs:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.system then
 		self.system:update(dt)
 	end
 end
 
 function PSAtmosphericSpecs:draw(x, y)
-	assert:type_or_nil(x, "number")
-	assert:type_or_nil(y, "number")
+	assert:type_or_nil(x, T_NUM)
+	assert:type_or_nil(y, T_NUM)
 	if not self.system or self.system:getCount() == 0 then
 		return
 	end

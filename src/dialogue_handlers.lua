@@ -1,13 +1,13 @@
 local DialogueHandlers = {}
 
 function DialogueHandlers.is_dunder_dialogue_key(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	return key:match("^__(.-)__$") ~= nil
 end
 
 local function room_switch_lights_off(world, switch_id)
 	assert:world(world)
-	assert:type_or_nil(switch_id, "string")
+	assert:type_or_nil(switch_id, T_STR)
 
 	switch_id = switch_id or "room"
 	local ls = world:getSystem(ECS.get_system_class("light_switch"))
@@ -34,7 +34,7 @@ end
 
 function DialogueHandlers.resolve_interact_dialogue_key(world, dialogue_key)
 	assert:world(world)
-	assert:type(dialogue_key, "string")
+	assert:type(dialogue_key, T_STR)
 	if dialogue_key == Enums.dialogue_knot.__light_switch__
 		or dialogue_key == Enums.dialogue_knot.__light_switch_min__ then
 		local on_knot = Enums.dialogue_knot.__light_switch_on__

@@ -10,7 +10,7 @@ function MouseHover:init(world)
 end
 
 function MouseHover:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_bb_emit) do
 		local hoverable = e:get("hoverable")
 

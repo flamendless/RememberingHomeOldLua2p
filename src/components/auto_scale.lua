@@ -1,8 +1,8 @@
 Concord.component("auto_scale", function(c, tw, th, is_proportion, is_floored)
-	assert:type(tw, "number")
-	assert:type(th, "number")
-	assert:type_or_nil(is_proportion, "boolean")
-	assert:type_or_nil(is_floored, "boolean")
+	assert:type(tw, T_NUM)
+	assert:type(th, T_NUM)
+	assert:type_or_nil(is_proportion, T_BOO)
+	assert:type_or_nil(is_floored, T_BOO)
 	c.tw = tw
 	c.th = th
 	c.is_proportion = is_proportion or false

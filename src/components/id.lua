@@ -1,6 +1,6 @@
 Concord.component("id", function(c, id, sub_id)
-	assert:type(id, "string")
-	assert:type_or_nil(sub_id, "string")
+	assert:type(id, T_STR)
+	assert:type_or_nil(sub_id, T_STR)
 	c.value = id
 	c.sub_id = sub_id
 end)

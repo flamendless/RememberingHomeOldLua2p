@@ -17,7 +17,7 @@ end
 
 function Systems:set_system_to(id, bool)
 	assert(Enums.ui_system[id], id)
-	assert:type(bool, "boolean")
+	assert:type(bool, T_BOO)
 	assert(system_classes[id] ~= nil, id)
 	local sys = self.world:getSystem(system_classes[id])
 	sys:setEnabled(bool)
@@ -30,7 +30,7 @@ function Systems:dialogue_to_inventory()
 end
 
 function Systems:inventory_to_notes(reversed)
-	assert:type_or_nil(reversed, "boolean")
+	assert:type_or_nil(reversed, T_BOO)
 	if not reversed then
 		self:set_system_to(Enums.ui_system.inventory, false)
 		self:set_system_to(Enums.ui_system.notes, true)

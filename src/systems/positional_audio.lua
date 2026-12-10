@@ -79,7 +79,7 @@ function PositionalAudio:cleanup_oneshots()
 end
 
 function PositionalAudio:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local listeners = self.pool_listener
 	if #listeners > 0 then
 		local e = listeners[1]
@@ -121,8 +121,8 @@ function PositionalAudio:get_player()
 end
 
 function PositionalAudio:play_positional_sound(source, x, y, opts)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	opts = opts or {}
 
 	local template = Audio.resolve_source(source)
@@ -162,7 +162,7 @@ function PositionalAudio:play_sound_on_entity(e, source, opts)
 end
 
 function PositionalAudio:play_sound_on_player(source, opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	local e_player = self:get_player()
 	if not e_player then
@@ -179,7 +179,7 @@ function PositionalAudio:resolve_event_source(source)
 end
 
 function PositionalAudio:play_event_sound(opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	local source = self:resolve_event_source(opts.source)
 	if not source then
@@ -227,7 +227,7 @@ if DEV or TEST.mode then
 	end
 
 	function PositionalAudio:track_debug_sound(source, active, opts)
-		assert:type_or_nil(opts, "table")
+		assert:type_or_nil(opts, T_TAB)
 		opts = opts or {}
 		if opts.relative then
 			return
@@ -242,7 +242,7 @@ if DEV or TEST.mode then
 	end
 
 	function PositionalAudio:update_debug_entries(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		for i = #self.debug_entries, 1, -1 do
 			local entry = self.debug_entries[i]
 			local active = entry.active
@@ -318,7 +318,7 @@ if DEV then
 	end
 
 	function PositionalAudio:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

@@ -1,13 +1,13 @@
 Concord.component("path", function(c, points, max, current_point)
-	assert:type(points, "table")
+	assert:type(points, T_TAB)
 	if max then
 		assert((type(max) == "number" and max > 0), max)
 	end
-	assert:type_or_nil(current_point, "number")
+	assert:type_or_nil(current_point, T_NUM)
 
 	for _, v in ipairs(points) do
-		assert:type(v.x, "number")
-		assert:type(v.y, "number")
+		assert:type(v.x, T_NUM)
+		assert:type(v.y, T_NUM)
 	end
 
 	c.points = points
@@ -18,7 +18,7 @@ Concord.component("path", function(c, points, max, current_point)
 end)
 
 Concord.component("path_speed", function(c, speed)
-	assert:type(speed, "number")
+	assert:type(speed, T_NUM)
 	c.value = speed
 end)
 

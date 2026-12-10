@@ -1,9 +1,9 @@
 local UIWrapper = {}
 
 function UIWrapper.edit_number(id, value, is_int)
-	assert:type(id, "string")
-	assert:type(value, "number")
-	assert:type_or_nil(is_int, "boolean")
+	assert:type(id, T_STR)
+	assert:type(value, T_NUM)
+	assert:type_or_nil(is_int, T_BOO)
 	local v = value
 	local initial = value
 	if is_int then
@@ -26,9 +26,9 @@ function UIWrapper.edit_number(id, value, is_int)
 end
 
 function UIWrapper.edit_range(id, value, min, max, is_int, disabled)
-	assert:type(id, "string")
-	assert:type(value, "number")
-	assert:type_or_nil(is_int, "boolean")
+	assert:type(id, T_STR)
+	assert:type(value, T_NUM)
+	assert:type_or_nil(is_int, T_BOO)
 	local initial = value
 	Slab.Text(id .. ":")
 	Slab.SameLine()
@@ -49,7 +49,7 @@ function UIWrapper.edit_range(id, value, min, max, is_int, disabled)
 end
 
 function UIWrapper.color(color)
-	assert:type(color, "table")
+	assert:type(color, T_TAB)
 	assert(#color == 4 or #color == 3)
 	color[1] = UIWrapper.edit_range("r", color[1], 0, 1)
 	color[2] = UIWrapper.edit_range("g", color[2], 0, 1)
@@ -60,9 +60,9 @@ function UIWrapper.color(color)
 end
 
 function UIWrapper.edit_range_table(id, range, min, max, is_int)
-	assert:type(id, "string")
-	assert:type(range, "table")
-	assert:type(is_int, "boolean")
+	assert:type(id, T_STR)
+	assert:type(range, T_TAB)
+	assert:type(is_int, T_BOO)
 	local vmin, cmin = UIWrapper.edit_range(id .. ".min", range.min, min, max, is_int)
 	range.min = vmin
 	local vmax, cmax = UIWrapper.edit_range(id .. ".max", range.max, min, max, is_int)

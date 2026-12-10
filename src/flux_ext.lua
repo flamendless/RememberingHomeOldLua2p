@@ -26,7 +26,7 @@ local function untrack(obj, tween)
 end
 
 function Flux.to(obj, time, vars)
-	assert:type(time, "number")
+	assert:type(time, T_NUM)
 	local tween = BaseFlux.to(obj, time, vars)
 	track(obj, tween)
 	tween:oncomplete(function()
@@ -36,12 +36,12 @@ function Flux.to(obj, time, vars)
 end
 
 function Flux.update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	return BaseFlux.update(dt)
 end
 
 function Flux.remove(x)
-	assert:type(x, "number")
+	assert:type(x, T_NUM)
 	return BaseFlux.remove(x)
 end
 

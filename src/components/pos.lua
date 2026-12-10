@@ -2,9 +2,9 @@
 Concord.component("pos_vec2")
 
 Concord.component("pos", function(c, x, y, z)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type_or_nil(z, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type_or_nil(z, T_NUM)
 	c.x = x
 	c.y = y
 	c.z = z
@@ -14,14 +14,14 @@ Concord.component("pos", function(c, x, y, z)
 end)
 
 Concord.component("ref_pos_vec2", function(c, x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	c.value = vec2(x, y)
 end)
 
 Concord.component("size", function(c, w, h)
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	c.w = w
 	c.h = h
 end)

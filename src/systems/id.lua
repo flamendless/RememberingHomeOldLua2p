@@ -62,7 +62,7 @@ if DEV then
 	end
 
 	function ID:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

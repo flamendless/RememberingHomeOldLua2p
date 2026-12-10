@@ -11,7 +11,7 @@ function BloodBar.init()
 end
 
 function BloodBar:new(opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	self.shader = love.graphics.newShader(Shaders.paths.blood_bar)
 	if opts.enabled then
@@ -35,16 +35,16 @@ function BloodBar:new(opts)
 end
 
 function BloodBar:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.enabled then return end
 	self.data.time = self.data.time + dt * self.data.speed
 end
 
 function BloodBar:draw(x, y, w, h)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	if not self.enabled then return end
 	self.shader:send("time", self.data.time)
 	self.shader:send("opacity", self.data.opacity)

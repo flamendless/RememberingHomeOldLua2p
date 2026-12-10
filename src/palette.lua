@@ -107,22 +107,22 @@ Palette.diffuse = {
 Log.debug("TODO: finalize")
 
 function Palette.get(color, alpha)
-	assert:type(color, "string")
+	assert:type(color, T_STR)
 	assert(Palette.colors[color], color)
-	assert:type_or_nil(alpha, "number")
+	assert:type_or_nil(alpha, T_NUM)
 	local c = Palette.colors[color]
 	local a = alpha or c[4] or 1
 	return { c[1], c[2], c[3], a }
 end
 
 function Palette.get_diffuse(color)
-	assert:type(color, "string")
+	assert:type(color, T_STR)
 	assert(Palette.diffuse[color], color)
 	return { unpack(Palette.diffuse[color]) }
 end
 
 function Palette.spark_colors_from_tier(tier_color)
-	assert:type(tier_color, "table")
+	assert:type(tier_color, T_TAB)
 	local r, g, b = tier_color[1], tier_color[2], tier_color[3]
 	local peak = math.max(r, g, b, 1)
 	local scale = 1 / peak

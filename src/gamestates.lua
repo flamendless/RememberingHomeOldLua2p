@@ -9,8 +9,8 @@ local GameStates = {
 }
 
 function GameStates.after(delay, fn)
-	assert:type(delay, "number")
-	assert:type(fn, "function")
+	assert:type(delay, T_NUM)
+	assert:type(fn, T_FUN)
 	local token = GameStates.scene_token
 	return Timer.after(delay, function()
 		if token ~= GameStates.scene_token then
@@ -41,7 +41,7 @@ function GameStates.preload()
 end
 
 function GameStates.start(resources)
-	assert:type(resources, "table")
+	assert:type(resources, T_TAB)
 	Resources.set_resources(resources)
 	GameStates.is_ready = true
 	GameStates.world = Concord.world()
@@ -127,7 +127,7 @@ function GameStates.start(resources)
 end
 
 function GameStates.switch(next_id)
-	assert:type(next_id, "string")
+	assert:type(next_id, T_STR)
 
 	GameStates.is_ready = false
 	if GameStates.world then
@@ -153,7 +153,7 @@ function GameStates.switch_to_previous()
 end
 
 function GameStates.update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not GameStates.is_ready then return end
 	JPROF.push("gs state update")
 	if DEV and DevTools.cli.show then return end
@@ -178,13 +178,13 @@ function GameStates.draw()
 end
 
 function GameStates.keypressed(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	if not GameStates.is_ready then return end
 	GameStates.world:emit("state_keypressed", key)
 end
 
 function GameStates.keyreleased(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	if not GameStates.is_ready then return end
 	GameStates.world:emit("state_keyreleased", key)
 end

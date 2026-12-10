@@ -58,9 +58,9 @@ function Ants:generate_ants(n, start_p, end_p, path_repeat, ms, opts)
 	assert(type(n) == "number" and n > 0, n)
 	assert(start_p:type() == "vec2", start_p)
 	assert(end_p:type() == "vec2", end_p)
-	assert:type(path_repeat, "boolean")
-	assert:type(ms, "number")
-	assert:type_or_nil(opts, "table")
+	assert:type(path_repeat, T_BOO)
+	assert:type(ms, T_NUM)
+	assert:type_or_nil(opts, T_TAB)
 
 	local sx, sy = start_p:unpack()
 	local ex, ey = end_p:unpack()
@@ -114,7 +114,7 @@ function Ants:generate_ants(n, start_p, end_p, path_repeat, ms, opts)
 end
 
 function Ants:set_ants_visibility(bool)
-	assert:type(bool, "boolean")
+	assert:type(bool, T_BOO)
 
 	if #self.pool == 0 then
 		Log.warn("pool is 0")
@@ -136,7 +136,7 @@ function Ants:move_ants()
 end
 
 function Ants:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local saf = e:get("scatter_away_from")
 		if saf then
@@ -198,7 +198,7 @@ if DEV then
 	}
 
 	function Ants:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

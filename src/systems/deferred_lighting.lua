@@ -253,12 +253,12 @@ function DeferredLighting:start_flicker(e)
 end
 
 function DeferredLighting:set_draw(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	self.ev_draw_main_id = id
 end
 
 function DeferredLighting:set_ambiance(t)
-	assert:type(t, "table")
+	assert:type(t, T_TAB)
 	if not self.orig_ambiance then
 		self.orig_ambiance = { unpack(t) }
 	end
@@ -266,7 +266,7 @@ function DeferredLighting:set_ambiance(t)
 end
 
 function DeferredLighting:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	self.timer:update(dt)
 	self:update_light_ramp(dt)
 	self:update_light_fading(dt)
@@ -277,7 +277,7 @@ function DeferredLighting:apply_ambiance()
 end
 
 function DeferredLighting:disable_all_lights(opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	for _, e in ipairs(self.pool) do
 		self:stop_flicker(e)
@@ -300,7 +300,7 @@ end
 
 function DeferredLighting:set_light_enabled(e, enabled)
 	assert:entity(e)
-	assert:type(enabled, "boolean")
+	assert:type(enabled, T_BOO)
 	if e:has("light_ramp") then
 		local ramp = e:get("light_ramp")
 		if not enabled and ramp.instant_off then
@@ -321,7 +321,7 @@ end
 
 function DeferredLighting:begin_light_ramp(e, to_on)
 	assert:entity(e)
-	assert:type(to_on, "boolean")
+	assert:type(to_on, T_BOO)
 	local ramp = e:get("light_ramp")
 	if not ramp then
 		return
@@ -353,7 +353,7 @@ function DeferredLighting:begin_light_ramp(e, to_on)
 end
 
 function DeferredLighting:update_light_ramp(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_ramp) do
 		local ramp = e:get("light_ramp")
 		if ramp.active then
@@ -398,7 +398,7 @@ end
 
 function DeferredLighting:toggle_light_group(group_id, state)
 	assert(Enums.light_group[group_id], group_id)
-	assert:type(state, "boolean")
+	assert:type(state, T_BOO)
 	for _, other in ipairs(self.groups[group_id]) do
 		self:set_light_enabled(other, state)
 	end
@@ -406,7 +406,7 @@ end
 
 function DeferredLighting:light_group_set_disable(group_id, is_d, e)
 	assert(Enums.light_group[group_id], group_id)
-	assert:type(is_d, "boolean")
+	assert:type(is_d, T_BOO)
 	assert:entity(e)
 
 	for _, other in ipairs(self.groups[group_id]) do
@@ -427,7 +427,7 @@ function DeferredLighting:update_light_pos(e)
 end
 
 function DeferredLighting:update_light_radius_group(group_id, e)
-	assert:type(group_id, "string")
+	assert:type(group_id, T_STR)
 	assert:entity(e)
 	local pl = e:get("point_light")
 	for _, other in ipairs(self.groups[group_id]) do
@@ -443,7 +443,7 @@ function DeferredLighting:update_light_radius_group(group_id, e)
 end
 
 function DeferredLighting:update_light_pos_group(group_id, e, prop)
-	assert:type(group_id, "string")
+	assert:type(group_id, T_STR)
 	assert:entity(e)
 	local pos = e:get("pos")
 	for _, other in ipairs(self.groups[group_id]) do
@@ -468,7 +468,7 @@ function DeferredLighting:update_light_diffuse(e)
 end
 
 function DeferredLighting:update_light_diff_group(group_id, e, prop)
-	assert:type(group_id, "string")
+	assert:type(group_id, T_STR)
 	assert:entity(e)
 	local diff = e:get("diffuse").value
 	for _, other in ipairs(self.groups[group_id]) do
@@ -494,7 +494,7 @@ function DeferredLighting:update_light_dir(e)
 end
 
 function DeferredLighting:update_light_fading(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_fading) do
 		local ramping = e:has("light_ramp") and e:get("light_ramp").active
 		if not ramping and not e:has("light_disabled") then
@@ -672,7 +672,7 @@ end
 
 function DeferredLighting:flicker_sync(main, others)
 	assert(main.__isEntity, main)
-	assert:type(others, "table")
+	assert:type(others, T_TAB)
 	local main_diff = main:get("diffuse").value
 	local is_off = main_diff[1] == 0
 	for _, e in ipairs(others) do
@@ -711,14 +711,14 @@ if DEV then
 	end
 
 	function DeferredLighting:debug_on_toggle(event)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 		if event ~= "deferred_lighting" then return end
 		self.debug_show = not self.debug_show
 		flags.ambiance = not self.debug_show
 	end
 
 	function DeferredLighting:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then return end
 		self.debug_show = Slab.BeginWindow("deferred_lighting", {
 			Title = "DeferredLighting",
@@ -793,7 +793,7 @@ if DEV then
 	end
 
 	function DeferredLighting:debug_edit(pool, group_id)
-		assert:type_or_nil(group_id, "string")
+		assert:type_or_nil(group_id, T_STR)
 		for i, e in ipairs(pool) do
 			if group_id and i ~= 1 then
 				return

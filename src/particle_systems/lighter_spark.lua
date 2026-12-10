@@ -38,7 +38,7 @@ local PRESETS = {
 }
 
 local function generate_light_dot_texture(size)
-	assert:type(size, "number")
+	assert:type(size, T_NUM)
 	Log.trace("generating lighter spark texture", size, "x", size)
 	local data = love.image.newImageData(size, size)
 	local cx, cy = size / 2, size / 2
@@ -94,7 +94,7 @@ function PSLighterSpark:create_system()
 end
 
 function PSLighterSpark:configure(tier_color, dir, preset)
-	assert:type(dir, "number")
+	assert:type(dir, T_NUM)
 	self.system = self:create_system()
 	local ps = self.system
 
@@ -114,9 +114,9 @@ function PSLighterSpark:configure(tier_color, dir, preset)
 end
 
 function PSLighterSpark:burst(x, y, dir)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(dir, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(dir, T_NUM)
 	self.x = x + HP.emitter_offset_x * (dir or 1)
 	self.y = y + HP.emitter_offset_y
 	self.system:emit(self.emit_count)
@@ -132,7 +132,7 @@ function PSLighterSpark:burst(x, y, dir)
 end
 
 function PSLighterSpark:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.system or self.system:getCount() == 0 then
 		return
 	end
@@ -145,8 +145,8 @@ function PSLighterSpark:is_alive()
 end
 
 function PSLighterSpark:draw(x, y)
-	assert:type_or_nil(x, "number")
-	assert:type_or_nil(y, "number")
+	assert:type_or_nil(x, T_NUM)
+	assert:type_or_nil(y, T_NUM)
 	if not self:is_alive() then
 		return
 	end
@@ -172,25 +172,25 @@ function LighterSparkPool:acquire()
 end
 
 function LighterSparkPool:burst_subtle(x, y, dir, tier_color)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(dir, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(dir, T_NUM)
 	local burst = self:acquire()
 	burst:configure(tier_color, dir, PRESETS[Enums.lighter_spark_intensity.subtle])
 	burst:burst(x, y, dir)
 end
 
 function LighterSparkPool:burst_strong(x, y, dir, tier_color)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(dir, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(dir, T_NUM)
 	local burst = self:acquire()
 	burst:configure(tier_color, dir, PRESETS[Enums.lighter_spark_intensity.strong])
 	burst:burst(x, y, dir)
 end
 
 function LighterSparkPool:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, burst in ipairs(self.pool) do
 		burst:update(dt)
 	end

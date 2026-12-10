@@ -10,15 +10,15 @@ local MIN_COORD = -1e6
 local MAX_COORD = 1e6
 
 local function is_sane_number(n)
-	assert:type(n, "number")
+	assert:type(n, T_NUM)
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
 end
 
 local function is_sane_rect(x, y, w, h)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	return is_sane_number(x)
 		and is_sane_number(y)
 		and is_sane_number(w)
@@ -50,7 +50,7 @@ local function get_query_rect(self)
 	end
 
 	local function sane(n)
-	assert:type(n, "number")
+	assert:type(n, T_NUM)
 		return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
 	end
 
@@ -95,7 +95,7 @@ end
 
 local function is_blocked_by_wall(pool, e, dir)
 	assert:entity(e)
-	assert:type(dir, "number")
+	assert:type(dir, T_NUM)
 	local rx, ry, rw, rh = pool:getRect(e)
 	local qx, qy, qw, qh
 	if dir > 0 then
@@ -146,7 +146,7 @@ end
 local function is_in_interact_range(e, e_other, pool, reach_scale)
 	assert:entity(e)
 	assert:entity(e_other)
-	assert:type(reach_scale, "number")
+	assert:type(reach_scale, T_NUM)
 	if not (e:has("collider") and e_other:has("collider")) then
 		return false
 	end
@@ -160,7 +160,7 @@ end
 local function in_interact_range_with_caps(e, e_other, pool, reach_scale)
 	assert:entity(e)
 	assert:entity(e_other)
-	assert:type(reach_scale, "number")
+	assert:type(reach_scale, T_NUM)
 	if not (e:has("can_interact") and e_other:has("interactive")) then
 		return false
 	end
@@ -179,7 +179,7 @@ function BumpCollision:init(world)
 end
 
 function BumpCollision:preupdate(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool:getItems()) do
 		e:get("collider").is_hit = false
 		if e:has("hit_wall") then
@@ -191,7 +191,7 @@ function BumpCollision:preupdate(dt)
 end
 
 function BumpCollision:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local x, y, w, h = get_query_rect(self)
 
 	local pool = self.pool
@@ -451,9 +451,9 @@ if DEV then
 	fnt:setFilter("nearest", "nearest")
 
 	local function edit(field_key, value, t)
-		assert:type(field_key, "string")
-		assert:type(value, "number")
-		assert:type(t, "table")
+		assert:type(field_key, T_STR)
+		assert:type(value, T_NUM)
+		assert:type(t, T_TAB)
 		Slab.Text(field_key .. ":")
 		Slab.SameLine()
 		local changed = Slab.Input(field_key, {
@@ -471,7 +471,7 @@ if DEV then
 	local tbl_n = { Text = "", ReturnOnText = false, NumbersOnly = true }
 
 	function BumpCollision:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			flags.bodies = false
 			return

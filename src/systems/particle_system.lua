@@ -7,7 +7,7 @@ function ParticleSystem:init(world)
 end
 
 function ParticleSystem:setup_particle_system(t)
-	assert:type(t, "table")
+	assert:type(t, T_TAB)
 	local t_names = functional.map(t, function(v)
 		return v:type()
 	end)
@@ -49,7 +49,7 @@ function ParticleSystem:set_particle_system(id_or_ids, mode, ...)
 end
 
 function ParticleSystem:update_particle_system(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, ps in ipairs(self.ps) do
 		if ps.system:isActive() then
 			if ps.update_ex then

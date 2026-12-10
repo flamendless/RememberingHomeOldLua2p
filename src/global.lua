@@ -2,6 +2,13 @@ GAME_SPEED_MULT = GAME_SPEED_MULT or 1
 MAX_Z = 99
 CAM_BAR_RATIO = 0.2
 
+T_NUM = "number"
+T_STR = "string"
+T_TAB = "table"
+T_BOO = "boolean"
+T_USR = "userdata"
+T_FUN = "function"
+
 if DEV then
 	love.filesystem.setRequirePath(love.filesystem.getRequirePath() .. ";modules/?.lua")
 	local os = love.system.getOS()

@@ -3,7 +3,7 @@ Concord.component("locked")
 Concord.component("is_door")
 
 Concord.component("is_door_ev", function(c, event)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 	c.event = event
 end)
 
@@ -23,8 +23,8 @@ Concord.component("within_interactive", function(c, entity)
 end)
 
 Concord.component("interactive_req_player_dir", function(c, x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	c.x = x
 	c.y = y
 end)

@@ -10,8 +10,8 @@ function Candle:init(world)
 end
 
 function Candle:spawn_candle(x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 
 	local flame_y = y + FLAME_OFFSET_Y
 	local e_flame = Concord.entity(self.world):assemble(Assemblages.Light.candle_flame, x, flame_y)
@@ -19,7 +19,7 @@ function Candle:spawn_candle(x, y)
 end
 
 function Candle:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local candle = e:get("candle")
 		local e_flame = candle.e_flame

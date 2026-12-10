@@ -8,7 +8,7 @@ function Typewriter:init(world)
 end
 
 function Typewriter:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		if not e:has("text_can_proceed") and not e:has("text_skipped") then
 			local text = e:get("text")

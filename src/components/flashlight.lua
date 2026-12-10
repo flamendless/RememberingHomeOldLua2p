@@ -18,8 +18,8 @@ function c_bs:set(state)
 end
 
 Concord.component("fl_spawn_offset", function(c, x, y)
-	assert:type_or_nil(x, "number")
-	assert:type_or_nil(y, "number")
+	assert:type_or_nil(x, T_NUM)
+	assert:type_or_nil(y, T_NUM)
 
 	c.x = x or 0
 	c.y = y or 0

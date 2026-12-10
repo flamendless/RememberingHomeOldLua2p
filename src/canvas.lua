@@ -3,7 +3,7 @@ local Canvas = class({
 })
 
 function Canvas.init_canvases(canvases)
-	assert:type(canvases, "table")
+	assert:type(canvases, T_TAB)
 	local game_size = { x = 128, y = 32 }
 	local ww, wh = love.graphics.getDimensions()
 	local scale = math.min(ww / game_size.x, wh / game_size.y)
@@ -69,12 +69,12 @@ function Canvas.create_main(canvases)
 end
 
 function Canvas:new_default(x, y, width, height, rotation, scale)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(width, "number")
-	assert:type(height, "number")
-	assert:type(rotation, "number")
-	assert:type(scale, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(width, T_NUM)
+	assert:type(height, T_NUM)
+	assert:type(rotation, T_NUM)
+	assert:type(scale, T_NUM)
 	self.canvas = love.graphics.newCanvas(width, height)
 	self.canvas:setFilter("nearest", "nearest")
 	self.x, self.y = x, y
@@ -85,7 +85,7 @@ function Canvas:new_default(x, y, width, height, rotation, scale)
 end
 
 function Canvas:new_from_table(tbl)
-	assert:type(tbl, "table")
+	assert:type(tbl, T_TAB)
 	self.x = tbl.x
 	self.y = tbl.y
 	self.width = tbl.width
@@ -109,12 +109,12 @@ function Canvas:new_from_canvas(source)
 end
 
 function Canvas:new(x, y, width, height, rotation, scale)
-	assert:one_of(type(x), { "number", "table" }, x)
-	assert:type_or_nil(y, "number")
-	assert:type_or_nil(width, "number")
-	assert:type_or_nil(height, "number")
-	assert:type_or_nil(rotation, "number")
-	assert:type_or_nil(scale, "number")
+	assert:one_of(type(x), { T_NUM, T_TAB }, x)
+	assert:type_or_nil(y, T_NUM)
+	assert:type_or_nil(width, T_NUM)
+	assert:type_or_nil(height, T_NUM)
+	assert:type_or_nil(rotation, T_NUM)
+	assert:type_or_nil(scale, T_NUM)
 	if type(x) == "table" then
 		if x.type and x:type() == "Canvas" then
 			self:new_from_canvas(x)
@@ -127,12 +127,12 @@ function Canvas:new(x, y, width, height, rotation, scale)
 end
 
 function Canvas:set(x, y, width, height, rotation, scale)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(width, "number")
-	assert:type(height, "number")
-	assert:type_or_nil(rotation, "number")
-	assert:type_or_nil(scale, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(width, T_NUM)
+	assert:type(height, T_NUM)
+	assert:type_or_nil(rotation, T_NUM)
+	assert:type_or_nil(scale, T_NUM)
 	local _x, _y, _w, _h, _rotation, _scale
 
 	if type(x) == "number" then
@@ -184,7 +184,7 @@ function Canvas:detach()
 end
 
 function Canvas:override_draw(fn)
-	assert:type(fn, "function")
+	assert:type(fn, T_FUN)
 	self:attach()
 	fn()
 	self:detach()

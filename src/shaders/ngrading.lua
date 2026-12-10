@@ -31,9 +31,9 @@ local NGrading = class({
 local default_setting = { linear = true, dpiscale = 1 }
 
 function NGrading:new(res_id, res_id2, is_active)
-	assert:type_or_nil(is_active, "boolean")
-	assert:type(res_id, "string")
-	assert:type_or_nil(res_id2, "string")
+	assert:type_or_nil(is_active, T_BOO)
+	assert:type(res_id, T_STR)
+	assert:type_or_nil(res_id2, T_STR)
 	local lut_size = Settings.current.graphics_quality == "low" and 16 or 64
 	local lut_img = Resources.data.image_data[res_id .. "_" .. lut_size]
 	local effect
@@ -95,7 +95,7 @@ end
 function NGrading:new_multi(img, img2, cs)
 	assert(img:type() == "ImageData", img)
 	assert(img2:type() == "ImageData", img2)
-	assert:type(cs, "number")
+	assert:type(cs, T_NUM)
 	local data = img
 	local data2 = img2
 	local tw = math.floor(data:getWidth() / cs)
@@ -160,7 +160,7 @@ function NGrading:get_shader()
 end
 
 function NGrading:set_dt(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.is_multi and self.is_active then
 		self.shader:send("u_time", dt)
 	end

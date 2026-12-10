@@ -13,7 +13,7 @@ function BehaviorTree:init(world)
 end
 
 function BehaviorTree:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local bt = e:get("behavior_tree")
 		bt.result = bt.beehive(self.world, e)

@@ -43,7 +43,7 @@ function Camera:init(world)
 end
 
 function Camera:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.follow and self.to_follow then
 		local x, y = self:get_follow_coords(self.to_follow)
 		self.main_camera:setPosition(x, y)
@@ -52,10 +52,10 @@ end
 
 function Camera:set_camera_transform(camera, t)
 	assert(Gamera.isCamera(camera), camera)
-	assert:type(t, "table")
-	assert:type_or_nil(t.x, "number")
-	assert:type_or_nil(t.y, "number")
-	assert:type_or_nil(t.scale, "number")
+	assert:type(t, T_TAB)
+	assert:type_or_nil(t.x, T_NUM)
+	assert:type_or_nil(t.y, T_NUM)
+	assert:type_or_nil(t.scale, T_NUM)
 	--INFO: ALWAYS SET SCALE FIRST BEFORE POSITION
 	local scale = camera:getScale()
 	camera:setScale(t.scale or scale)
@@ -81,7 +81,7 @@ end
 
 function Camera:camera_follow(target, dur)
 	assert(target.__isEntity, target)
-	assert:type(dur, "number")
+	assert:type(dur, T_NUM)
 	self.follow = true
 	local cx, cy = self.main_camera:getPosition()
 	local tx, ty = self:get_follow_coords(target)
@@ -205,7 +205,7 @@ function Camera:prepare_screen_shake()
 end
 
 function Camera:finalize_screen_shake(very_final)
-	assert:type_or_nil(very_final, "boolean")
+	assert:type_or_nil(very_final, T_BOO)
 	assert(self.init_screen_shake ~= nil, "make sure to emit 'prepare_screen_shake' first")
 	self.main_camera:setPosition(self.init_screen_shake.x, self.init_screen_shake.y)
 	self.main_camera:setScale(self.init_screen_shake.scale)
@@ -248,14 +248,14 @@ if DEV then
 	}
 
 	function Camera:toggle_debug_show(id)
-		assert:type(id, "string")
+		assert:type(id, T_STR)
 		if id == "camera" then
 			self.debug_show = not self.debug_show
 		end
 	end
 
 	function Camera:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end
@@ -440,7 +440,7 @@ if DEV then
 	end
 
 	function Camera:debug_on_drag(bool)
-		assert:type(bool, "boolean")
+		assert:type(bool, T_BOO)
 		self.follow = not bool
 	end
 
@@ -457,7 +457,7 @@ if DEV then
 	end
 
 	function Camera:debug_on_toggle(event)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 		if event ~= "camera" then return end
 		self.debug_show = not self.debug_show
 	end

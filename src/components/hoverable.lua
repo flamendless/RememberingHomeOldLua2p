@@ -6,15 +6,15 @@ Concord.component("hoverable", function(c)
 end)
 
 Concord.component("hover_change_color", function(c, target, step)
-	assert:type(target, "table")
-	assert:type(step, "number")
+	assert:type(target, T_TAB)
+	assert:type(step, T_NUM)
 	c.target = target
 	c.step = step
 end)
 
 Concord.component("hover_change_scale", function(c, target, step)
-	assert:type(target, "number")
-	assert:type(step, "number")
+	assert:type(target, T_NUM)
+	assert:type(step, T_NUM)
 	c.target = target
 	c.step = step
 end)

@@ -58,7 +58,7 @@ function Inventory:open_inventory()
 end
 
 function Inventory:close_inventory(not_close)
-	assert:type_or_nil(not_close, "boolean")
+	assert:type_or_nil(not_close, T_BOO)
 	self.world:emit("destroy_items")
 	self.world:emit("destroy_key", Enums.show_keys.inventory)
 	self.world:emit("set_system_to", Enums.ui_system.dialogues, true)
@@ -80,7 +80,7 @@ end
 local added = false
 
 function Inventory:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	--TODO: do we need inventory screen?
 	Log.debug("TODO: do we need inventory screen?")
 	if DEV then return end

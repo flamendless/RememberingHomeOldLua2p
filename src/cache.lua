@@ -17,7 +17,7 @@ function Cache.has_entity(e)
 end
 
 function Cache.get_entity(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	return Cache.entities[id]
 end
 
@@ -31,21 +31,21 @@ function Cache.remove_entity(e)
 end
 
 function Cache.get(t_id, id)
-	assert:type(t_id, "string")
-	assert:type(id, "string")
+	assert:type(t_id, T_STR)
+	assert:type(id, T_STR)
 	assert(Cache[t_id], t_id .. " is not valid")
 	return Cache[t_id][id]
 end
 
 function Cache.store(t_id, id, v)
-	assert:type(t_id, "string")
-	assert:type(id, "string")
+	assert:type(t_id, T_STR)
+	assert:type(id, T_STR)
 	assert(v ~= nil, v)
 	Cache[t_id][id] = v
 end
 
 function Cache.has_resource(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	return Cache.resources[id] ~= nil
 end
 
@@ -55,9 +55,9 @@ function Cache.clean_resources()
 end
 
 function Cache.manage_resources(resources, list, prev_res)
-	assert:type(resources, "table")
-	assert:type(list, "table")
-	assert:type(prev_res, "table")
+	assert:type(resources, T_TAB)
+	assert:type(list, T_TAB)
+	assert:type(prev_res, T_TAB)
 	for kind, t in pairs(list) do
 		local res = prev_res[kind]
 		local array_res = (kind == "images") and prev_res.array_images or nil

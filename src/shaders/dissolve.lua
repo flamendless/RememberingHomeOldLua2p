@@ -8,7 +8,7 @@ end
 
 function Dissolve:new(texture, duration)
 	assert(texture:type() == "Image", texture)
-	assert:type(duration, "number")
+	assert:type(duration, T_NUM)
 	self.shader_code = love.graphics.newShader(Shaders.paths.dissolve)
 	self.shader_code:send("u_tex_noise", texture)
 	self.flag_process = false
@@ -19,12 +19,12 @@ function Dissolve:new(texture, duration)
 end
 
 function Dissolve:set_kind(kind)
-	assert:type(kind, "number")
+	assert:type(kind, T_NUM)
 	self.kind = kind
 end
 
 function Dissolve:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.shader_code or not self.flag_process then
 		return
 	end
@@ -44,7 +44,7 @@ function Dissolve:update(dt)
 end
 
 function Dissolve:draw(fn)
-	assert:type(fn, "function")
+	assert:type(fn, T_FUN)
 	if self.flag_process then
 		love.graphics.setShader(self.shader_code)
 		fn()

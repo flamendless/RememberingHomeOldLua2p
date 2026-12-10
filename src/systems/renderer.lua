@@ -146,7 +146,7 @@ function Renderer:pool_on_removed(pool, e)
 end
 
 function Renderer:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, list in ipairs({ self.list, self.list_ui }) do
 		for _, e in ipairs(list) do
 			if e.renderer and e.renderer.update then
@@ -161,7 +161,7 @@ function Renderer:draw_ui()
 end
 
 function Renderer:draw(is_ui)
-	assert:type_or_nil(is_ui, "boolean")
+	assert:type_or_nil(is_ui, T_BOO)
 
 	if DEV then
 		if not is_ui then
@@ -225,7 +225,7 @@ if DEV then
 	local search = ""
 
 	local function show_list(id, list)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 		if Slab.BeginTree(id .. " size: " .. #list) then
 			Slab.Indent()
 			for i, e in ipairs(list) do
@@ -257,7 +257,7 @@ if DEV then
 	end
 
 	function Renderer:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then return end
 		self.debug_show = Slab.BeginWindow("renderer", {
 			Title = "Renderer",

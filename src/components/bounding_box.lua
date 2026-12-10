@@ -1,8 +1,8 @@
 Concord.component("bounding_box", function(c, x, y, w, h)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	c.x = x
 	c.y = y
 	c.w = w

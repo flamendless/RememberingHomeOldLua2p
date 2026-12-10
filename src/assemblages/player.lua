@@ -27,10 +27,10 @@ function Player.get_multi_anim_data(for_flashlight, can_open_door)
 end
 
 function Player.base(e, x, y, speed_data, can)
-	assert:type_or_nil(can, "table")
-	assert:type_or_nil(can.move, "boolean")
-	assert:type_or_nil(can.run, "boolean")
-	assert:type_or_nil(can.open_door, "boolean")
+	assert:type_or_nil(can, T_TAB)
+	assert:type_or_nil(can.move, T_BOO)
+	assert:type_or_nil(can.run, T_BOO)
+	assert:type_or_nil(can.open_door, T_BOO)
 	local data, mods = Player.get_multi_anim_data(false, can.open_door)
 	local collider = Data.Colliders.player
 
@@ -72,8 +72,8 @@ function Player.base(e, x, y, speed_data, can)
 end
 
 function Player.outside_house(e, x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	e:assemble(Player.base, x, y, player_speed_data, {
 		move = false,
 		run = false,
@@ -84,8 +84,8 @@ function Player.outside_house(e, x, y)
 end
 
 function Player.room(e, x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	e:assemble(Player.base, x, y, player_speed_data, {
 		move = false,
 		run = false,

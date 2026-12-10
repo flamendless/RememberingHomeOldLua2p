@@ -6,8 +6,8 @@ local RainIntroParticles = class({
 
 function RainIntroParticles:new(image, buffer, w)
 	assert(image:type() == "Image", image)
-	assert:type(buffer, "number")
-	assert:type(w, "number")
+	assert:type(buffer, T_NUM)
+	assert:type(w, T_NUM)
 	local ps = lg.newParticleSystem(image, buffer)
 
 	ps:setColors(1, 1, 1, 0.6)
@@ -37,8 +37,8 @@ function RainIntroParticles:new(image, buffer, w)
 end
 
 function RainIntroParticles:draw(x, y)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	lg.setBlendMode(self.blend_mode)
 	lg.draw(self.system, x, y)
 end

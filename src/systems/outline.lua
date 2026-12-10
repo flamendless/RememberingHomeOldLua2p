@@ -172,7 +172,7 @@ function Outline:remove_outlines()
 end
 
 function Outline:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for e in pairs(self.highlighted) do
 		if e:has("interactive_highlight") then
 			local highlight = e:get("interactive_highlight")

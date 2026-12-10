@@ -50,8 +50,8 @@ local positions = {
 }
 
 function Intro.parallax(e, tag, scale)
-	assert:type(tag, "string")
-	assert:type_or_nil(scale, "number")
+	assert:type(tag, T_STR)
+	assert:type_or_nil(scale, T_NUM)
 	assert(speed[tag], tag)
 	assert(z_index[tag], tag)
 
@@ -201,12 +201,12 @@ end
 
 function Intro.fog(e, id, w, h, color, x, y, fsx, fsy, fog_speed)
 	assert:entity(e)
-	assert:type(id, "string")
-	assert:type(w, "number")
-	assert:type(h, "number")
-	assert:type(color, "string")
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(id, T_STR)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
+	assert:type(color, T_TAB)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	e:give("id", id)
 		:give("sprite", "dummy")
 		:give("noise_texture", w, h)

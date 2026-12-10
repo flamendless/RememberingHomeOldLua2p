@@ -37,8 +37,8 @@ function Fog:draw_fog(e)
 end
 
 function Fog:fade_in_fog(target_id, dur)
-	assert:type(target_id, "string")
-	assert:type(dur, "number")
+	assert:type(target_id, T_STR)
+	assert:type(dur, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local id = e:get("id").value
 		if id == target_id then
@@ -49,8 +49,8 @@ function Fog:fade_in_fog(target_id, dur)
 end
 
 function Fog:fade_out_fog(target_id, dur)
-	assert:type(target_id, "string")
-	assert:type(dur, "number")
+	assert:type(target_id, T_STR)
+	assert:type(dur, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local id = e:get("id").value
 		if id == target_id then

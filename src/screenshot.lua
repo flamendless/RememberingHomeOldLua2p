@@ -7,7 +7,7 @@ local Screenshot = {
 }
 
 local function copy_png_to_clipboard(abs_path)
-	assert:type(abs_path, "string")
+	assert:type(abs_path, T_STR)
 	local os_name = love.system.getOS()
 
 	if os_name == "OS X" then

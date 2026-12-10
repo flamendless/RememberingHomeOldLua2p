@@ -24,7 +24,7 @@ function VignetteEx:new(...)
 end
 
 function VignetteEx:update_effects(values)
-	assert:type(values, "table")
+	assert:type(values, T_TAB)
 	for k, v in pairs(values) do
 		assert(self.effects[k] ~= nil, "attempt to set non-existing field " .. k)
 		self.effects[k] = v
@@ -32,7 +32,7 @@ function VignetteEx:update_effects(values)
 end
 
 function VignetteEx:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.is_active then return end
 	self.effects.time = self.effects.time + dt
 	for k, v in pairs(self.effects) do
@@ -42,7 +42,7 @@ end
 
 if DEV then
 	function VignetteEx:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then return end
 		if not self.is_active then return end
 

@@ -2,11 +2,11 @@ local Animation = {}
 Animation.__index = Animation
 
 local function prepare_clip(clip)
-	assert:type(clip, "table")
-	assert:type(clip.resource_id, "string")
-	assert:type(clip.frames, "table")
-	assert:type(clip.rows_count, "number")
-	assert:type(clip.columns_count, "number")
+	assert:type(clip, T_TAB)
+	assert:type(clip.resource_id, T_STR)
+	assert:type(clip.frames, T_TAB)
+	assert:type(clip.rows_count, T_NUM)
+	assert:type(clip.columns_count, T_NUM)
 
 	clip.spritesheet = Resources.data.images[clip.resource_id]
 	assert(clip.spritesheet, clip.resource_id)
@@ -17,7 +17,7 @@ local function prepare_clip(clip)
 end
 
 local function prepare_clips(data, mods)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	for _, clip in pairs(data) do
 		prepare_clip(clip)
 	end
@@ -33,7 +33,7 @@ local function prepare_clips(data, mods)
 end
 
 local function new(clips, first, is_multi, stop_on_last)
-	assert:type(is_multi, "boolean")
+	assert:type(is_multi, T_BOO)
 	local self = setmetatable({}, Animation)
 	self.clips = clips
 	self.cache = {}
@@ -56,12 +56,12 @@ local function new(clips, first, is_multi, stop_on_last)
 end
 
 function Animation.get_multi_by_id(id, tbl)
-	assert:type(id, "string")
-	assert:type(tbl, "table")
+	assert:type(id, T_STR)
+	assert:type(tbl, T_TAB)
 	assert(Data.AnimationData[id], id)
 	local data, mods = {}, {}
 	for _, v in ipairs(tbl) do
-		assert:type(v, "string")
+		assert:type(v, T_STR)
 		data[v] = tablex.copy(Data.AnimationData[id][v])
 		mods[v] = { v .. "_left", "flipH" }
 	end
@@ -69,13 +69,13 @@ function Animation.get_multi_by_id(id, tbl)
 end
 
 function Animation.get(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	assert(Data.AnimationData[id], id)
 	return tablex.copy(Data.AnimationData[id])
 end
 
 function Animation.get_sync_data(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	assert(Data.AnimationSyncData[id], id)
 	return tablex.copy(Data.AnimationSyncData[id])
 end
@@ -86,7 +86,7 @@ function Animation.new_single(clip, stop_on_last)
 end
 
 function Animation.new_multi(data, mods, first)
-	assert:type(first, "string")
+	assert:type(first, T_STR)
 	prepare_clips(data, mods)
 	assert(data[first], first)
 	return new(data, first, true, false)
@@ -148,8 +148,8 @@ function Animation:_on_loop(loops)
 end
 
 function Animation:on(event, fn)
-	assert:type(event, "string")
-	assert:type(fn, "function")
+	assert:type(event, T_STR)
+	assert:type(fn, T_FUN)
 	local cbs = self.callbacks[event]
 	if not cbs then
 		cbs = {}
@@ -160,8 +160,8 @@ function Animation:on(event, fn)
 end
 
 function Animation:once(event, fn)
-	assert:type(event, "string")
-	assert:type(fn, "function")
+	assert:type(event, T_STR)
+	assert:type(fn, T_FUN)
 	local cbs = self.callbacks[event]
 	if not cbs then
 		cbs = {}
@@ -172,13 +172,13 @@ function Animation:once(event, fn)
 end
 
 function Animation:off(event)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 	self.callbacks[event] = nil
 	return self
 end
 
 function Animation:emit(event, ...)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 	local cbs = self.callbacks[event]
 	if not cbs then
 		return
@@ -196,8 +196,8 @@ function Animation:emit(event, ...)
 end
 
 function Animation:play(tag, base_tag, override)
-	assert:type(tag, "string")
-	assert:type_or_nil(base_tag, "string")
+	assert:type(tag, T_STR)
+	assert:type_or_nil(base_tag, T_STR)
 	if not override and tag == self.current_tag then
 		return self
 	end
@@ -211,7 +211,7 @@ function Animation:play(tag, base_tag, override)
 end
 
 function Animation:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local a = self.anim8
 	a:update(dt)
 	self.frame = a.position
@@ -245,7 +245,7 @@ function Animation:goto_frame(n)
 end
 
 function Animation:stop(event)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 	self.anim8[event](self.anim8)
 	self.is_playing = false
 	self:emit("finish")
@@ -276,15 +276,15 @@ function Animation:get_quad()
 end
 
 function Animation:get_frame_info(x, y, r, sx, sy, ox, oy, kx, ky)
-	assert:type_or_nil(x, "number")
-	assert:type_or_nil(y, "number")
-	assert:type_or_nil(r, "number")
-	assert:type_or_nil(sx, "number")
-	assert:type_or_nil(sy, "number")
-	assert:type_or_nil(ox, "number")
-	assert:type_or_nil(oy, "number")
-	assert:type_or_nil(kx, "number")
-	assert:type_or_nil(ky, "number")
+	assert:type_or_nil(x, T_NUM)
+	assert:type_or_nil(y, T_NUM)
+	assert:type_or_nil(r, T_NUM)
+	assert:type_or_nil(sx, T_NUM)
+	assert:type_or_nil(sy, T_NUM)
+	assert:type_or_nil(ox, T_NUM)
+	assert:type_or_nil(oy, T_NUM)
+	assert:type_or_nil(kx, T_NUM)
+	assert:type_or_nil(ky, T_NUM)
 	return self.anim8:getFrameInfo(x, y, r, sx, sy, ox, oy, kx, ky)
 end
 

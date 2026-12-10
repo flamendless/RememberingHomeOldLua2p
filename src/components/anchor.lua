@@ -7,10 +7,10 @@ local c_anchor = Concord.component("anchor", function(
 	padding_y
 )
 	assert(entity.__isEntity, entity)
-	assert:type(ax, "string")
-	assert:type(ay, "string")
-	assert:type_or_nil(padding_x, "number")
-	assert:type_or_nil(padding_y, "number")
+	assert:type(ax, T_STR)
+	assert:type(ay, T_STR)
+	assert:type_or_nil(padding_x, T_NUM)
+	assert:type_or_nil(padding_y, T_NUM)
 
 	entity:ensure("key")
 	c.key = entity:get("key").value
@@ -31,7 +31,7 @@ function c_anchor:serialize()
 end
 
 function c_anchor:deserialize(data)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	self.key = data.key
 	self.anchor_x = data.anchor_x
 	self.anchor_y = data.anchor_y

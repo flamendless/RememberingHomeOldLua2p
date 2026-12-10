@@ -191,7 +191,7 @@ function Transform:canvas_resize(ww, wh, scale)
 end
 
 function Transform:update_position(l, t)
-	assert:type(t, "number")
+	assert:type(t, T_NUM)
 	for _, e in ipairs(self.pool_camera) do
 		local pos = e:get("pos")
 		pos.x = pos.x + l
@@ -220,7 +220,7 @@ function Transform:update_attachment(e)
 end
 
 function Transform:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_pos_vec2) do
 		local pv = e:get("pos_vec2").value
 		local pos = e:get("pos")
@@ -254,7 +254,7 @@ function Transform:update(dt)
 end
 
 function Transform:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

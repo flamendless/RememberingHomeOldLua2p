@@ -10,14 +10,14 @@ local ranges = {
 }
 
 function DitherGradient:new(is_active, t_dither, t_pal, values)
-	assert:type_or_nil(is_active, "boolean")
+	assert:type_or_nil(is_active, T_BOO)
 	if t_dither then
 		assert(t_dither:type() == "Image", t_dither)
 	end
 	if t_pal then
 		assert(t_pal:type() == "Image", t_pal)
 	end
-	assert:type_or_nil(values, "table")
+	assert:type_or_nil(values, T_TAB)
 	self.is_active = not not is_active --default is false
 	self.shader = love.graphics.newShader(Shaders.paths.dither_gradient)
 
@@ -76,7 +76,7 @@ if DEV then
 	end
 
 	function DitherGradient:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

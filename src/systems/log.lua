@@ -51,7 +51,7 @@ function LogsSystem:on_leave_interactive(e)
 end
 
 function LogsSystem:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

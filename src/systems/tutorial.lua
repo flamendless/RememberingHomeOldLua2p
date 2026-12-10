@@ -30,7 +30,7 @@ local function shed_interact_anchor(e_shed)
 end
 
 local function tutorial_reached_x(pos_x, target_x, dir)
-	assert:type(dir, "number")
+	assert:type(dir, T_NUM)
 	if dir < 0 then
 		return pos_x <= target_x
 	end
@@ -169,7 +169,7 @@ function Tutorial:resume_timeline()
 end
 
 function Tutorial:wait_seconds(n)
-	assert:type(n, "number")
+	assert:type(n, T_NUM)
 	TLE.Event.Wait(n)
 end
 
@@ -206,7 +206,7 @@ function Tutorial:kill_timeline()
 end
 
 function Tutorial:destroy_hand_key_label(duration)
-	assert:type(duration, "number")
+	assert:type(duration, T_NUM)
 	if not self.e_hand_key_label then return end
 
 	local e = self.e_hand_key_label
@@ -251,9 +251,9 @@ function Tutorial:sync_hand_key_label()
 end
 
 local function hand_trail_rotation(startx, targetx, step, count, settle_rot)
-	assert:type(startx, "number")
-	assert:type(targetx, "number")
-	assert:type(count, "number")
+	assert:type(startx, T_NUM)
+	assert:type(targetx, T_NUM)
+	assert:type(count, T_NUM)
 	local t = step / count
 	local dx = targetx - startx
 	if dx > 0 then
@@ -281,17 +281,17 @@ function Tutorial:show_hands_trail(
 	is_instant,
 	glow_opts
 )
-	assert:type(n, "number")
-	assert:type(startx, "number")
-	assert:type(starty, "number")
-	assert:type(targetx, "number")
-	assert:type(targety, "number")
+	assert:type(n, T_NUM)
+	assert:type(startx, T_NUM)
+	assert:type(starty, T_NUM)
+	assert:type(targetx, T_NUM)
+	assert:type(targety, T_NUM)
 	if settle_rot ~= nil then
-		assert:type(settle_rot, "number")
+		assert:type(settle_rot, T_NUM)
 	end
 	assert(Enums.input[action])
-	assert:type(is_instant, "boolean")
-	assert:type_or_nil(glow_opts, "table")
+	assert:type(is_instant, T_BOO)
+	assert:type_or_nil(glow_opts, T_TAB)
 
 	local glow_intensity = glow_opts and glow_opts.intensity or 0.4
 	local glow_size = glow_opts and glow_opts.size or 1.5
@@ -393,8 +393,8 @@ function Tutorial:show_hands_trail(
 end
 
 function Tutorial:fade_hand_and_glow(duration, on_complete)
-	assert:type(duration, "number")
-	assert:type_or_nil(on_complete, "function")
+	assert:type(duration, T_NUM)
+	assert:type_or_nil(on_complete, T_FUN)
 	if self.e_last_hand then
 		local last_hand_pos = self.e_last_hand:get("pos")
 		self.prev_hx, self.prev_hy = last_hand_pos.x, last_hand_pos.y
@@ -553,6 +553,7 @@ function Tutorial:run_tutorial()
 
 	self:set_beat(Enums.tutorial_beat.interact_car)
 	self.world:emit("player_force_face_dir", -1)
+	self:prompt_car_press_interact()
 	self:wait_press_interact()
 
 	self.world:emit("player_force_face_dir", -1)
@@ -672,8 +673,22 @@ function Tutorial:after_shed_lit_dialogue()
 	end
 end
 
+function Tutorial:prompt_car_press_interact()
+	local e_car = self.world:getEntityByKey("car")
+	assert(e_car ~= nil)
+	local x, y, w, h = Helper.get_ltwh(e_car)
+	local hx = x + w * 0.2
+	local hy = y + h * 0.55
+	self:show_hands_trail(1, hx, hy, hx, hy, 0, Enums.input.interact, true, {
+		intensity = 0.5,
+		size = 2,
+		pulse_speed = 6,
+		pulse_amplitude = 0.25,
+	})
+end
+
 function Tutorial:prompt_shed_hand_lighter(action, glow_opts)
-	assert:type(action, "string")
+	assert:type(action, T_STR)
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_lighter, true)
 
 	local pos = self.e_player:get("pos")
@@ -711,7 +726,7 @@ end
 
 function Tutorial:restore_player_controls(e_player, opts)
 	assert:entity(e_player)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	e_player = e_player or self.e_player
 	if not e_player or not e_player.__isEntity then
@@ -792,7 +807,7 @@ function Tutorial:sign_walk_target_x()
 end
 
 function Tutorial:scripted_walk_to_x(target_x)
-	assert:type(target_x, "number")
+	assert:type(target_x, T_NUM)
 	local e = self.e_player
 	local pos = e:get("pos")
 	if pos.x <= target_x then
@@ -870,7 +885,7 @@ function Tutorial:update(dt)
 end
 
 function Tutorial:state_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.state then return end
 
 	self:sync_hand_key_label()
@@ -951,20 +966,25 @@ function Tutorial:state_update(dt)
 	elseif self.wait_kind == Enums.tutorial_wait_kind.press_interact then
 		if Inputs.pressed(Enums.input.interact) then
 			self.wait_kind = Enums.tutorial_wait_kind.null
-			local progress = { value = 0 }
-			Flux.to(progress, 2, { value = 1 }):onupdate(function()
-				Assemblages.HandDecal.set_progress(
-					self.e_last_hand,
-					progress.value,
-					0.9,
-					self.e_hand_key_label,
-					PRESS_HAND_PROGRESS_OPTS
-				)
-			end):oncomplete(function()
-				self:fade_hand_and_glow(0.3, function()
-					self:resume_timeline()
+			local hand = self.e_last_hand
+			if not hand or not hand.__isEntity or not hand:has("decals_shaders") then
+				self:resume_timeline()
+			else
+				local progress = { value = 0 }
+				Flux.to(progress, 2, { value = 1 }):onupdate(function()
+					Assemblages.HandDecal.set_progress(
+						hand,
+						progress.value,
+						0.9,
+						self.e_hand_key_label,
+						PRESS_HAND_PROGRESS_OPTS
+					)
+				end):oncomplete(function()
+					self:fade_hand_and_glow(0.3, function()
+						self:resume_timeline()
+					end)
 				end)
-			end)
+			end
 		end
 	elseif self.wait_kind == Enums.tutorial_wait_kind.open_lighter then
 		if Inputs.pressed(Enums.input.lighter) then
@@ -1021,7 +1041,7 @@ function Tutorial:draw_outside_tutorial_overlays(camera)
 	if not self.state or not self.show_window_scare then
 		return
 	end
-	assert:type(camera, "table")
+	assert:type(camera, T_TAB)
 	local prev_font = love.graphics.getFont()
 
 	camera:attach()

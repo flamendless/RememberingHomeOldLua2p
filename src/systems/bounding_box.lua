@@ -8,7 +8,7 @@ function BoundingBox:init(world)
 end
 
 function BoundingBox:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local box = e:get("bounding_box")
 		local x, y = Helper.get_real_pos_box(e)
@@ -42,7 +42,7 @@ function BoundingBox:on_camera_move(camera)
 end
 
 function BoundingBox:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

@@ -68,7 +68,7 @@ function MenuSettings:init_settings()
 end
 
 local function slab_title(title, text)
-	assert:type(text, "string")
+	assert:type(text, T_STR)
 	Slab.BeginLayout(title, { AlignX = "center", AlignY = "top", Columns = 1 })
 	Slab.SetLayoutColumn(1)
 	if text then
@@ -83,7 +83,7 @@ function MenuSettings:draw_settings()
 end
 
 function MenuSettings:update_settings(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local ww, wh = love.graphics.getDimensions()
 	local x, y = 64, 64
 	local width = ww - (x * 2)

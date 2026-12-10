@@ -51,7 +51,7 @@ function Trigger:init(world)
 end
 
 function Trigger:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	local e_player = self.world:getResource("e_player")
 	if not e_player or not e_player:has("collider") then
 		return
@@ -66,7 +66,7 @@ function Trigger:update(dt)
 end
 
 function Trigger:arm_trigger(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	local e = self.world:getEntityByKey(key)
 	if not e or not e:has("trigger") then
 		return
@@ -95,7 +95,7 @@ if DEV then
 	end
 
 	function Trigger:debug_update(dt)
-		assert:type(dt, "number")
+		assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

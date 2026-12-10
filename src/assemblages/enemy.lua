@@ -7,7 +7,7 @@ local enemy_speed_data = {
 }
 
 function Enemy.get_multi_anim_data(enemy_type)
-	assert:type(enemy_type, "string")
+	assert:type(enemy_type, T_STR)
 	local tbl_anim = { "idle", "walk", "lean_back", "lean_return_back" }
 	local data, mods = Animation.get_multi_by_id("enemy_" .. enemy_type, tbl_anim)
 	return data, mods
@@ -15,9 +15,9 @@ end
 
 function Enemy.base(e, enemy_type, x, y)
 	assert:entity(e)
-	assert:type(enemy_type, "string")
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(enemy_type, T_STR)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	local data, mods = Enemy.get_multi_anim_data(enemy_type)
 	local collider = Data.Colliders.enemy[enemy_type].idle
 

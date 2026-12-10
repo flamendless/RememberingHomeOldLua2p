@@ -1,13 +1,13 @@
 Concord.component("light_ramp", function(c, dur, ease, instant_off)
-	assert:type_or_nil(dur, "number")
+	assert:type_or_nil(dur, T_NUM)
 	if dur ~= nil then
 		assert(dur > 0, dur)
 	end
-	assert:type_or_nil(ease, "string")
+	assert:type_or_nil(ease, T_STR)
 	if ease ~= nil then
 		assert(Enums.ease[ease], ease)
 	end
-	assert:type_or_nil(instant_off, "boolean")
+	assert:type_or_nil(instant_off, T_BOO)
 	c.duration = dur or 0.2
 	c.ease = ease or Enums.ease.expoout
 	c.instant_off = instant_off or false

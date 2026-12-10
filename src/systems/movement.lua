@@ -16,7 +16,7 @@ function Movement:init(world)
 end
 
 function Movement:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_walk) do
 		local random_walk = e:get("random_walk")
 		local diff = random_walk.orig_pos:distance(e:get("pos_vec2").value)
@@ -55,7 +55,7 @@ end
 
 function Movement:update_speed_data(e, anim_name)
 	assert((e.__isEntity and e:has("speed") and e:has("speed_data") and e:has("body")), e)
-	assert:type(anim_name, "string")
+	assert:type(anim_name, T_STR)
 	local new_speed = e:get("speed_data").speed_data[anim_name]
 	if not new_speed then
 		Log.warn("No speed data for anim", anim_name)
@@ -70,7 +70,7 @@ local flags = {
 }
 
 function Movement:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end
@@ -94,7 +94,7 @@ function Movement:debug_update(dt)
 end
 
 function Movement:debug_on_drag(bool)
-	assert:type(bool, "boolean")
+	assert:type(bool, T_BOO)
 	for _, e in ipairs(self.pool) do
 		if not e:has("gravity") then
 			goto continue

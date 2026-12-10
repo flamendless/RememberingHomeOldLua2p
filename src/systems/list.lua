@@ -21,7 +21,7 @@ function List:init(world)
 end
 
 function List:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.focused then
 		return
 	end
@@ -55,10 +55,10 @@ end
 
 function List:create_list_group(id, vertical_only, per_page, use_max_threshold, limit)
 	assert(Enums.list_group[id], id)
-	assert:type(vertical_only, "boolean")
+	assert:type(vertical_only, T_BOO)
 	assert((type(per_page) == "number" and per_page > 0), per_page)
 	assert:equal(self.groups[id], nil, id .. " was already added")
-	assert:type_or_nil(use_max_threshold, "boolean")
+	assert:type_or_nil(use_max_threshold, T_BOO)
 	if limit then
 		assert((use_max_threshold and type(limit) == "number" and limit > 0), limit)
 	end
@@ -276,7 +276,7 @@ end
 local selected
 
 function List:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

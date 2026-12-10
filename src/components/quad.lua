@@ -1,16 +1,16 @@
 Concord.component("grouped", function(c, id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	c.value = id
 end)
 
 Concord.component("atlas", function(c, frame)
-	assert:type(frame, "table")
+	assert:type(frame, T_TAB)
 	c.value = frame
 end)
 
 local c_quad = Concord.component("quad", function(c, quad, info)
 	assert(quad:type() == "Quad")
-	assert:type_or_nil(info, "table")
+	assert:type_or_nil(info, T_TAB)
 	c.quad = quad
 
 	if info then
@@ -32,7 +32,7 @@ function c_quad:serialize()
 end
 
 function c_quad:deserialize(data)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	local quad = love.graphics.newQuad(unpack(data.data))
 	self:__populate(quad, data.info)
 end

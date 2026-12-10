@@ -1,9 +1,9 @@
 local Common = {}
 
 function Common.bg(e, bg_id, w, h)
-	assert:type(bg_id, "string")
-	assert:type_or_nil(w, "number")
-	assert:type_or_nil(h, "number")
+	assert:type(bg_id, T_STR)
+	assert:type_or_nil(w, T_NUM)
+	assert:type_or_nil(h, T_NUM)
 	local use_gen = Data.BgAssets.get_use_gen(e.world)
 	local resource_id = Data.BgAssets.get_resource_id(bg_id, use_gen)
 	e:give("id", bg_id)
@@ -22,22 +22,22 @@ end
 
 function Common.text(e, pos, str, font, color)
 	assert:entity(e)
-	assert:type(str, "string")
-	assert:type(color, "string")
+	assert:type(str, T_STR)
+	assert:type(color, T_TAB)
 	e:give("id", "text"):give("text", str):give("font", font):give("pos", pos):give("color", color)
 end
 
 function Common.static_text(e, pos, str, font, color)
 	assert:entity(e)
-	assert:type(str, "string")
-	assert:type(color, "string")
+	assert:type(str, T_STR)
+	assert:type(color, T_TAB)
 	e:give("id", "static_text"):give("static_text", str):give("font", font):give("pos", pos):give("color", color)
 end
 
 function Common.animated_sprite(e, clip, x, y, stop_on_last)
 	assert:entity(e)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	local obj = Animation.new_single(clip, stop_on_last)
 	e:give("id", "animated_sprite")
 		:give("animation", obj)
@@ -46,9 +46,9 @@ end
 
 function Common.camera(e, cam, scale, w, h, clip_col)
 	assert:entity(e)
-	assert:type(cam, "table")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(cam, T_TAB)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	e:give("id", "camera")
 		:give("camera", cam, true)
 		:give("camera_transform", 0, scale)

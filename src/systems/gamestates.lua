@@ -7,9 +7,9 @@ function GameStatesSystem:init(world)
 end
 
 function GameStatesSystem:switch_state(next_state, dur, delay)
-	assert:type(next_state, "string")
-	assert:type_or_nil(dur, "number")
-	assert:type_or_nil(delay, "number")
+	assert:type(next_state, T_STR)
+	assert:type_or_nil(dur, T_NUM)
+	assert:type_or_nil(delay, T_NUM)
 	if self.is_switching then
 		return
 	end
@@ -43,7 +43,7 @@ if DEV then
 	local states = Enums.ordered.game_state
 
 	function GameStatesSystem:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end
@@ -64,7 +64,7 @@ if DEV then
 	end
 
 	function GameStatesSystem:state_keypressed(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 		if not love.keyboard.isDown("lshift") then
 			return
 		end

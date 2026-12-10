@@ -100,8 +100,8 @@ function Visibility:sync_light_to_player(e_player)
 end
 
 function Visibility:set_visibility(active, config)
-	assert:type(active, "boolean")
-	assert:type_or_nil(config, "table")
+	assert:type(active, T_BOO)
+	assert:type_or_nil(config, T_TAB)
 
 	if active then
 		self.config = tablex.copy(config or Data.Visibility.dark_room)
@@ -125,7 +125,7 @@ function Visibility:set_visibility(active, config)
 end
 
 function Visibility:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.is_active then
 		return
 	end
@@ -145,7 +145,7 @@ end
 
 if DEV then
 	function Visibility:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

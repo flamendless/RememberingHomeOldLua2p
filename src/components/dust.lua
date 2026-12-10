@@ -1,5 +1,5 @@
 Concord.component("dust", function(c, opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	c.direction = opts.direction or math.pi / 2
 	c.color = opts.color or Palette.get("dust", 1)

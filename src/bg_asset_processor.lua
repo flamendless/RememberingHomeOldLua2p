@@ -15,8 +15,8 @@ local buffer_w = 0
 local buffer_h = 0
 
 local function ensure_buffers(w, h)
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	if buffer_a and buffer_w == w and buffer_h == h then
 		return
 	end
@@ -140,7 +140,7 @@ local function write_canvas_png(canvas, gen_path)
 end
 
 function BgAssetProcessor.set_index(i)
-	assert:type(i, "number")
+	assert:type(i, T_NUM)
 	BgAssetProcessor.index = mathx.wrap_index(i, BgAssetProcessor.assets)
 	BgAssetProcessor.apply_asset_light_defaults()
 	BgAssetProcessor.dirty = true

@@ -40,10 +40,10 @@ function BumpStorage:clear()
 end
 
 function BumpStorage:projectMove(item, x, y, w, h, goalX, goalY, filter)
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	filter = filter or function(_, _)
 		return "slide"
 	end

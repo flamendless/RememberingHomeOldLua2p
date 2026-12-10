@@ -49,7 +49,7 @@ function CustomList:has(e)
 end
 
 function CustomList:sort(fn)
-	assert:type(fn, "function")
+	assert:type(fn, T_FUN)
 	table.sort(self, fn)
 	return self
 end

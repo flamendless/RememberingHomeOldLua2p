@@ -1,6 +1,6 @@
 local function ctor_single(c, signal, delay, ...)
-	assert:type(signal, "string")
-	assert:type_or_nil(delay, "number")
+	assert:type(signal, T_STR)
+	assert:type_or_nil(delay, T_NUM)
 	c.signal = signal
 	c.delay = delay or 0
 	c.args = { ... }
@@ -10,13 +10,13 @@ local function ctor_multi(c, ...)
 	c.values = { ... }
 
 	for _, v in ipairs(c.values) do
-		assert:type(v.signal, "string")
-		assert:type_or_nil(v.delay, "number")
+		assert:type(v.signal, T_STR)
+		assert:type_or_nil(v.delay, T_NUM)
 	end
 end
 
 local function callback(name, ctor)
-	assert:type(name, "string")
+	assert:type(name, T_STR)
 	return Concord.component(name, ctor)
 end
 

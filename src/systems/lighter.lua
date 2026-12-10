@@ -256,7 +256,7 @@ function Lighter:play_ignition_sfx(sfx)
 end
 
 function Lighter:start_ignition(tier_id)
-	assert:type(tier_id, "string")
+	assert:type(tier_id, T_STR)
 	self.ignition_complete = false
 	self.ignition_timer = 0
 	self.ignition_steps = IGNITION_SEQUENCES[tier_id] or IGNITION_SEQUENCES[FT.full]
@@ -265,7 +265,7 @@ function Lighter:start_ignition(tier_id)
 end
 
 function Lighter:update_ignition(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if self.ignition_complete or not self.ignition_steps then
 		return
 	end
@@ -308,7 +308,7 @@ function Lighter:trigger_flicker_boost()
 end
 
 function Lighter:update_instability(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.e_flame or not self.e_flame:has("flame_instability") then
 		return
 	end
@@ -414,7 +414,7 @@ function Lighter:on_flame_health_empty(e)
 end
 
 function Lighter:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.e_player or not self.e_flame then
 		return
 	end
@@ -448,7 +448,7 @@ function Lighter:draw_lighter_sparks()
 end
 
 function Lighter:set_lighter_fuel(amount)
-	assert:type(amount, "number")
+	assert:type(amount, T_NUM)
 	if not self.e_flame or not self.e_flame:has("flame_health") then
 		return
 	end
@@ -467,7 +467,7 @@ if DEV then
 		freeze_fuel = false,
 	}
 	function Lighter:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

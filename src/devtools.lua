@@ -200,22 +200,22 @@ local function rect_selector_finalize_press()
 end
 
 local function dev_hang_enter(label)
-	assert:type(label, "string")
+	assert:type(label, T_STR)
 	if HANG_WATCH then
 		hang_watch("devtools:" .. label)
 	end
 end
 
 local function dev_hang_leave(label)
-	assert:type(label, "string")
+	assert:type(label, T_STR)
 	if HANG_WATCH then
 		hang_watch("devtools:" .. label .. " ok")
 	end
 end
 
 function DevTools.slab_scope(id, fn)
-	assert:type(id, "string")
-	assert:type(fn, "function")
+	assert:type(id, T_STR)
+	assert:type(fn, T_FUN)
 	Slab.PushID(id)
 	fn()
 	Slab.PopID()
@@ -240,7 +240,7 @@ function DevTools.blocks_input()
 end
 
 function DevTools.update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if room_map.show then
 		dev_hang_enter("skip room_map")
 		dev_hang_leave("skip room_map")
@@ -1024,8 +1024,8 @@ slab_components = {
 }
 
 function DevTools.register_slab_component(name, fn)
-	assert:type(name, "string")
-	assert:type(fn, "function")
+	assert:type(name, T_STR)
+	assert:type(fn, T_FUN)
 	slab_components[name] = fn
 end
 
@@ -1508,7 +1508,7 @@ function DevTools.end_draw()
 end
 
 function DevTools.keypressed(key)
-	assert:type(key, "string")
+	assert:type(key, T_STR)
 	if not GameStates.world then return end
 
 	if DevTools.cli.show then

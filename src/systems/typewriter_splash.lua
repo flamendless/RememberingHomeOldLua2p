@@ -35,7 +35,7 @@ function TypewriterSplash:start_typewriter()
 end
 
 function TypewriterSplash:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local timer = e:get("typewriter_timer")
 		if timer.timer then

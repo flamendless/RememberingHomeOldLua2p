@@ -20,6 +20,12 @@ return {
 		"MAX_Z",
 		"GAME_SPEED_MULT",
 		"CAM_BAR_RATIO",
+		"T_NUM",
+		"T_STR",
+		"T_TAB",
+		"T_BOO",
+		"T_USR",
+		"T_FUN",
 
 		-- Standard libraries
 		"UTF8",

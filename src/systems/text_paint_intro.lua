@@ -7,8 +7,8 @@ end
 
 function TextPaintIntro:fade_text(e, dur, on_finish)
 	assert:entity(e)
-	assert:type(dur, "number")
-	assert:type(on_finish, "function")
+	assert:type(dur, T_NUM)
+	assert:type(on_finish, T_FUN)
 	self:generate_paint(e, dur)
 	e:remove("hidden")
 
@@ -20,8 +20,8 @@ end
 
 function TextPaintIntro:generate_paint(e, dur_in, dur_out)
 	assert:entity(e)
-	assert:type(dur_in, "number")
-	assert:type_or_nil(dur_out, "number")
+	assert:type(dur_in, T_NUM)
+	assert:type_or_nil(dur_out, T_NUM)
 	local transform
 	if e:has("transform") then
 		transform = e:get("transform")

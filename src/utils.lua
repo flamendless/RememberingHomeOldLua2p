@@ -8,7 +8,7 @@ local Utils = {
 }
 
 function Utils.file.read(filename)
-	assert:type(filename, "string")
+	assert:type(filename, T_STR)
 	local file = love.filesystem.getInfo(filename)
 	Log.info(filename, "exists:", file ~= nil)
 	if file then
@@ -20,21 +20,21 @@ function Utils.file.read(filename)
 end
 
 function Utils.file.write(filename, data)
-	assert:type(filename, "string")
+	assert:type(filename, T_STR)
 	love.filesystem.write(filename, data)
 	Log.info(filename, "written")
 end
 
 function Utils.serial.write(filename, data)
-	assert:type(filename, "string")
-	assert:type(data, "table")
+	assert:type(filename, T_STR)
+	assert:type(data, T_TAB)
 	local to_write = Bitser.dumps(data)
 	Utils.file.write(filename, to_write)
 	return to_write
 end
 
 function Utils.serial.read(filename)
-	assert:type(filename, "string")
+	assert:type(filename, T_STR)
 	local content, exists = Utils.file.read(filename)
 	if exists then
 		local data = Bitser.loads(content)
@@ -44,27 +44,27 @@ function Utils.serial.read(filename)
 end
 
 function Utils.serial.de(content)
-	assert:type(content, "string")
+	assert:type(content, T_STR)
 	return Bitser.loads(content)
 end
 
 function Utils.hash.compare(a, b)
-	assert:type(a, "string")
-	assert:type(b, "string")
+	assert:type(a, T_STR)
+	assert:type(b, T_STR)
 	local hashed_a = love.data.hash("md5", a)
 	local hashed_b = love.data.hash("md5", b)
 	return hashed_a == hashed_b
 end
 
 function Utils.string.get_substr(str, sep)
-	assert:type(str, "string")
-	assert:type(sep, "string")
+	assert:type(str, T_STR)
+	assert:type(sep, T_STR)
 	local n = string.find(str, sep)
 	return string.sub(str, 1, n - 1)
 end
 
 function Utils.string.get_widest(t)
-	assert:type(t, "table")
+	assert:type(t, T_TAB)
 	assert(#t > 0, t)
 	local widest = 0
 	for _, str in ipairs(t) do
@@ -74,8 +74,8 @@ function Utils.string.get_widest(t)
 end
 
 function Utils.table.rotate(t, amount)
-	assert:type(t, "table")
-	assert:type(amount, "number")
+	assert:type(t, T_TAB)
+	assert:type(amount, T_NUM)
 	if amount == 0 then
 		return t
 	end
@@ -89,7 +89,7 @@ function Utils.table.rotate(t, amount)
 end
 
 function Utils.table.count_kv(t)
-	assert:type(t, "table")
+	assert:type(t, T_TAB)
 	if #t ~= 0 then
 		return #t
 	end
@@ -101,8 +101,8 @@ function Utils.table.count_kv(t)
 end
 
 function Utils.table.pick_random_kv(t, count)
-	assert:type(t, "table")
-	assert:type_or_nil(count, "number")
+	assert:type(t, T_TAB)
+	assert:type_or_nil(count, T_NUM)
 	count = count or Utils.table.count_kv(t)
 	local limit = math.floor(love.math.random() * (count - 1)) + 1
 	for k, v in pairs(t) do
@@ -114,13 +114,13 @@ function Utils.table.pick_random_kv(t, count)
 end
 
 function Utils.math.n_digits(x)
-	assert:type(x, "number")
+	assert:type(x, T_NUM)
 	return math.floor(math.log10(x)) + 1
 end
 
 function Utils.math.lerp_range(range, t)
 	assert((type(range) == "table" and range.min and range.max), range)
-	assert:type(t, "number")
+	assert:type(t, T_NUM)
 	return mathx.lerp(range.min, range.max, t)
 end
 

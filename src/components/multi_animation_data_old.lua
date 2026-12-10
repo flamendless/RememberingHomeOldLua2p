@@ -1,22 +1,22 @@
 local c = Concord.component("multi_animation_data_old", function(c, first, data, modifier)
-	assert:type(first, "string")
-	assert:type(data, "table")
+	assert:type(first, T_STR)
+	assert:type(data, T_TAB)
 	assert(data[first], "no " .. first .. " found in data")
 
 	for _, v in pairs(data) do
-		assert:type(v.resource_id, "string")
-		assert:one_of(type(v.delay), { "string", "table", "number" }, v.delay)
-		assert:type(v.rows_count, "number")
-		assert:type(v.columns_count, "number")
-		assert:type(v.n_frames, "number")
+		assert:type(v.resource_id, T_STR)
+		assert:one_of(type(v.delay), { T_STR, T_TAB, T_NUM }, v.delay)
+		assert:type(v.rows_count, T_NUM)
+		assert:type(v.columns_count, T_NUM)
+		assert:type(v.n_frames, T_NUM)
 	end
 
-	assert:type_or_nil(modifier, "table")
+	assert:type_or_nil(modifier, T_TAB)
 	if modifier then
 		for id, v in pairs(modifier) do
 			assert(data[id], id)
-			assert:type(v[1], "string")
-			assert:type(v[2], "string")
+			assert:type(v[1], T_STR)
+			assert:type(v[2], T_STR)
 		end
 	end
 
@@ -55,6 +55,6 @@ function c:serialize()
 end
 
 function c:deserialize(data)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	self:__populate(data.first, data.data, data.modifier)
 end

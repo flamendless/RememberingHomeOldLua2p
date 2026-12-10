@@ -1,14 +1,14 @@
 Concord.component("typewriter_timer")
 
 Concord.component("typewriter", function(c, every)
-	assert:type(every, "number")
+	assert:type(every, T_NUM)
 	c.every = every
 end)
 
 Concord.component("reflowprint", function(c, width, alignment, speed)
-	assert:type(width, "number")
-	assert:type(alignment, "string")
-	assert:type_or_nil(speed, "number")
+	assert:type(width, T_NUM)
+	assert:type(alignment, T_STR)
+	assert:type_or_nil(speed, T_NUM)
 	c.width = width
 	c.alignment = alignment
 	c.dt = 0

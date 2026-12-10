@@ -16,7 +16,7 @@ local shows = { quad = true, sprite = true, rect = true, text = true, static_tex
 local STR_BORDER = "border_"
 
 function BoundingBox.debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	BoundingBox.debug_show = Slab.BeginWindow("bb", {
 		Title = BoundingBox.id,
 		IsOpen = BoundingBox.debug_show,

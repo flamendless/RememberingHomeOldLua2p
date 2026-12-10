@@ -6,7 +6,7 @@ function Lightning:init(world)
 end
 
 function Lightning:lightning_flash(opts)
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
 	local dl = self.world:getSystem(ECS.get_system_class("deferred_lighting"))
 	if not dl or not dl.ambiance then

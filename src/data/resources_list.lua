@@ -300,10 +300,7 @@ ResourcesList[G.Office1] = {
 	images = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
-		{ "tex_displacement", "res/textures/displacement.png" },
-		{ "pause_bg",         "res/textures/pause_bg.png" },
-		{ "bayer16",          "res/textures/bayer16.png" },
-		{ "pal_hollow",       "res/textures/pal_hollow.png" },
+		unpack(textures),
 	},
 	array_images = {
 		{ "office1",     "res/images/office1/office1.png" },
@@ -328,10 +325,7 @@ ResourcesList[G.Office2] = {
 	images = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
-		{ "tex_displacement", "res/textures/displacement.png" },
-		{ "pause_bg",         "res/textures/pause_bg.png" },
-		{ "bayer16",          "res/textures/bayer16.png" },
-		{ "pal_hollow",       "res/textures/pal_hollow.png" },
+		unpack(textures),
 		{ "vignette_part",    "res/textures/vignette_part.png" },
 	},
 	array_images = {

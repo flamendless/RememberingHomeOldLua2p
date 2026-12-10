@@ -23,7 +23,7 @@ function FilmGrain:new()
 end
 
 function FilmGrain:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.is_active then
 		return
 	end

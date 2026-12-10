@@ -11,9 +11,9 @@ local keys = {
 }
 
 function Preloader.start(resources, container, on_complete)
-	assert:type(resources, "table")
-	assert:type(container, "table")
-	assert:type(on_complete, "function")
+	assert:type(resources, T_TAB)
+	assert:type(container, T_TAB)
+	assert:type(on_complete, T_FUN)
 	Preloader.percent = 0
 	local i = 1
 	local data = {}
@@ -47,7 +47,7 @@ function Preloader.start(resources, container, on_complete)
 end
 
 function Preloader.load(data, userdata, container, on_complete)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	local preloader = Lily.loadMulti(data)
 	preloader:setUserData(userdata)
 	preloader:onLoaded(function(_, _, _)
@@ -66,19 +66,19 @@ function Preloader.load(data, userdata, container, on_complete)
 				local tt = pdata:getTextureType()
 				pdata:setFilter("nearest", "nearest")
 				if tt == "array" then
-					assert:type(container.array_images, "table")
+					assert:type(container.array_images, T_TAB)
 					container.array_images[pid] = pdata
 				end
-				assert:type(container.images, "table")
+				assert:type(container.images, T_TAB)
 				container.images[pid] = pdata
 			elseif data_type == "ImageData" then
-				assert:type(container.image_data, "table")
+				assert:type(container.image_data, T_TAB)
 				container.image_data[pid] = pdata
 			elseif data_type == "Source" then
-				assert:type(container.sources, "table")
+				assert:type(container.sources, T_TAB)
 				container.sources[pid] = pdata
 			elseif data_type == "Font" then
-				assert:type(container.fonts, "table")
+				assert:type(container.fonts, T_TAB)
 				pdata:setFilter("nearest", "nearest")
 				container.fonts[pid] = pdata
 			end

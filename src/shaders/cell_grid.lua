@@ -7,7 +7,7 @@ local function seed_vec(seed)
 end
 
 function CellGrid:new(values)
-	assert:type_or_nil(values, "table")
+	assert:type_or_nil(values, T_TAB)
 	self.is_active = true
 	self.shader = love.graphics.newShader(Shaders.paths.cell_grid)
 
@@ -52,7 +52,7 @@ function CellGrid:get_params()
 end
 
 function CellGrid:set_params(values)
-	assert:type(values, "table")
+	assert:type(values, T_TAB)
 	if values.cell_size_min and not values.cell_size then
 		values.cell_size = values.cell_size_min
 	end

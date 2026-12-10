@@ -11,7 +11,7 @@ function RandomizeUV:init(world)
 end
 
 function RandomizeUV:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.has_randomized then
 		return
 	end
@@ -74,7 +74,7 @@ function RandomizeUV:multi_randomize_uv(dur, chance)
 end
 
 function RandomizeUV:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self.debug_show then
 		return
 	end

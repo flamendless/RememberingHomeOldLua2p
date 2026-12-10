@@ -4,8 +4,8 @@ local CACHE_ID = "calculated"
 
 function Inventory.bg(e, x, y, scale)
 	assert:entity(e)
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	e:give("id", "inventory_bg")
 		:give("pos", x, y)
 		:give("sprite", "bg_inventory")
@@ -16,9 +16,9 @@ end
 
 function Inventory.choice(e, str, x, y)
 	assert:entity(e)
-	assert:type(str, "string")
-	assert:type(x, "number")
-	assert:type(y, "number")
+	assert:type(str, T_STR)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
 	e:give("id", "inventory_choice_" .. string.lower(str))
 		:give("font", "inventory_choice")
 		:give("static_text", str)
@@ -33,10 +33,10 @@ end
 
 function Inventory.border(e, i, x, y, rw, rh, ih, is_horizontal)
 	assert:entity(e)
-	assert:type(i, "number")
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(is_horizontal, "boolean")
+	assert:type(i, T_NUM)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(is_horizontal, T_BOO)
 	local id = "inventory_border" .. i
 	local cached = Cache.get(CACHE_ID, id)
 	local r, sy
@@ -63,7 +63,7 @@ end
 
 function Inventory.dline(e, i, x1, y1, x2, y2)
 	assert:entity(e)
-	assert:type(i, "number")
+	assert:type(i, T_NUM)
 	local id = "inventory_dline" .. i
 	local cached = Cache.get(CACHE_ID, id)
 	local r = cached
@@ -83,11 +83,11 @@ end
 
 function Inventory.cell(e, i, x, y, w, h)
 	assert:entity(e)
-	assert:type(i, "number")
-	assert:type(x, "number")
-	assert:type(y, "number")
-	assert:type(w, "number")
-	assert:type(h, "number")
+	assert:type(i, T_NUM)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
 	e:give("id", "cell_" .. i)
 		:give("list_item")
 		:give("list_group", Enums.list_group.inventory_cells)

@@ -65,7 +65,7 @@ local key_display = {
 }
 
 local function format_key(scancode)
-	assert:type(scancode, "string")
+	assert:type(scancode, T_STR)
 	if key_display[scancode] then
 		return key_display[scancode]
 	end
@@ -113,7 +113,7 @@ if DEV then
 end
 
 function Inputs.init(key_map)
-	assert:type_or_nil(key_map, "number")
+	assert:type_or_nil(key_map, T_NUM)
 	local n = key_map or Settings.current.key_map
 	assert(maps[n], n)
 	Inputs.map = maps[n]
@@ -171,7 +171,7 @@ local function get_input_map()
 end
 
 function Inputs.keypressed(_, scancode)
-	assert:type(scancode, "string")
+	assert:type(scancode, T_STR)
 	local map = get_input_map()
 	if not map[scancode] then
 		return
@@ -185,7 +185,7 @@ function Inputs.keypressed(_, scancode)
 end
 
 function Inputs.keyreleased(_, scancode)
-	assert:type(scancode, "string")
+	assert:type(scancode, T_STR)
 	local map = get_input_map()
 	if not map[scancode] then
 		return
@@ -199,7 +199,7 @@ function Inputs.keyreleased(_, scancode)
 end
 
 local function inputs_update_core(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for k, v in pairs(Inputs.current) do
 		Inputs.previous[k] = v
 		if v then
@@ -211,7 +211,7 @@ local function inputs_update_core(dt)
 end
 
 function Inputs.update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	inputs_update_core(dt)
 end
 
@@ -247,7 +247,7 @@ if TEST.mode then
 	local debug_entries = {}
 
 	local function track_debug_input(action)
-	assert:type(action, "string")
+	assert:type(action, T_STR)
 		debug_entries[#debug_entries + 1] = {
 			action = action,
 			stopped = false,
@@ -256,7 +256,7 @@ if TEST.mode then
 	end
 
 	local function mark_debug_input_released(action)
-	assert:type(action, "string")
+	assert:type(action, T_STR)
 		for i = #debug_entries, 1, -1 do
 			local entry = debug_entries[i]
 			if entry.action == action and not entry.stopped then
@@ -268,7 +268,7 @@ if TEST.mode then
 	end
 
 	local function update_debug_entries(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		for i = #debug_entries, 1, -1 do
 			local entry = debug_entries[i]
 			if Inputs.current[entry.action] and not entry.stopped then
@@ -339,7 +339,7 @@ if TEST.mode then
 	end
 
 	function Inputs.tap(action)
-		assert:type(action, "string")
+		assert:type(action, T_STR)
 		assert(Inputs.current[action] ~= nil, action)
 		local was_down = Inputs.current[action]
 		Inputs.current[action] = true
@@ -349,13 +349,13 @@ if TEST.mode then
 	end
 
 	function Inputs.release(action)
-		assert:type(action, "string")
+		assert:type(action, T_STR)
 		assert(Inputs.current[action] ~= nil, action)
 		pending_releases[action] = true
 	end
 
 	function Inputs.hold(action)
-		assert:type(action, "string")
+		assert:type(action, T_STR)
 		assert(Inputs.current[action] ~= nil, action)
 		local was_down = Inputs.current[action]
 		Inputs.current[action] = true
@@ -367,7 +367,7 @@ if TEST.mode then
 	end
 
 	function Inputs.unhold(action)
-		assert:type(action, "string")
+		assert:type(action, T_STR)
 		assert(Inputs.current[action] ~= nil, action)
 		held_actions[action] = nil
 		pending_releases[action] = true
@@ -420,7 +420,7 @@ if TEST.mode then
 	end
 
 	function Inputs.tap_scancode(scancode)
-		assert:type(scancode, "string")
+		assert:type(scancode, T_STR)
 		Inputs.keypressed(nil, scancode)
 		local action = Inputs.map[scancode]
 		if action then
@@ -429,7 +429,7 @@ if TEST.mode then
 	end
 
 	function Inputs.update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		inputs_update_core(dt)
 		update_debug_entries(dt)
 	end

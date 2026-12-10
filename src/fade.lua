@@ -7,8 +7,8 @@ if DEV then
 		Fade.delay = 0
 	end
 	function Fade.dev_set(state, dur, delay)
-		assert:type_or_nil(dur, "number")
-		assert:type_or_nil(delay, "number")
+		assert:type_or_nil(dur, T_NUM)
+		assert:type_or_nil(delay, T_NUM)
 		Fade.state = state
 		Fade.duration = dur or 0
 		Fade.delay = delay or 0
@@ -21,9 +21,9 @@ local f_delay = 0.5
 local f_color = { 0, 0, 0, 0 }
 
 function Fade.fade_out(on_complete, duration, delay)
-	assert:type_or_nil(on_complete, "function")
-	assert:type_or_nil(duration, "number")
-	assert:type_or_nil(delay, "number")
+	assert:type_or_nil(on_complete, T_FUN)
+	assert:type_or_nil(duration, T_NUM)
+	assert:type_or_nil(delay, T_NUM)
 	if DEV then
 		Fade.dev_set(Enums.fade.fade_out, duration, delay)
 	end
@@ -37,9 +37,9 @@ function Fade.fade_out(on_complete, duration, delay)
 end
 
 function Fade.fade_in(on_complete, duration, delay)
-	assert:type_or_nil(on_complete, "function")
-	assert:type_or_nil(duration, "number")
-	assert:type_or_nil(delay, "number")
+	assert:type_or_nil(on_complete, T_FUN)
+	assert:type_or_nil(duration, T_NUM)
+	assert:type_or_nil(delay, T_NUM)
 	if DEV then
 		Fade.dev_set(Enums.fade.fade_in, duration, delay)
 	end
@@ -57,7 +57,7 @@ function Fade.fade_in(on_complete, duration, delay)
 end
 
 function Fade.set_alpha(a)
-	assert:type(a, "number")
+	assert:type(a, T_NUM)
 	f_color[4] = a
 end
 
@@ -68,7 +68,7 @@ function Fade.draw()
 end
 
 function Fade.set_color(color)
-	assert:type(color, "table")
+	assert:type(color, T_TAB)
 	f_color[1] = color[1] or f_color[1]
 	f_color[2] = color[2] or f_color[2]
 	f_color[3] = color[3] or f_color[3]

@@ -26,8 +26,8 @@ local DEFAULTS = {
 
 function HandDecal.create(e, opts)
 	opts = opts or {}
-	assert:type(opts.x, "number")
-	assert:type(opts.y, "number")
+	assert:type(opts.x, T_NUM)
+	assert:type(opts.y, T_NUM)
 
 	local scale = opts.scale or DEFAULTS.scale
 	local uv_scale = opts.uv_scale or scale
@@ -63,8 +63,8 @@ end
 
 function HandDecal.fade_in(e, target_opacity, duration, delay)
 	assert:entity(e)
-	assert:type(duration, "number")
-	assert:type(delay, "number")
+	assert:type(duration, T_NUM)
+	assert:type(delay, T_NUM)
 	assert(e.__isEntity and e:has("decals_shaders"))
 	local decals_shaders = e:get("decals_shaders")
 	local data = decals_shaders.data
@@ -74,8 +74,8 @@ end
 
 function HandDecal.fade_out(e, duration, on_complete)
 	assert:entity(e)
-	assert:type(duration, "number")
-	assert:type_or_nil(on_complete, "function")
+	assert:type(duration, T_NUM)
+	assert:type_or_nil(on_complete, T_FUN)
 	assert(e:has("decals_shaders"), e)
 	local decals_shaders = e:get("decals_shaders")
 	local data = decals_shaders.data
@@ -90,8 +90,8 @@ end
 
 function HandDecal.pulse_opacity(e, duration, count, min_opacity, max_opacity)
 	assert:entity(e)
-	assert:type(duration, "number")
-	assert:type(count, "number")
+	assert:type(duration, T_NUM)
+	assert:type(count, T_NUM)
 	assert(e.__isEntity and e:has("decals_shaders"))
 	min_opacity = min_opacity or 0
 	max_opacity = max_opacity or 1
@@ -134,12 +134,12 @@ end
 
 function HandDecal.set_progress(e, progress, base_opacity, label, opts)
 	assert:entity(e)
-	assert:type(progress, "number")
-	assert:type_or_nil(base_opacity, "number")
+	assert:type(progress, T_NUM)
+	assert:type_or_nil(base_opacity, T_NUM)
 	if label ~= nil then
 		assert:entity(label)
 	end
-	assert:type_or_nil(opts, "table")
+	assert:type_or_nil(opts, T_TAB)
 	if not e or not e:has("decals_shaders") then
 		return
 	end
@@ -175,7 +175,7 @@ end
 
 function HandDecal.create_key_label(world, text, opts)
 	opts = opts or {}
-	assert:type(text, "string")
+	assert:type(text, T_STR)
 
 	-- Screen-space labels always match the splash skip hint size.
 	local hand_scale = opts.hand_scale or HandDecal.SKIP_HAND_SCALE
@@ -206,8 +206,8 @@ function HandDecal.sync_key_label(hand, label, camera, ox, oy)
 	assert:entity(label)
 	assert(hand:has("decals_shaders"), hand)
 	assert(label:has("pos") and label:has("color"), label)
-	assert:type_or_nil(ox, "number")
-	assert:type_or_nil(oy, "number")
+	assert:type_or_nil(ox, T_NUM)
+	assert:type_or_nil(oy, T_NUM)
 
 	ox = ox or HandDecal.KEY_LABEL_OFFSET.x
 	oy = oy or HandDecal.KEY_LABEL_OFFSET.y
@@ -229,8 +229,8 @@ end
 
 function HandDecal.fade_key_label(e, duration, on_complete)
 	assert:entity(e)
-	assert:type(duration, "number")
-	assert:type_or_nil(on_complete, "function")
+	assert:type(duration, T_NUM)
+	assert:type_or_nil(on_complete, T_FUN)
 	assert(e:has("color"), e)
 	local color = e:get("color")
 	Flux.to(color.value, duration, { [4] = 0 }):oncomplete(function()

@@ -150,7 +150,7 @@ if DEV then
 	end
 
 	function Sprite.debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not Sprite.debug_show then
 			return
 		end

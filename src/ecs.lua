@@ -426,8 +426,8 @@ local hang_watch_methods = {
 }
 
 local function wrap_hang_watch(sys, name, method)
-	assert:type(name, "string")
-	assert:type(method, "string")
+	assert:type(name, T_STR)
+	assert:type(method, T_STR)
 	if sys.__hang_watch_wrapped and sys.__hang_watch_wrapped[method] then
 		return
 	end
@@ -459,11 +459,11 @@ local function wrap_hang_watch(sys, name, method)
 end
 
 function ECS.load_systems(id, world, prev_id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	assert(state_systems[id], id)
 	assert:world(world)
 	if prev_id then
-		assert:type(prev_id, "string")
+		assert:type(prev_id, T_STR)
 		assert(state_systems[prev_id], prev_id)
 	end
 	local l_id = string.lower(id)
@@ -512,14 +512,14 @@ function ECS.load_systems(id, world, prev_id)
 end
 
 function ECS.get_system_class(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	local l_id = string.lower(id)
 	assert(systems[l_id], "system " .. id .. " not found")
 	return systems[l_id]
 end
 
 function ECS.get_state_class(id)
-	assert:type(id, "string")
+	assert:type(id, T_STR)
 	local l_id = string.lower(id)
 	assert(states[l_id], "state " .. id .. " not found")
 	return states[l_id]

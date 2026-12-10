@@ -12,7 +12,7 @@ function Timeline:init(world)
 end
 
 function Timeline:tle_log(msg)
-	assert:type(msg, "string")
+	assert:type(msg, T_STR)
 	Log.debug(string.format("TLE: %s", msg))
 	self.current_name = msg
 	table.insert(self.history, msg)
@@ -22,7 +22,7 @@ function Timeline:tle_log(msg)
 end
 
 function Timeline:start_timeline(fn)
-	assert:type(fn, "function")
+	assert:type(fn, T_FUN)
 	tablex.clear(self.history)
 	self.current_name = DEF
 	self.state = Enums.timeline.playing
@@ -50,7 +50,7 @@ if DEV then
 		pause = Timeline.pause_timeline,
 	}
 	function Timeline:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			return
 		end

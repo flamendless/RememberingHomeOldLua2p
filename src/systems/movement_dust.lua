@@ -45,7 +45,7 @@ end
 function MovementDust:ceiling_on_walk(e_player, emitters)
 	assert:entity(e_player)
 	assert(e_player:has("player"), e_player)
-	assert:type(emitters, "table")
+	assert:type(emitters, T_TAB)
 	local px = self:player_foot_x(e_player)
 
 	for _, em in ipairs(emitters) do
@@ -59,7 +59,7 @@ function MovementDust:ceiling_on_walk(e_player, emitters)
 end
 
 function MovementDust:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	if not self:should_run() then
 		return
 	end

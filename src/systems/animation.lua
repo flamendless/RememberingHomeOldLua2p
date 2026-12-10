@@ -40,7 +40,7 @@ function AnimationSystem:refresh_render(e)
 end
 
 function AnimationSystem:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
 		local obj = e:get("animation").obj
 		local entity_dt = dt
@@ -110,7 +110,7 @@ if DEV then
 	end
 
 	function AnimationSystem:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then
 			DevTools.debug_anim.tag = nil
 			return

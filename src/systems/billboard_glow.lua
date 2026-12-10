@@ -32,7 +32,7 @@ function BillboardGlow:init(world)
 end
 
 function BillboardGlow:update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_pulse) do
 		if not e:has("hidden") and not e:has("glow_disabled") then
 			local pulse = e:get("glow_pulse")
@@ -46,7 +46,7 @@ function BillboardGlow:update(dt)
 end
 
 function BillboardGlow:generate_glow_texture(size)
-	assert:type(size, "number")
+	assert:type(size, T_NUM)
 	Log.trace("generating billboard glow texture", size, "x", size)
 	local data = love.image.newImageData(size, size)
 	local cx, cy = size / 2, size / 2
@@ -182,13 +182,13 @@ if DEV then
 	}
 
 	function BillboardGlow:debug_on_toggle(event)
-	assert:type(event, "string")
+	assert:type(event, T_STR)
 		if event ~= "billboard_glow" then return end
 		self.debug_show = not self.debug_show
 	end
 
 	function BillboardGlow:debug_update(dt)
-	assert:type(dt, "number")
+	assert:type(dt, T_NUM)
 		if not self.debug_show then return end
 		self.debug_show = Slab.BeginWindow("billboard_glow", {
 			Title = "BillboardGlow",
@@ -226,7 +226,7 @@ if DEV then
 	end
 
 	function BillboardGlow:debug_edit(pool, group_id)
-		assert:type_or_nil(group_id, "string")
+		assert:type_or_nil(group_id, T_STR)
 		for i, e in ipairs(pool) do
 			if group_id and i ~= 1 then
 				return

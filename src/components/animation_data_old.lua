@@ -1,15 +1,15 @@
 local c_anim_data = Concord.component("animation_data_old", function(c, data)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	assert((data.resource_id and type(data.resource_id) == "string"), data.resource_id)
-	assert:type(data.frames, "table")
-	assert:type(data.rows_count, "number")
-	assert:type(data.columns_count, "number")
-	assert:type_or_nil(data.n_frames, "number")
+	assert:type(data.frames, T_TAB)
+	assert:type(data.rows_count, T_NUM)
+	assert:type(data.columns_count, T_NUM)
+	assert:type_or_nil(data.n_frames, T_NUM)
 	if data.start_frame then
 		assert((data.start_frame >= 1 and data.start_frame <= data.n_frames), data)
 	end
 	if data.delay then
-		assert:one_of(type(data.delay), { "table", "number" }, data.delay)
+		assert:one_of(type(data.delay), { T_TAB, T_NUM }, data.delay)
 	end
 
 	c.resource_id = data.resource_id
@@ -36,6 +36,6 @@ function c_anim_data:serialize()
 end
 
 function c_anim_data:deserialize(data)
-	assert:type(data, "table")
+	assert:type(data, T_TAB)
 	self:__populate(data.data)
 end
