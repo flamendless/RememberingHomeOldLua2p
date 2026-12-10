@@ -56,14 +56,14 @@ if DEV then
 		UIWrapper.edit_number("time", self.effects.time, false)
 
 		local _
-		self.effects.intensity, _ = UIWrapper.edit_range("intensity", self.effects.intensity, 0, 1, false)
-		self.effects.pulse_strength, _ = UIWrapper.edit_range("pulse_strength", self.effects.pulse_strength, 0, 1, false)
-		self.effects.darkness, _ = UIWrapper.edit_range("darkness", self.effects.darkness, 0, 3, false)
-		self.effects.panic, _ = UIWrapper.edit_range("panic", self.effects.panic, 0, 1, false)
-		self.effects.scale, _ = UIWrapper.edit_range("scale", self.effects.scale, 0.1, 5.0, false)
-		self.effects.layers, _ = UIWrapper.edit_range("layers", self.effects.layers, 1, 10, true)
-		self.effects.rot_speed, _ = UIWrapper.edit_range("rot_speed", self.effects.rot_speed, 0.1, 3, false)
-		self.effects.noise_intensity, _ = UIWrapper.edit_range("noise_intensity", self.effects.noise_intensity, 0.0, 2.0,
+		self.effects.intensity, _, _ = UIWrapper.edit_range("intensity", self.effects.intensity, 0, 1, false)
+		self.effects.pulse_strength, _, _ = UIWrapper.edit_range("pulse_strength", self.effects.pulse_strength, 0, 1, false)
+		self.effects.darkness, _, _ = UIWrapper.edit_range("darkness", self.effects.darkness, 0, 3, false)
+		self.effects.panic, _, _ = UIWrapper.edit_range("panic", self.effects.panic, 0, 1, false)
+		self.effects.scale, _, _ = UIWrapper.edit_range("scale", self.effects.scale, 0.1, 5.0, false)
+		self.effects.layers, _, _ = UIWrapper.edit_range("layers", self.effects.layers, 1, 10, true)
+		self.effects.rot_speed, _, _ = UIWrapper.edit_range("rot_speed", self.effects.rot_speed, 0.1, 3, false)
+		self.effects.noise_intensity, _, _ = UIWrapper.edit_range("noise_intensity", self.effects.noise_intensity, 0.0, 2.0,
 			false)
 
 		if Slab.Button("Print") then

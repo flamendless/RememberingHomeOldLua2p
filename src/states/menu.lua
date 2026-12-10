@@ -238,7 +238,7 @@ function Menu:state_draw()
 		self.camera:attach()
 		self.world:emit("draw")
 		if self.current_state == Enums.menu_state.settings and not self.mb.flag_process then
-			local l, t = self.camera:getVisible()
+			local l, t, _, _ = self.camera:getVisible()
 			love.graphics.push()
 			love.graphics.translate(l, t)
 			self.world:emit("draw_settings")

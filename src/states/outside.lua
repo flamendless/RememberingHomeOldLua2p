@@ -278,7 +278,7 @@ function Outside:state_draw()
 	self.world:emit("begin_deferred_lighting", self.camera, self.canvas)
 	self.world:emit("draw_billboard_glow", self.camera)
 	if self.is_raining then
-		local l, t = self.camera:getVisible()
+		local l, t, _, _ = self.camera:getVisible()
 		local s = self.camera:getScale()
 		love.graphics.push()
 		love.graphics.translate(l, t)

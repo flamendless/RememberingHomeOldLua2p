@@ -186,6 +186,7 @@ function Ants:cleanup()
 end
 
 if DEV then
+	local _
 	local flags = {
 		path = true,
 		show = false,
@@ -209,14 +210,14 @@ if DEV then
 			Title = "Ants",
 			IsOpen = self.debug_show,
 		})
-		data.n = UIWrapper.edit_range("n", data.n, 1, 256, true)
-		data.dur = UIWrapper.edit_range("dur", data.dur, 0, 128)
+		data.n, _, _ = UIWrapper.edit_range("n", data.n, 1, 256, true)
+		data.dur, _, _ = UIWrapper.edit_range("dur", data.dur, 0, 128)
 
 		local w, h = love.graphics.getDimensions()
-		data.start_p.x = UIWrapper.edit_range("sx", data.start_p.x, 0, w)
-		data.start_p.y = UIWrapper.edit_range("sy", data.start_p.y, 0, h)
-		data.end_p.x = UIWrapper.edit_range("ex", data.end_p.x, 0, w)
-		data.end_p.y = UIWrapper.edit_range("ey", data.end_p.y, 0, h)
+		data.start_p.x, _, _ = UIWrapper.edit_range("sx", data.start_p.x, 0, w)
+		data.start_p.y, _, _ = UIWrapper.edit_range("sy", data.start_p.y, 0, h)
+		data.end_p.x, _, _ = UIWrapper.edit_range("ex", data.end_p.x, 0, w)
+		data.end_p.y, _, _ = UIWrapper.edit_range("ey", data.end_p.y, 0, h)
 
 		if Slab.Button("randomize") then
 			data.n = love.math.random(32, 64)

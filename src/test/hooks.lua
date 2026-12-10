@@ -268,8 +268,8 @@ function TestHooks.player_east_of_key(key)
 	if not target then
 		return false
 	end
-	local px, _, pw = Helper.get_collider_rect(player)
-	local tx, _, tw = Helper.get_collider_rect(target)
+	local px, _, pw, _ = Helper.get_collider_rect(player)
+	local tx, _, tw, _ = Helper.get_collider_rect(target)
 	local player_cx = px + pw * 0.5
 	local target_cx = tx + tw * 0.5
 	return player_cx > target_cx
@@ -284,8 +284,8 @@ function TestHooks.player_west_of_key(key)
 	if not target then
 		return false
 	end
-	local px, _, pw = Helper.get_collider_rect(player)
-	local tx, _, tw = Helper.get_collider_rect(target)
+	local px, _, pw, _ = Helper.get_collider_rect(player)
+	local tx, _, tw, _ = Helper.get_collider_rect(target)
 	local player_cx = px + pw * 0.5
 	local target_cx = tx + tw * 0.5
 	return player_cx < target_cx

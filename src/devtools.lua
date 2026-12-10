@@ -55,6 +55,7 @@ local DevTools = {
 	slab_main_list_hidden = false,
 }
 
+local _
 local slab_components
 
 local stats = {
@@ -543,8 +544,7 @@ function DevTools.draw_stats()
 	dev_hang_leave("stats:mem")
 
 	dev_hang_enter("stats:speed")
-	local _ = nil
-	GAME_SPEED_MULT, _ = UIWrapper.edit_range(
+	GAME_SPEED_MULT, _, _ = UIWrapper.edit_range(
 		"Global Speed",
 		GAME_SPEED_MULT,
 		1,
@@ -978,7 +978,7 @@ function DevTools.slab_z_index(e)
 	if Slab.CheckBox(z_index.sortable, id .. ".sortable") then
 		z_index.sortable = not z_index.sortable
 	end
-	z_index.value = UIWrapper.edit_number(id .. ".z_index", z_index.value, true)
+	z_index.value, _, _ = UIWrapper.edit_number(id .. ".z_index", z_index.value, true)
 end
 
 function DevTools.slab_sprite(e)
@@ -1005,8 +1005,8 @@ function DevTools.slab_attach_to(e)
 	Slab.Text("Attached to ID: " .. e_other:get("id").value)
 	if e:has("attach_to_offset") and Slab.BeginTree("attach_to_offset", { Title = "Attach to offset" }) then
 		local ato = e:get("attach_to_offset")
-		ato.ox = UIWrapper.edit_number("ox", ato.ox, true)
-		ato.oy = UIWrapper.edit_number("oy", ato.oy, true)
+		ato.ox, _, _ = UIWrapper.edit_number("ox", ato.ox, true)
+		ato.oy, _, _ = UIWrapper.edit_number("oy", ato.oy, true)
 		Slab.EndTree()
 	end
 end
@@ -1015,8 +1015,8 @@ function DevTools.slab_pos(e)
 	assert:entity(e)
 	if not e:has("pos") then return end
 	local pos = e:get("pos")
-	pos.x = UIWrapper.edit_number("x", pos.x, true)
-	pos.y = UIWrapper.edit_number("y", pos.y, true)
+	pos.x, _, _ = UIWrapper.edit_number("x", pos.x, true)
+	pos.y, _, _ = UIWrapper.edit_number("y", pos.y, true)
 end
 
 function DevTools.slab_transform(e)
@@ -1024,13 +1024,13 @@ function DevTools.slab_transform(e)
 	if e:has("transform") then
 		local transform = e:get("transform")
 		if Slab.BeginTree("Transform") then
-			transform.rotation = UIWrapper.edit_range("r", transform.rotation, 0, 1, false)
-			transform.sx = UIWrapper.edit_number("sx", transform.sx, false)
-			transform.sy = UIWrapper.edit_number("sy", transform.sy, false)
-			transform.ox = UIWrapper.edit_number("ox", transform.ox, false)
-			transform.oy = UIWrapper.edit_number("oy", transform.oy, false)
-			transform.kx = UIWrapper.edit_number("kx", transform.kx, false)
-			transform.ky = UIWrapper.edit_number("ky", transform.ky, false)
+			transform.rotation, _, _ = UIWrapper.edit_range("r", transform.rotation, 0, 1, false)
+			transform.sx, _, _ = UIWrapper.edit_number("sx", transform.sx, false)
+			transform.sy, _, _ = UIWrapper.edit_number("sy", transform.sy, false)
+			transform.ox, _, _ = UIWrapper.edit_number("ox", transform.ox, false)
+			transform.oy, _, _ = UIWrapper.edit_number("oy", transform.oy, false)
+			transform.kx, _, _ = UIWrapper.edit_number("kx", transform.kx, false)
+			transform.ky, _, _ = UIWrapper.edit_number("ky", transform.ky, false)
 			Slab.EndTree()
 		end
 	end
@@ -1038,11 +1038,11 @@ function DevTools.slab_transform(e)
 	if e:has("quad") and e:has("quad_transform") then
 		local quad_transform = e:get("quad_transform")
 		if Slab.BeginTree("Quad Transform") then
-			quad_transform.rotation = UIWrapper.edit_range("r", quad_transform.rotation, 0, 1, false)
-			quad_transform.sx = UIWrapper.edit_number("sx", quad_transform.sx, false)
-			quad_transform.sy = UIWrapper.edit_number("sy", quad_transform.sy, false)
-			quad_transform.ox = UIWrapper.edit_number("ox", quad_transform.ox, false)
-			quad_transform.oy = UIWrapper.edit_number("oy", quad_transform.oy, false)
+			quad_transform.rotation, _, _ = UIWrapper.edit_range("r", quad_transform.rotation, 0, 1, false)
+			quad_transform.sx, _, _ = UIWrapper.edit_number("sx", quad_transform.sx, false)
+			quad_transform.sy, _, _ = UIWrapper.edit_number("sy", quad_transform.sy, false)
+			quad_transform.ox, _, _ = UIWrapper.edit_number("ox", quad_transform.ox, false)
+			quad_transform.oy, _, _ = UIWrapper.edit_number("oy", quad_transform.oy, false)
 		Slab.EndTree()
 		end
 	end
@@ -1159,9 +1159,9 @@ function DevTools.draw_designer()
 		Slab.Text("Position:")
 		local pos = designer.selected_e:get("pos")
 		local z_index = designer.selected_e:get("z_index")
-		pos.x = UIWrapper.edit_number("x", pos.x, true)
-		pos.y = UIWrapper.edit_number("y", pos.y, true)
-		z_index.value = UIWrapper.edit_number("z", z_index.value, true)
+		pos.x, _, _ = UIWrapper.edit_number("x", pos.x, true)
+		pos.y, _, _ = UIWrapper.edit_number("y", pos.y, true)
+		z_index.value, _, _ = UIWrapper.edit_number("z", z_index.value, true)
 		if Slab.CheckBox(z_index.sortable, "sortable", { Id = "designer.sortable" }) then
 			z_index.sortable = not z_index.sortable
 		end
@@ -1374,34 +1374,34 @@ function DevTools.draw_bg_asset_processor_panel()
 	local params = cell:get_params()
 
 	local _ = nil
-	params.cell_size, _ = UIWrapper.edit_range("cell_size", params.cell_size, 2, 32, true)
+	params.cell_size, _, _ = UIWrapper.edit_range("cell_size", params.cell_size, 2, 32, true)
 	cell.cell_size = params.cell_size
-	params.levels, _ = UIWrapper.edit_range("levels", params.levels, 2, 32, true)
+	params.levels, _, _ = UIWrapper.edit_range("levels", params.levels, 2, 32, true)
 	cell.levels = params.levels
-	params.dither_amount, _ = UIWrapper.edit_range("dither_amount", params.dither_amount, 0, 2, false)
+	params.dither_amount, _, _ = UIWrapper.edit_range("dither_amount", params.dither_amount, 0, 2, false)
 	cell.dither_amount = params.dither_amount
-	params.hue_preserve, _ = UIWrapper.edit_range("hue_preserve", params.hue_preserve, 0, 1, false)
+	params.hue_preserve, _, _ = UIWrapper.edit_range("hue_preserve", params.hue_preserve, 0, 1, false)
 	cell.hue_preserve = params.hue_preserve
-	params.contrast, _ = UIWrapper.edit_range("contrast", params.contrast, 0, 4, false)
+	params.contrast, _, _ = UIWrapper.edit_range("contrast", params.contrast, 0, 4, false)
 	cell.contrast = params.contrast
-	params.offset, _ = UIWrapper.edit_range("offset", params.offset, -1, 1, false)
+	params.offset, _, _ = UIWrapper.edit_range("offset", params.offset, -1, 1, false)
 	cell.offset = params.offset
-	params.grain, _ = UIWrapper.edit_range("grain", params.grain, 0, 1, false)
+	params.grain, _, _ = UIWrapper.edit_range("grain", params.grain, 0, 1, false)
 	cell.grain = params.grain
-	params.seed, _ = UIWrapper.edit_range("seed", params.seed, 0, 100, true)
+	params.seed, _, _ = UIWrapper.edit_range("seed", params.seed, 0, 100, true)
 	cell.seed = params.seed
 
 	if Slab.CheckBox(params.light_enabled, "light_enabled") then
 		params.light_enabled = not params.light_enabled
 		cell.light_enabled = params.light_enabled
 	end
-	params.light_pos[1], _ = UIWrapper.edit_range("light_x", params.light_pos[1], 0, 1, false)
+	params.light_pos[1], _, _ = UIWrapper.edit_range("light_x", params.light_pos[1], 0, 1, false)
 	cell.light_pos[1] = params.light_pos[1]
-	params.light_pos[2], _ = UIWrapper.edit_range("light_y", params.light_pos[2], 0, 1, false)
+	params.light_pos[2], _, _ = UIWrapper.edit_range("light_y", params.light_pos[2], 0, 1, false)
 	cell.light_pos[2] = params.light_pos[2]
-	params.light_radius, _ = UIWrapper.edit_range("light_radius", params.light_radius, 0.05, 1.5, false)
+	params.light_radius, _, _ = UIWrapper.edit_range("light_radius", params.light_radius, 0.05, 1.5, false)
 	cell.light_radius = params.light_radius
-	params.light_falloff, _ = UIWrapper.edit_range("light_falloff", params.light_falloff, 0, 1, false)
+	params.light_falloff, _, _ = UIWrapper.edit_range("light_falloff", params.light_falloff, 0, 1, false)
 	cell.light_falloff = params.light_falloff
 
 	cell:send_values()

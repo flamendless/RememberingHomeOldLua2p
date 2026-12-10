@@ -173,6 +173,7 @@ function Flashlight:update_battery(dt)
 end
 
 if DEV then
+	local _
 	local flags = {
 		pos = true,
 	}
@@ -197,7 +198,7 @@ if DEV then
 		if battery then
 			Slab.Text("state: " .. self.flashlight:get("battery_state").value)
 			UIWrapper.edit_range("battery", battery.pct, 0, 100)
-			consumption_rate = UIWrapper.edit_range("consumption rate", consumption_rate, 0, 10)
+			consumption_rate, _, _ = UIWrapper.edit_range("consumption rate", consumption_rate, 0, 10)
 			local pl = self.flashlight:get("point_light")
 			UIWrapper.edit_range("power", pl.value, 0, pl.orig_value)
 

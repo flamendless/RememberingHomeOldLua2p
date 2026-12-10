@@ -273,37 +273,37 @@ function Transform:debug_update(dt)
 				t = e:get("quad_transform")
 			end
 			local bx
-			pos.x, bx = UIWrapper.edit_number("x", pos.x, true)
+			pos.x, bx, _ = UIWrapper.edit_number("x", pos.x, true)
 			local cy
-			pos.y, cy = UIWrapper.edit_number("y", pos.y, true)
+			pos.y, cy, _ = UIWrapper.edit_number("y", pos.y, true)
 			local changed = bx or cy
 			local z_index = e:get("z_index")
 			if z_index and z_index.sortable then
 				local cz
-				z_index.value, cz = UIWrapper.edit_number("z", z_index.value, true)
+				z_index.value, cz, _ = UIWrapper.edit_number("z", z_index.value, true)
 				changed = changed or cz
 			end
 			if t then
 				local cr
-				t.rotation, cr = UIWrapper.edit_number("r", t.rotation)
+				t.rotation, cr, _ = UIWrapper.edit_number("r", t.rotation)
 				changed = changed or cr
 				local csx
-				t.sx, csx = UIWrapper.edit_number("sx", t.sx)
+				t.sx, csx, _ = UIWrapper.edit_number("sx", t.sx)
 				changed = changed or csx
 				local csy
-				t.sy, csy = UIWrapper.edit_number("sy", t.sy)
+				t.sy, csy, _ = UIWrapper.edit_number("sy", t.sy)
 				changed = changed or csy
 				local cox
-				t.ox, cox = UIWrapper.edit_number("ox", t.ox)
+				t.ox, cox, _ = UIWrapper.edit_number("ox", t.ox)
 				changed = changed or cox
 				local coy
-				t.oy, coy = UIWrapper.edit_number("oy", t.oy)
+				t.oy, coy, _ = UIWrapper.edit_number("oy", t.oy)
 				changed = changed or coy
 				local ckx
-				t.kx, ckx = UIWrapper.edit_number("kx", t.kx)
+				t.kx, ckx, _ = UIWrapper.edit_number("kx", t.kx)
 				changed = changed or ckx
 				local cky
-				t.ky, cky = UIWrapper.edit_number("ky", t.ky)
+				t.ky, cky, _ = UIWrapper.edit_number("ky", t.ky)
 				changed = changed or cky
 			end
 			if changed and e:has("point_light") then

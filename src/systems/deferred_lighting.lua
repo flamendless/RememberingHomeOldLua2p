@@ -696,6 +696,7 @@ function DeferredLighting:cleanup()
 end
 
 if DEV then
+	local _
 	local flags = {
 		ambiance = true,
 		group = true,
@@ -746,22 +747,22 @@ if DEV then
 				self:set_ambiance(self.orig_ambiance or ac)
 			end
 		end
-		local ar, ar_changed = UIWrapper.edit_range("ar", ac[1], 0, 1)
+		local ar, ar_changed, _ = UIWrapper.edit_range("ar", ac[1], 0, 1)
 		ac[1] = ar
 		if ar_changed then
 			Flux.remove_by_object(ac)
 		end
-		local ag, ag_changed = UIWrapper.edit_range("ag", ac[2], 0, 1)
+		local ag, ag_changed, _ = UIWrapper.edit_range("ag", ac[2], 0, 1)
 		ac[2] = ag
 		if ag_changed then
 			Flux.remove_by_object(ac)
 		end
-		local ab, ab_changed = UIWrapper.edit_range("ab", ac[3], 0, 1)
+		local ab, ab_changed, _ = UIWrapper.edit_range("ab", ac[3], 0, 1)
 		ac[3] = ab
 		if ab_changed then
 			Flux.remove_by_object(ac)
 		end
-		local aa, aa_changed = UIWrapper.edit_range("aa", ac[4], 0, 1)
+		local aa, aa_changed, _ = UIWrapper.edit_range("aa", ac[4], 0, 1)
 		ac[4] = aa
 		if aa_changed then
 			Flux.remove_by_object(ac)
@@ -842,21 +843,21 @@ if DEV then
 					dir = light_dir.value
 				end
 				local b_x, b_y, b_z, b_r, b_g, b_b, b_v, b_dx, b_dy, b_dz, b_da
-				pos.x, b_x = UIWrapper.edit_number("x", pos.x, true)
-				pos.y, b_y = UIWrapper.edit_number("y", pos.y, true)
-				pos.z, b_z = UIWrapper.edit_range("z", pos.z, 1, 256, true)
-				pl.value, b_v = UIWrapper.edit_range("s", pl.value, 0, 256, true)
+				pos.x, b_x, _ = UIWrapper.edit_number("x", pos.x, true)
+				pos.y, b_y, _ = UIWrapper.edit_number("y", pos.y, true)
+				pos.z, b_z, _ = UIWrapper.edit_range("z", pos.z, 1, 256, true)
+				pl.value, b_v, _ = UIWrapper.edit_range("s", pl.value, 0, 256, true)
 				if dir then
 					Slab.Separator()
-					dir[1], b_dx = UIWrapper.edit_range("dx", dir[1], -32, 32)
-					dir[2], b_dy = UIWrapper.edit_range("dy", dir[2], -32, 32)
-					dir[3], b_dz = UIWrapper.edit_range("dz", dir[3], -1, 1)
-					dir[4], b_da = UIWrapper.edit_range("angle", dir[4], -1, 1)
+					dir[1], b_dx, _ = UIWrapper.edit_range("dx", dir[1], -32, 32)
+					dir[2], b_dy, _ = UIWrapper.edit_range("dy", dir[2], -32, 32)
+					dir[3], b_dz, _ = UIWrapper.edit_range("dz", dir[3], -1, 1)
+					dir[4], b_da, _ = UIWrapper.edit_range("angle", dir[4], -1, 1)
 				end
 				Slab.Separator()
-				diffuse[1], b_r = UIWrapper.edit_range("r", diffuse[1], 0, 100)
-				diffuse[2], b_g = UIWrapper.edit_range("g", diffuse[2], 0, 100)
-				diffuse[3], b_b = UIWrapper.edit_range("b", diffuse[3], 0, 100)
+				diffuse[1], b_r, _ = UIWrapper.edit_range("r", diffuse[1], 0, 100)
+				diffuse[2], b_g, _ = UIWrapper.edit_range("g", diffuse[2], 0, 100)
+				diffuse[3], b_b, _ = UIWrapper.edit_range("b", diffuse[3], 0, 100)
 
 				if b_r or b_g or b_b then
 					Flux.remove_by_object(diffuse)
@@ -883,11 +884,11 @@ if DEV then
 				end
 				if light_rings then
 					local b_rc, b_rs, b_rp, b_ri, b_ro
-					light_rings.count, b_rc = UIWrapper.edit_range("ring count", light_rings.count, 0, 12)
-					light_rings.strength, b_rs = UIWrapper.edit_range("ring strength", light_rings.strength, 0, 1)
-					light_rings.power, b_rp = UIWrapper.edit_range("ring power", light_rings.power, 0.25, 4)
-					light_rings.inner, b_ri = UIWrapper.edit_range("ring inner", light_rings.inner, 0, 0.5)
-					light_rings.outer, b_ro = UIWrapper.edit_range("ring outer", light_rings.outer, 0.5, 1)
+					light_rings.count, b_rc, _ = UIWrapper.edit_range("ring count", light_rings.count, 0, 12)
+					light_rings.strength, b_rs, _ = UIWrapper.edit_range("ring strength", light_rings.strength, 0, 1)
+					light_rings.power, b_rp, _ = UIWrapper.edit_range("ring power", light_rings.power, 0.25, 4)
+					light_rings.inner, b_ri, _ = UIWrapper.edit_range("ring inner", light_rings.inner, 0, 0.5)
+					light_rings.outer, b_ro, _ = UIWrapper.edit_range("ring outer", light_rings.outer, 0.5, 1)
 					if b_rc or b_rs or b_rp or b_ri or b_ro then
 						self:update_light_rings(e)
 					end

@@ -82,6 +82,7 @@ function Wind:update(dt)
 end
 
 if DEV then
+	local _
 	function Wind:debug_update(dt)
 	assert:type(dt, T_NUM)
 		if not self.debug_show then
@@ -92,13 +93,13 @@ if DEV then
 			IsOpen = self.debug_show,
 		})
 
-		self.debug_wind_strength = UIWrapper.edit_range(
+		self.debug_wind_strength, _, _ = UIWrapper.edit_range(
 			"wind strength",
 			self.debug_wind_strength,
 			0,
 			20
 		)
-		self.debug_blow_radius = UIWrapper.edit_range(
+		self.debug_blow_radius, _, _ = UIWrapper.edit_range(
 			"blow radius",
 			self.debug_blow_radius,
 			0,

@@ -144,6 +144,7 @@ function Visibility:update(dt)
 end
 
 if DEV then
+	local _
 	function Visibility:debug_update(dt)
 	assert:type(dt, T_NUM)
 		if not self.debug_show then
@@ -169,13 +170,13 @@ if DEV then
 			local diffuse = self.e_light:get("diffuse").value
 			local b_w, b_h, b_x, b_y, b_r, b_g, b_b
 
-			self.config.width, b_w = UIWrapper.edit_range("width", self.config.width, 0, 128, false)
-			self.config.height, b_h = UIWrapper.edit_range("height", self.config.height, 0, 64, false)
-			self.config.x_offset, b_x = UIWrapper.edit_range("x_offset", self.config.x_offset, -64, 64, false)
-			self.config.y_offset, b_y = UIWrapper.edit_range("y_offset", self.config.y_offset, -64, 64, false)
-			diffuse[1], b_r = UIWrapper.edit_range("r", diffuse[1], 0, 2, false)
-			diffuse[2], b_g = UIWrapper.edit_range("g", diffuse[2], 0, 2, false)
-			diffuse[3], b_b = UIWrapper.edit_range("b", diffuse[3], 0, 2, false)
+			self.config.width, b_w, _ = UIWrapper.edit_range("width", self.config.width, 0, 128, false)
+			self.config.height, b_h, _ = UIWrapper.edit_range("height", self.config.height, 0, 64, false)
+			self.config.x_offset, b_x, _ = UIWrapper.edit_range("x_offset", self.config.x_offset, -64, 64, false)
+			self.config.y_offset, b_y, _ = UIWrapper.edit_range("y_offset", self.config.y_offset, -64, 64, false)
+			diffuse[1], b_r, _ = UIWrapper.edit_range("r", diffuse[1], 0, 2, false)
+			diffuse[2], b_g, _ = UIWrapper.edit_range("g", diffuse[2], 0, 2, false)
+			diffuse[3], b_b, _ = UIWrapper.edit_range("b", diffuse[3], 0, 2, false)
 
 			if b_w then
 				pl.value = self.config.width

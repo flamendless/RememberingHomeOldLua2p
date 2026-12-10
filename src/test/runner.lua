@@ -36,7 +36,7 @@ function Runner.draw_overlay(font)
 	end
 
 	font = font or love.graphics.getFont()
-	local ww = love.graphics.getDimensions()
+	local ww, _ = love.graphics.getDimensions()
 	local text = label
 	if Runner.scenario_name then
 		text = Runner.scenario_name .. " · " .. label

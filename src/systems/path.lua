@@ -124,6 +124,7 @@ function Path:update(dt)
 end
 
 if DEV then
+	local _
 	local flags = {
 		path = true,
 		bezier = false,
@@ -154,7 +155,7 @@ if DEV then
 			flags.bezier = not flags.bezier
 		end
 
-		alpha = UIWrapper.edit_range("path_alpha", alpha, 0, 1, false)
+		alpha, _, _ = UIWrapper.edit_range("path_alpha", alpha, 0, 1, false)
 
 		Slab.EndWindow()
 	end

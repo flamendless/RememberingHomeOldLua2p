@@ -30,7 +30,7 @@ function Dialogues.validate(dialogue_t)
 	if #dialogue_t == 0 then
 		return true
 	end
-	local bool = Dialogues.check_signal(dialogue_t[1])
+	local bool, _, _ = Dialogues.check_signal(dialogue_t[1])
 	if bool and #dialogue_t == 1 and dialogue_t.choices == nil then
 		return false
 	end

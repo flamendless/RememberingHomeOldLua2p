@@ -305,6 +305,7 @@ function Dust:draw_dust()
 end
 
 if DEV then
+	local _
 	function Dust:get_selected_emitter()
 		if not self.debug_selected_key then
 			return nil
@@ -370,15 +371,15 @@ if DEV then
 			local size = e:get("size")
 			local dust = e:get("dust")
 
-			pos.x = UIWrapper.edit_range("x", pos.x, 0, 2048, true)
-			pos.y = UIWrapper.edit_range("y", pos.y, 0, 2048, true)
-			size.w = UIWrapper.edit_range("w", size.w, 1, 2048, true)
-			size.h = UIWrapper.edit_range("h", size.h, 1, 2048, true)
+			pos.x, _, _ = UIWrapper.edit_range("x", pos.x, 0, 2048, true)
+			pos.y, _, _ = UIWrapper.edit_range("y", pos.y, 0, 2048, true)
+			size.w, _, _ = UIWrapper.edit_range("w", size.w, 1, 2048, true)
+			size.h, _, _ = UIWrapper.edit_range("h", size.h, 1, 2048, true)
 
-			dust.size = UIWrapper.edit_range("dust size", dust.size, 0.1, 8, false)
-			dust.strength = UIWrapper.edit_range("strength", dust.strength, 0, 4, false)
-			dust.direction = UIWrapper.edit_range("direction", dust.direction, -math.pi, math.pi, false)
-			dust.size_variation = UIWrapper.edit_range("size variation", dust.size_variation, 0, 1, false)
+			dust.size, _, _ = UIWrapper.edit_range("dust size", dust.size, 0.1, 8, false)
+			dust.strength, _, _ = UIWrapper.edit_range("strength", dust.strength, 0, 4, false)
+			dust.direction, _, _ = UIWrapper.edit_range("direction", dust.direction, -math.pi, math.pi, false)
+			dust.size_variation, _, _ = UIWrapper.edit_range("size variation", dust.size_variation, 0, 1, false)
 			UIWrapper.color(dust.color)
 
 			if Slab.Button("Trigger Dust") then
@@ -417,10 +418,10 @@ if DEV then
 	assert:entity(e)
 		assert(e.__isEntity and e:has("dust"), e)
 		local dust = e:get("dust")
-		dust.size = UIWrapper.edit_range("dust size", dust.size, 0.1, 8, false)
-		dust.strength = UIWrapper.edit_range("strength", dust.strength, 0, 4, false)
-		dust.direction = UIWrapper.edit_range("direction", dust.direction, -math.pi, math.pi, false)
-		dust.size_variation = UIWrapper.edit_range("size variation", dust.size_variation, 0, 1, false)
+		dust.size, _, _ = UIWrapper.edit_range("dust size", dust.size, 0.1, 8, false)
+		dust.strength, _, _ = UIWrapper.edit_range("strength", dust.strength, 0, 4, false)
+		dust.direction, _, _ = UIWrapper.edit_range("direction", dust.direction, -math.pi, math.pi, false)
+		dust.size_variation, _, _ = UIWrapper.edit_range("size variation", dust.size_variation, 0, 1, false)
 		UIWrapper.color(dust.color)
 	end
 

@@ -126,7 +126,7 @@ end
 
 function Utils.math.calc_e_controller_origin(e)
 	assert:entity(e)
-	local fw = Helper.get_frame_size(e)
+	local fw, _ = Helper.get_frame_size(e)
 	local transform = e:get("transform")
 	local pos = e:get("pos")
 	local x = pos.x + fw/2 - transform.ox

@@ -463,6 +463,7 @@ function Lighter:set_lighter_fuel(amount)
 end
 
 if DEV then
+	local _
 	local flags = {
 		freeze_fuel = false,
 	}
@@ -480,7 +481,7 @@ if DEV then
 		local health
 		if self.e_flame and self.e_flame:has("flame_health") then
 			health = self.e_flame:get("flame_health")
-			health.health = UIWrapper.edit_range("fuel", health.health, 0, health.max_health)
+			health.health, _, _ = UIWrapper.edit_range("fuel", health.health, 0, health.max_health)
 		else
 			Slab.Text("Lighter flame not spawned")
 		end

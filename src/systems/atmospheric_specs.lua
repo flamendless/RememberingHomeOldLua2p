@@ -238,7 +238,7 @@ if DEV then
 			changed = true
 		end
 
-		local direction_offset, direction_changed = UIWrapper.edit_range(
+		local direction_offset, direction_changed, _ = UIWrapper.edit_range(
 			"direction offset",
 			cfg.direction_offset,
 			-math.pi,
@@ -257,11 +257,11 @@ if DEV then
 			changed = true
 		end
 
-		local spread, spread_changed = UIWrapper.edit_range("spread", cfg.spread, 0, math.pi)
+		local spread, spread_changed, _ = UIWrapper.edit_range("spread", cfg.spread, 0, math.pi)
 		cfg.spread = spread
 		changed = changed or spread_changed
 
-		local emission_rate, emission_rate_changed = UIWrapper.edit_range(
+		local emission_rate, emission_rate_changed, _ = UIWrapper.edit_range(
 			"emission rate",
 			cfg.emission_rate,
 			0,
@@ -270,7 +270,7 @@ if DEV then
 		cfg.emission_rate = emission_rate
 		changed = changed or emission_rate_changed
 
-		local emission_height, emission_height_changed = UIWrapper.edit_range(
+		local emission_height, emission_height_changed, _ = UIWrapper.edit_range(
 			"emission height",
 			cfg.emission_height,
 			1,
@@ -284,15 +284,15 @@ if DEV then
 			changed = true
 		end
 
-		local size_min, size_min_changed = UIWrapper.edit_range("size min", cfg.size_min, 0.01, 8)
+		local size_min, size_min_changed, _ = UIWrapper.edit_range("size min", cfg.size_min, 0.01, 8)
 		cfg.size_min = size_min
 		changed = changed or size_min_changed
 
-		local size_max, size_max_changed = UIWrapper.edit_range("size max", cfg.size_max, 0.01, 8)
+		local size_max, size_max_changed, _ = UIWrapper.edit_range("size max", cfg.size_max, 0.01, 8)
 		cfg.size_max = size_max
 		changed = changed or size_max_changed
 
-		local size_variation, size_variation_changed = UIWrapper.edit_range(
+		local size_variation, size_variation_changed, _ = UIWrapper.edit_range(
 			"size variation",
 			cfg.size_variation,
 			0,
@@ -301,15 +301,15 @@ if DEV then
 		cfg.size_variation = size_variation
 		changed = changed or size_variation_changed
 
-		local spin_min, spin_min_changed = UIWrapper.edit_range("spin min", cfg.spin_min, -4, 4)
+		local spin_min, spin_min_changed, _ = UIWrapper.edit_range("spin min", cfg.spin_min, -4, 4)
 		cfg.spin_min = spin_min
 		changed = changed or spin_min_changed
 
-		local spin_max, spin_max_changed = UIWrapper.edit_range("spin max", cfg.spin_max, -4, 4)
+		local spin_max, spin_max_changed, _ = UIWrapper.edit_range("spin max", cfg.spin_max, -4, 4)
 		cfg.spin_max = spin_max
 		changed = changed or spin_max_changed
 
-		local spin_variation, spin_variation_changed = UIWrapper.edit_range(
+		local spin_variation, spin_variation_changed, _ = UIWrapper.edit_range(
 			"spin variation",
 			cfg.spin_variation,
 			0,

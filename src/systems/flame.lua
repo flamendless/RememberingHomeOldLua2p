@@ -281,7 +281,7 @@ if DEV then
 				else
 					id = "flame"
 				end
-				health.health = UIWrapper.edit_range(
+				health.health, _, _ = UIWrapper.edit_range(
 					id .. " health",
 					health.health,
 					0,

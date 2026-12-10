@@ -221,8 +221,8 @@ function Helper.interact_face_dir(e_player, e_target)
 	assert:entity(e_target)
 	assert(e_target:has("collider"), e_target)
 
-	local px, _, pw = Helper.get_collider_rect(e_player)
-	local cx, _, cw = Helper.get_collider_rect(e_target)
+	local px, _, pw, _ = Helper.get_collider_rect(e_player)
+	local cx, _, cw, _ = Helper.get_collider_rect(e_target)
 	local player_cx = px + pw * 0.5
 	local target_cx = cx + cw * 0.5
 

@@ -199,20 +199,20 @@ if DEV then
 					local c_decals_shaders = e:get("decals_shaders")
 					local data = c_decals_shaders.data
 					local _ = nil
-					data.opacity, _ = UIWrapper.edit_range("opacity", data.opacity, 0, 1, false)
-					data.frame, _ = UIWrapper.edit_range(
+					data.opacity, _, _ = UIWrapper.edit_range("opacity", data.opacity, 0, 1, false)
+					data.frame, _, _ = UIWrapper.edit_range(
 						"frame",
 						data.frame or 1,
 						1,
 						Assemblages.HandDecal.FRAME_COUNT,
 						true
 					)
-					data.blood_amount, _ = UIWrapper.edit_range("blood_amount", data.blood_amount, 0, 1, false)
-					data.damage_amount, _ = UIWrapper.edit_range("damage_amount", data.damage_amount, 0, 1, false)
-					data.distort_amount, _ = UIWrapper.edit_range("distort_amount", data.distort_amount, 0, 1, false)
-					data.scale[1], _ = UIWrapper.edit_range("sx", data.scale[1], 0, 10, false)
-					data.scale[2], _ = UIWrapper.edit_range("sy", data.scale[2], 0, 10, false)
-					data.rotation, _ = UIWrapper.edit_range("rot", data.rotation, 0, 360, true)
+					data.blood_amount, _, _ = UIWrapper.edit_range("blood_amount", data.blood_amount, 0, 1, false)
+					data.damage_amount, _, _ = UIWrapper.edit_range("damage_amount", data.damage_amount, 0, 1, false)
+					data.distort_amount, _, _ = UIWrapper.edit_range("distort_amount", data.distort_amount, 0, 1, false)
+					data.scale[1], _, _ = UIWrapper.edit_range("sx", data.scale[1], 0, 10, false)
+					data.scale[2], _, _ = UIWrapper.edit_range("sy", data.scale[2], 0, 10, false)
+					data.rotation, _, _ = UIWrapper.edit_range("rot", data.rotation, 0, 360, true)
 				end
 
 				if e:has("color") then

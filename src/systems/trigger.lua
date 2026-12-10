@@ -82,6 +82,7 @@ function Trigger:disarm_all_triggers()
 end
 
 if DEV then
+	local _
 	local fnt = love.graphics.newFont(8)
 	fnt:setFilter("nearest", "nearest")
 	local debug_draw_overlay = true
@@ -134,10 +135,10 @@ if DEV then
 			local t = e:get("trigger")
 			local on_trigger = e:get("on_trigger")
 
-			pos.x = UIWrapper.edit_range("x", pos.x, 0, 2048, true)
-			pos.y = UIWrapper.edit_range("y", pos.y, 0, 2048, true)
-			size.w = UIWrapper.edit_range("w", size.w, 1, 2048, true)
-			size.h = UIWrapper.edit_range("h", size.h, 1, 2048, true)
+			pos.x, _, _ = UIWrapper.edit_range("x", pos.x, 0, 2048, true)
+			pos.y, _, _ = UIWrapper.edit_range("y", pos.y, 0, 2048, true)
+			size.w, _, _ = UIWrapper.edit_range("w", size.w, 1, 2048, true)
+			size.h, _, _ = UIWrapper.edit_range("h", size.h, 1, 2048, true)
 
 			Slab.Text("signal: " .. on_trigger.signal)
 			Slab.Text("dir: " .. tostring(t.dir))

@@ -238,7 +238,7 @@ function AnimationOld:update(dt)
 		end
 
 		local quad = e:get("quad")
-		quad.quad = anim8:getFrameInfo()
+		quad.quad, _, _, _, _, _, _, _ = anim8:getFrameInfo()
 	end
 end
 

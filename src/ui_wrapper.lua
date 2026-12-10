@@ -51,11 +51,12 @@ end
 function UIWrapper.color(color)
 	assert:type(color, T_TAB)
 	assert(#color == 4 or #color == 3)
-	color[1] = UIWrapper.edit_range("r", color[1], 0, 1)
-	color[2] = UIWrapper.edit_range("g", color[2], 0, 1)
-	color[3] = UIWrapper.edit_range("b", color[3], 0, 1)
+	local _
+	color[1], _, _ = UIWrapper.edit_range("r", color[1], 0, 1)
+	color[2], _, _ = UIWrapper.edit_range("g", color[2], 0, 1)
+	color[3], _, _ = UIWrapper.edit_range("b", color[3], 0, 1)
 	if #color == 4 then
-		color[4] = UIWrapper.edit_range("a", color[4], 0, 1)
+		color[4], _, _ = UIWrapper.edit_range("a", color[4], 0, 1)
 	end
 end
 
@@ -63,9 +64,9 @@ function UIWrapper.edit_range_table(id, range, min, max, is_int)
 	assert:type(id, T_STR)
 	assert:type(range, T_TAB)
 	assert:type(is_int, T_BOO)
-	local vmin, cmin = UIWrapper.edit_range(id .. ".min", range.min, min, max, is_int)
+	local vmin, cmin, _ = UIWrapper.edit_range(id .. ".min", range.min, min, max, is_int)
 	range.min = vmin
-	local vmax, cmax = UIWrapper.edit_range(id .. ".max", range.max, min, max, is_int)
+	local vmax, cmax, _ = UIWrapper.edit_range(id .. ".max", range.max, min, max, is_int)
 	range.max = vmax
 	if range.max < range.min then
 		range.max = range.min
