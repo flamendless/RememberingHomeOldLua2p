@@ -79,6 +79,15 @@ function Text.render(e)
 		x = x - ox
 		y = y - oy
 		ReflowPrint(rfp.dt / rfp.current, str, x, y, rfp.width, rfp.alignment, sx, sy)
+	elseif static_text and e:has("anchor") then
+		local anchor = e:get("anchor")
+		local target = e:getWorld():getEntityByKey(anchor.key)
+		local sprite = target:get("sprite")
+		local limit = sprite.iw / sx
+		local _, lines = current_font:getWrap(str, limit)
+		local block_h = current_font:getHeight() * #lines
+		y = y + (sprite.ih - block_h * sy) / 2
+		love.graphics.printf(str, x, y, limit, "center", r, sx, sy, ox, oy)
 	elseif static_text then
 		love.graphics.draw(static_text.obj, x, y, r, sx, sy, ox, oy, kx, ky)
 	elseif textf then

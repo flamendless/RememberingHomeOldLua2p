@@ -36,6 +36,11 @@ function Movement:update(dt)
 		local vel_x, vel_y = 0, e:get("gravity").value * dt
 		local body = e:get("body")
 
+		if e:has("scripted_move_dir") then
+			body.dir = e:get("scripted_move_dir").dir
+			body.dx = body.dir
+		end
+
 		if e:has("override_animation") then
 			body.dx = 0
 		elseif body.dx ~= 0 then

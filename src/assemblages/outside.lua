@@ -15,6 +15,105 @@ local ground_h = 48
 local bounds_w, bounds_h = 52, 72
 local bounds_l_w = 28
 
+local TUTORIAL_TRIGGER_BAND_H = 72
+local TUTORIAL_TRIGGER_W = 24
+local TUTORIAL_TRIGGER_HOUSE_X = 548
+local TUTORIAL_TRIGGER_CAR_X = 808
+
+local function tutorial_trigger_y(room_h)
+	return room_h - ground_h - TUTORIAL_TRIGGER_BAND_H
+end
+
+local function spawn_tutorial_trigger(world, key, x, y, w, h, signal, dir)
+	if world:getEntityByKey(key) then
+		return
+	end
+	Concord.entity(world)
+		:give("key", key)
+		:give("id", key)
+		:give("pos", x, y)
+		:give("size", w, h)
+		:give("trigger", dir)
+		:give("on_trigger", signal)
+end
+
+local TUTORIAL_SIGN_CAR_X = 781
+local TUTORIAL_SIGN_Z = 4
+local TUTORIAL_SIGN_TEXT_SCALE = 0.22
+
+function Outside.tutorial_triggers(world)
+	assert:world(world)
+	local room = world:getResource("room_size")
+	assert(room, "room_size")
+	local ty = tutorial_trigger_y(room.height)
+	local th = TUTORIAL_TRIGGER_BAND_H
+	local tw = TUTORIAL_TRIGGER_W
+
+	spawn_tutorial_trigger(
+		world,
+		"trigger_house_window",
+		TUTORIAL_TRIGGER_HOUSE_X,
+		ty,
+		tw,
+		th,
+		"ev_tutorial_house_window",
+		-1
+	)
+	spawn_tutorial_trigger(
+		world,
+		"trigger_reach_shed",
+		0,
+		ty,
+		tw,
+		th,
+		"ev_tutorial_reach_shed",
+		-1
+	)
+	spawn_tutorial_trigger(
+		world,
+		"trigger_car_return",
+		TUTORIAL_TRIGGER_CAR_X,
+		ty,
+		tw,
+		th,
+		"ev_tutorial_car_return",
+		1
+	)
+end
+
+function Outside.tutorial_walk_sign(world)
+	assert:world(world)
+	local bx = TUTORIAL_SIGN_CAR_X - 104
+	local by = 256
+	local sign = Resources.data.images.sign
+	local sw, sh = sign:getDimensions()
+
+	local sign_e = world:getEntityByKey("tutorial_walk_sign")
+	if not sign_e then
+		sign_e = Concord.entity(world)
+			:give("key", "tutorial_walk_sign")
+			:give("id", "tutorial_walk_sign")
+			:give("sprite", "sign", "images")
+			:give("pos", bx, by)
+			:give("bounding_box", bx, by, sw, sh)
+			:give("z_index", TUTORIAL_SIGN_Z, false)
+	end
+
+	if not world:getEntityByKey("tutorial_walk_sign_text") then
+		Concord.entity(world)
+			:give("key", "tutorial_walk_sign_text")
+			:give("id", "tutorial_walk_sign_text")
+			:give("static_text", " ")
+			:give("font", "dialogue")
+			:give("anchor", sign_e, Enums.anchor.left, Enums.anchor.top)
+			:give("pos", bx, by)
+			:give("transform", 0, TUTORIAL_SIGN_TEXT_SCALE, TUTORIAL_SIGN_TEXT_SCALE, 0, 0)
+			:give("color", { 0.95, 0.94, 0.98, 1 })
+			:give("z_index", TUTORIAL_SIGN_Z + 1, false)
+			:give("hidden")
+	end
+end
+
 function Outside.bg_house(e, x, y, quad)
 	assert:entity(e)
 	assert:type(x, "number")

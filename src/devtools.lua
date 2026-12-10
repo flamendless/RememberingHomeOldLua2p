@@ -33,6 +33,7 @@ local DevTools = {
 		survival = true,
 		visibility = false,
 		timeline = false,
+		trigger = false,
 		positional_audio = false,
 	},
 	metrics = {

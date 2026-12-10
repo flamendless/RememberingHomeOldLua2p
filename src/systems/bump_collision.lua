@@ -157,14 +157,11 @@ local function is_in_interact_range(e, e_other, pool, reach_scale)
 	return Helper.is_in_interact_range(ax, ay, aw, ah, bx, by, bw, bh, reach_scale)
 end
 
-local function can_interact_with(e, e_other, pool, reach_scale)
+local function in_interact_range_with_caps(e, e_other, pool, reach_scale)
 	assert:entity(e)
 	assert:entity(e_other)
 	assert:type(reach_scale, "number")
 	if not (e:has("can_interact") and e_other:has("interactive")) then
-		return false
-	end
-	if not Helper.can_proceed_interact(e, e_other) then
 		return false
 	end
 	return is_in_interact_range(e, e_other, pool, reach_scale)
@@ -293,7 +290,7 @@ function BumpCollision:check_col(e)
 		other_col.normal.x = c.normalX
 		other_col.normal.y = c.normalY
 
-		if can_interact_with(e, e_other, pool, INTERACT_REACH) then
+		if in_interact_range_with_caps(e, e_other, pool, INTERACT_REACH) then
 			other_col.is_hit = true
 			if not within_int then
 				self.world:emit("on_collide_interactive", e, e_other)
@@ -323,8 +320,7 @@ function BumpCollision:check_col(e)
 		local nearby, nlen = pool:queryRect(ax - pad, ay - pad, aw + 2 * pad, ah + 2 * pad)
 		for i = 1, nlen do
 			local e_other = nearby[i]
-			if e_other:has("interactive")
-				and can_interact_with(e, e_other, pool, INTERACT_REACH) then
+			if in_interact_range_with_caps(e, e_other, pool, INTERACT_REACH) then
 				e_other:get("collider").is_hit = true
 				if not within_int then
 					self.world:emit("on_collide_interactive", e, e_other)
@@ -340,7 +336,7 @@ function BumpCollision:check_col(e)
 
 	if within_int and not active_interact then
 		local target = within_int.entity
-		if not can_interact_with(e, target, pool, INTERACT_LEAVE_REACH) then
+		if not in_interact_range_with_caps(e, target, pool, INTERACT_LEAVE_REACH) then
 			self.world:emit("on_leave_interactive", e, target)
 		end
 	end

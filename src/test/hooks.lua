@@ -140,6 +140,11 @@ function TestHooks.tutorial_explore_ready()
 	return TestHooks.tutorial_beat_is("explore") and TestHooks.player_can_move()
 end
 
+function TestHooks.tutorial_window_scare_active()
+	local tutorial = TestHooks.get_tutorial()
+	return tutorial ~= nil and tutorial.show_window_scare == true
+end
+
 function TestHooks.door_is_locked(key)
 	if not GameStates.is_ready or not GameStates.world then
 		return false

@@ -65,7 +65,7 @@ local options = { "Play", "Settings", "About", "Exit" }
 local options_sub = { "Continue", "New Game" }
 
 local function color_to(color, target_color, dur)
-	assert:type(color, "string")
+	assert:type(color, "table")
 	Flux.to(color.value, dur, {
 		[1] = target_color[1],
 		[2] = target_color[2],

@@ -1,4 +1,6 @@
-local Tutorial = Concord.system({})
+local Tutorial = Concord.system()
+
+local HOUSE_WINDOW = { x = 330, y = 210, w = 48, h = 40 }
 
 local PRESS_HAND_PROGRESS_OPTS = {
 	animate_frame = false,
@@ -99,6 +101,8 @@ function Tutorial:init(world)
 	self.shed_lighter_done = false
 	self.opening_lighter_hand = false
 	self.closing_lighter_hand = false
+	self.show_window_scare = false
+	self.window_scare_shown = false
 
 	if self.state then
 		self.e_dialogue_car1 = Concord.entity(self.world)
@@ -441,6 +445,23 @@ function Tutorial:wait_press_interact()
 	self:pause_timeline()
 end
 
+function Tutorial:wait_reach_house_window()
+	self.wait_kind = Enums.tutorial_wait_kind.reach_house_window
+	self.world:emit("arm_trigger", "trigger_house_window")
+	self:pause_timeline()
+end
+
+function Tutorial:wait_reach_car()
+	self.wait_kind = Enums.tutorial_wait_kind.reach_car
+	self.world:emit("arm_trigger", "trigger_car_return")
+	self:pause_timeline()
+end
+
+function Tutorial:wait_shed_locked()
+	self.wait_kind = Enums.tutorial_wait_kind.shed_locked
+	self:pause_timeline()
+end
+
 function Tutorial:wait_enter_shed()
 	self.wait_kind = Enums.tutorial_wait_kind.enter_shed
 	self:pause_timeline()
@@ -456,7 +477,19 @@ function Tutorial:wait_close_lighter()
 	self:pause_timeline()
 end
 
+function Tutorial:layout_trigger_reach_shed()
+	local e = self.world:getEntityByKey("trigger_reach_shed")
+	assert(e ~= nil and self.e_shed ~= nil)
+	local x, y, w, h = Helper.get_collider_rect(self.e_shed)
+	local door_right_x = x + w
+	local size = e:get("size")
+	local pos = e:get("pos")
+	pos.x = door_right_x - size.w
+	pos.y = y + h * 0.5 - size.h * 0.5
+end
+
 function Tutorial:finish_wait()
+	self.world:emit("disarm_all_triggers")
 	self.wait_kind = Enums.tutorial_wait_kind.null
 	self:resume_timeline()
 end
@@ -465,87 +498,64 @@ function Tutorial:run_tutorial()
 	self.e_player = self.world:getResource("e_player")
 	assert(self.e_player ~= nil)
 
-	-- Interact
-	self:set_beat(Enums.tutorial_beat.interact)
-	self.world:emit("display_bars")
+	self.e_shed = self.world:getEntityByKey("shed")
+	self.e_frontdoor = self.world:getEntityByKey("frontdoor")
+	assert(self.e_shed ~= nil and self.e_frontdoor ~= nil)
 
-	local pos = self.e_player:get("pos")
-	local col = self.e_player:get("collider")
-	local tx, ty = pos.x - col.w_h + 8, pos.y + col.h_h + 4
-	local bx = tx - 72
-	local by = ty + 8
-	self:show_hands_trail(5, bx, by, tx, ty, nil, Enums.input.interact, false)
-	self:wait_hold_interact()
-	self.world:emit("ev_car_lights_off")
-
-	self.world:emit("tle_log", "door open")
-	self.world:emit("force_end_dialogue")
-	self.world:emit("play_sound_on_player", Enums.sfx.car_door_open)
-	self:wait_flux(function(resume)
-		self:fade_hand_and_glow(0.3, resume)
-	end)
-	self.hold_interact_timer = nil
+	Assemblages.Outside.tutorial_walk_sign(self.world)
+	self.show_window_scare = false
+	self.window_scare_shown = false
 	self.e_player:remove("hidden")
+	self.world:emit("camera_follow", self.e_player, 0.25)
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, false)
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_interact, false)
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_run, false)
 
-	-- Move left
-	self:set_beat(Enums.tutorial_beat.move_left)
-	pos = self.e_player:get("pos")
-	col = self.e_player:get("collider")
-	tx, ty = pos.x - col.w_h - 60, pos.y + col.h_h
-	bx = self.prev_hx
-	by = self.prev_hy
-	self:show_hands_trail(5, bx, by, tx, ty, nil, Enums.input.left, false)
-	self.left_start_x = pos.x
-	self.left_target_x = tx - 18
-	self.e_player:give(Enums.player_cap.can_move):give(Enums.player_cap.can_move_left_only)
-	self:wait_move_left()
-
-	-- Left interact
-	self:set_beat(Enums.tutorial_beat.interact_left)
-	self:wait_flux(function(resume)
-		self:fade_hand_and_glow(0.3, resume)
-	end)
 	self:wait_seconds(1)
-	tx, ty = self.prev_hx, self.prev_hy
-	self:show_hands_trail(5, tx, ty, tx, ty, 0, Enums.input.interact, true)
-	self:wait_press_interact()
-
-	self.world:emit(
-		"start_dialogue",
-		self.e_player,
-		self.e_dialogue_car1,
-		"car_headlights"
-	)
+	self.world:emit("start_dialogue", self.e_player, self.e_dialogue_car1, "car_wait")
 	self:wait_dialogue()
-
-	-- Move right
-	self:set_beat(Enums.tutorial_beat.move_right)
-	local startx, starty = self.prev_hx, self.prev_hy
-	pos = self.e_player:get("pos")
-	col = self.e_player:get("collider")
-	tx, ty = pos.x - col.w_h + 144, pos.y + col.h_h + 4
-	self:show_hands_trail(8, startx, starty, tx, ty, nil, Enums.input.right, false)
-	self.right_start_x = pos.x
-	self.right_target_x = tx + 7
-	self.e_player:give(Enums.player_cap.can_move)
-		:remove(Enums.player_cap.can_move_left_only)
-		:give(Enums.player_cap.can_move_right_only)
-	self:wait_move_right()
-
-	-- Right interact + trunk
-	self:set_beat(Enums.tutorial_beat.interact_right)
-	self.world:emit("player_force_face_dir", -1)
-	self:wait_flux(function(resume)
-		self:fade_hand_and_glow(0.3, resume)
-	end)
 	self:wait_seconds(1)
-	tx, ty = self.prev_hx, self.prev_hy
-	self:show_hands_trail(5, tx, ty, tx, ty, 0, Enums.input.interact, true)
+	self:scripted_walk_to_sign()
+	self.world:emit("player_force_face_dir", 1)
+	self:wait_seconds(1)
+	self.world:emit("start_dialogue", self.e_player, self.e_dialogue_car1, "car_wait2")
+	self:wait_dialogue()
+	self.world:emit("player_force_face_dir", -1)
+
+	self:reveal_walk_sign_text()
+	self:set_beat(Enums.tutorial_beat.walk_sign)
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, true)
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_interact, true)
+
+	self:set_beat(Enums.tutorial_beat.reach_house_window)
+	self:wait_reach_house_window()
+
+	self:set_beat(Enums.tutorial_beat.reach_shed)
+	if self.e_shed:has("is_door") then
+		self.e_shed:remove("is_door")
+	end
+	self.e_shed:give("is_door_ev", "ev_tutorial_shed_locked")
+	self:wait_kind_set_reach_shed()
+
+	self:set_beat(Enums.tutorial_beat.shed_locked)
+	self:wait_shed_locked()
+
+	self:set_beat(Enums.tutorial_beat.return_car)
+	self:wait_reach_car()
+
+	local outside = self.world:getSystem(ECS.get_state_class("outside"))
+	self:wait_flux(function(resume)
+		outside:start_car_headlight_flicker(function()
+			outside:make_car_interactive()
+			resume()
+		end)
+	end)
+
+	self:set_beat(Enums.tutorial_beat.interact_car)
 	self.world:emit("player_force_face_dir", -1)
 	self:wait_press_interact()
 
 	self.world:emit("player_force_face_dir", -1)
-	Log.debug("TODO: open the trunk animation?")
 	self.world:emit("play_sound_on_player", Enums.sfx.trunk_open)
 	self:wait_seconds(1)
 	self.world:emit(
@@ -556,48 +566,21 @@ function Tutorial:run_tutorial()
 	)
 	self:wait_dialogue()
 
-	-- Explore
-	self:set_beat(Enums.tutorial_beat.explore)
-	local cam = self.world:getResource("camera")
-	local dt_cam = {}
-	dt_cam.scale = cam:getScale()
-	self.waiting_hide_bars = true
-	Flux.to(dt_cam, 6, { scale = dt_cam.scale * 0.7 })
-		:onupdate(function()
-			self.world:emit("set_camera_transform", cam, {
-				scale = dt_cam.scale,
-			})
-		end)
-		:oncomplete(function()
-			self.world:emit("hide_bars")
-		end)
-	self:pause_timeline()
-
-	self:set_beat(Enums.tutorial_beat.reach_shed)
-	pos = self.e_player:get("pos")
-	self.reach_shed_start_x = pos.x
-	self.shed_hand_shown = false
-	self.e_shed = self.world:getEntityByKey("shed")
-	assert(self.e_shed)
-	local _, _, shed_hand_trigger_x = shed_interact_anchor(self.e_shed)
-	self.shed_hand_trigger_x = shed_hand_trigger_x
-	self.wait_kind = Enums.tutorial_wait_kind.reach_shed
-	self.e_player:give(Enums.player_cap.can_move)
-		:give(Enums.player_cap.can_interact)
-		:remove(Enums.player_cap.can_move_left_only)
-		:remove(Enums.player_cap.can_move_right_only)
-	self.world:emit("camera_follow", self.e_player, 0.25)
-	self:pause_timeline()
-
-	self.e_frontdoor = self.world:getEntityByKey("frontdoor")
-	assert(self.e_shed ~= nil and self.e_frontdoor ~= nil)
-	tx, ty = shed_interact_anchor(self.e_shed)
-	self:show_hands_trail(5, tx, ty, tx, ty, 90, Enums.input.interact, true)
+	if self.e_shed:has("is_door_ev") then
+		self.e_shed:remove("is_door_ev")
+	end
 	if self.e_shed:has("is_door") then
 		self.e_shed:remove("is_door")
 	end
 	self.e_shed:give("is_door_ev", "ev_tutorial_enter_shed")
 	self:wait_enter_shed()
+end
+
+function Tutorial:wait_kind_set_reach_shed()
+	self.wait_kind = Enums.tutorial_wait_kind.reach_shed
+	self:layout_trigger_reach_shed()
+	self.world:emit("arm_trigger", "trigger_reach_shed")
+	self:pause_timeline()
 end
 
 function Tutorial:block_shed_exit_door()
@@ -661,7 +644,6 @@ function Tutorial:player_at_shed_center()
 	local center_x = self:shed_room_center_x()
 	local col = self.e_player:get("collider")
 	local tolerance = col and col.w_h or 16
-	-- Enter from the door on the right; allow overshoot at high test speed.
 	return player_pos.x <= center_x + tolerance
 end
 
@@ -740,6 +722,7 @@ function Tutorial:restore_player_controls(e_player, opts)
 	end
 	e_player:remove("can_move_left_only")
 	e_player:remove("can_move_right_only")
+	e_player:remove("scripted_move_dir")
 	if not opts.keep_lighter_close_blocked then
 		e_player:remove("block_lighter_close")
 	end
@@ -772,6 +755,7 @@ end
 function Tutorial:resume_outside_after_shed(e_player)
 	assert:entity(e_player)
 	self.e_player = e_player
+	self.show_window_scare = false
 	self.e_frontdoor = self.world:getEntityByKey("frontdoor")
 	self.e_shed = self.world:getEntityByKey("shed")
 	self.world:emit("open_shed_door")
@@ -796,6 +780,35 @@ function Tutorial:sync_player_bump(e)
 	assert:entity(e)
 	local bump_sys = self.world:getSystem(ECS.get_system_class("bump_collision"))
 	bump_sys.pool:update(e)
+end
+
+function Tutorial:sign_walk_target_x()
+	local sign = self.world:getEntityByKey("tutorial_walk_sign")
+	assert(sign)
+	local sx, _, sw, _ = Helper.get_ltwh(sign)
+	local col = self.e_player:get("collider")
+	local half_w = col and col.w_h or 16
+	return sx + sw + half_w + 8
+end
+
+function Tutorial:scripted_walk_to_x(target_x)
+	assert:type(target_x, "number")
+	local e = self.e_player
+	local pos = e:get("pos")
+	if pos.x <= target_x then
+		return
+	end
+
+	self.scripted_walk_target_x = target_x
+	self.wait_kind = Enums.tutorial_wait_kind.scripted_walk_left
+	self.world:emit("toggle_component", e, Enums.player_cap.can_move, true)
+	e:give("scripted_move_dir", -1)
+	e:give("can_move_left_only")
+	self:pause_timeline()
+end
+
+function Tutorial:scripted_walk_to_sign()
+	self:scripted_walk_to_x(self:sign_walk_target_x())
 end
 
 function Tutorial:complete_move_left()
@@ -842,11 +855,15 @@ function Tutorial:update(dt)
 		if tutorial_reached_x(player_pos.x, self.right_target_x, 1) then
 			self:complete_move_right()
 		end
-	elseif self.wait_kind == Enums.tutorial_wait_kind.reach_shed then
+	elseif self.wait_kind == Enums.tutorial_wait_kind.scripted_walk_left then
 		local player_pos = self.e_player:get("pos")
-		if not self.shed_hand_shown
-			and tutorial_reached_x(player_pos.x, self.shed_hand_trigger_x, -1) then
-			self.shed_hand_shown = true
+		if tutorial_reached_x(player_pos.x, self.scripted_walk_target_x, -1) then
+			local e = self.e_player
+			e:remove("scripted_move_dir"):remove("can_move_left_only")
+			self.world:emit("toggle_component", e, Enums.player_cap.can_move, false)
+			self.world:__flush()
+			self.world:emit("player_stop")
+			self.world:emit("player_force_face_dir", 1)
 			self:finish_wait()
 		end
 	end
@@ -977,12 +994,99 @@ function Tutorial:state_update(dt)
 	end
 end
 
+function Tutorial:reveal_walk_sign_text()
+	local e = self.world:getEntityByKey("tutorial_walk_sign_text")
+	if not e then
+		return
+	end
+	local label = string.format(
+		"Walk with\n%s/%s",
+		action_label(Enums.input.left),
+		action_label(Enums.input.right)
+	)
+	local static_text = e:get("static_text")
+	static_text.value = label
+	static_text.obj = love.graphics.newText(e:get("font").value, label)
+	e:remove("hidden")
+end
+
+function Tutorial:walk_sign_world_font()
+	if not self._walk_sign_font then
+		self._walk_sign_font = love.graphics.newFont("res/fonts/DigitalDisco.ttf", 10)
+	end
+	return self._walk_sign_font
+end
+
+function Tutorial:draw_outside_tutorial_overlays(camera)
+	if not self.state or not self.show_window_scare then
+		return
+	end
+	assert:type(camera, "table")
+	local prev_font = love.graphics.getFont()
+
+	camera:attach()
+	love.graphics.setShader()
+	local w = HOUSE_WINDOW
+	local scare_font = self:walk_sign_world_font()
+	love.graphics.setFont(scare_font)
+	love.graphics.setColor(0.85, 0.05, 0.05, 1)
+	local label = "Interact with\n" .. action_label(Enums.input.interact)
+	love.graphics.printf(label, w.x, w.y + 4, w.w, "center")
+	love.graphics.setFont(prev_font)
+	love.graphics.setColor(1, 1, 1, 1)
+	camera:detach()
+end
+
 function Tutorial:state_draw_ex()
 	if not self.state then return end
 	if DEV and self.beat then
 		love.graphics.setColor(1, 0, 0, 1)
 		love.graphics.print("IN TUTORIAL: " .. self.beat, 0, 38)
 	end
+end
+
+function Tutorial:ev_tutorial_house_window(e_player, _e_trigger)
+	assert:entity(e_player)
+	if self.wait_kind ~= Enums.tutorial_wait_kind.reach_house_window then
+		return
+	end
+	if not self.window_scare_shown then
+		self.window_scare_shown = true
+		self.show_window_scare = true
+		self.world:emit("prepare_screen_shake")
+		self.world:emit("screen_shake", 0.35, 0.28)
+	end
+	self:finish_wait()
+end
+
+function Tutorial:ev_tutorial_reach_shed(e_player, _e_trigger)
+	assert:entity(e_player)
+	if self.wait_kind ~= Enums.tutorial_wait_kind.reach_shed then
+		return
+	end
+	self:finish_wait()
+end
+
+function Tutorial:ev_tutorial_car_return(e_player, _e_trigger)
+	assert:entity(e_player)
+	if self.wait_kind ~= Enums.tutorial_wait_kind.reach_car then
+		return
+	end
+	self:finish_wait()
+end
+
+function Tutorial:ev_tutorial_shed_locked(e_player, e_shed)
+	assert:entity(e_player)
+	assert:entity(e_shed)
+	if self.beat ~= Enums.tutorial_beat.shed_locked then
+		return
+	end
+	if self.wait_kind ~= Enums.tutorial_wait_kind.shed_locked then
+		return
+	end
+	self.wait_kind = Enums.tutorial_wait_kind.null
+	self.world:emit("start_dialogue", e_player, e_shed, "shed_need_car")
+	self:wait_dialogue()
 end
 
 function Tutorial:ev_tutorial_enter_shed(e_player, e_shed)

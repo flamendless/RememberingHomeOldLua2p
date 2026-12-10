@@ -24,7 +24,8 @@ local function explore_door_approach_slow()
 	if not TestHooks.state_is(Enums.game_state.Outside) then
 		return false
 	end
-	if not TestHooks.tutorial_wait_is("reach_shed") then
+	local wait = TestHooks.get_tutorial() and TestHooks.get_tutorial().wait_kind
+	if wait ~= "reach_shed" and wait ~= "reach_house_window" then
 		return false
 	end
 	return TestHooks.player_near_x(BACKDOOR_X, DOOR_APPROACH_SLOW_RADIUS)
@@ -49,152 +50,59 @@ return {
 	on_tick = sync_test_game_speed,
 	steps = {
 		{
-			label = "Outside cutscene",
+			label = "Outside cutscene (camera, car_wait, walk sign)",
 			until_fn = function()
-				return TestHooks.tutorial_wait_is("hold_interact")
+				return TestHooks.tutorial_wait_is("reach_house_window")
 			end,
 		},
 		{
-			label = "hold interact (car door)",
-			hold = "interact",
-			until_fn = function()
-				return TestHooks.tutorial_beat_is("move_left")
-					and TestHooks.tutorial_wait_is("move_left")
-			end,
-		},
-		{
-			label = "move left",
+			label = "walk toward house",
 			hold = "left",
 			until_fn = function()
-				return TestHooks.tutorial_beat_is("interact_left")
-					and TestHooks.tutorial_wait_is("press_interact")
+				return TestHooks.tutorial_window_scare_active()
+					or TestHooks.tutorial_wait_is("reach_shed")
 			end,
 		},
 		{
-			label = "interact (left)",
+			label = "walk to shed",
+			hold = "left",
+			until_fn = function()
+				return TestHooks.tutorial_wait_is("shed_locked")
+			end,
+		},
+		{
+			label = "interact shed (locked)",
+			do_fn = tap_interact,
+			until_fn = function()
+				return TestHooks.tutorial_wait_is("reach_car")
+			end,
+		},
+		{
+			label = "walk to car",
+			hold = "right",
+			until_fn = function()
+				return TestHooks.tutorial_beat_is("interact_car")
+					or TestHooks.tutorial_wait_is("press_interact")
+			end,
+		},
+		{
+			label = "interact car (trunk)",
 			do_fn = tap_interact,
 			until_fn = function()
 				return TestHooks.dialogue_active()
-					or TestHooks.tutorial_beat_is("move_right")
-			end,
-		},
-		{
-			label = "dialogue (headlights)",
-			until_fn = function()
-				return TestHooks.tutorial_beat_is("move_right")
-			end,
-		},
-		{
-			label = "move right",
-			hold = "right",
-			until_fn = function()
-				return TestHooks.tutorial_beat_is("interact_right")
-					and TestHooks.tutorial_wait_is("press_interact")
-			end,
-		},
-		{
-			label = "interact (right)",
-			do_fn = tap_interact,
-			until_fn = function()
-				local tutorial = TestHooks.get_tutorial()
-				if not tutorial then
-					return false
-				end
-				if tutorial.beat == Enums.tutorial_beat.interact_right
-					and tutorial.wait_kind ~= "press_interact" then
-					return true
-				end
-				return TestHooks.tutorial_beat_is("explore")
 					or TestHooks.tutorial_waiting_dialogue()
 			end,
 		},
 		{
-			label = "dialogue (trunk + choice)",
+			label = "dialogue trunk + choice",
 			until_fn = function()
-				return TestHooks.tutorial_beat_is("explore")
+				return TestHooks.tutorial_wait_is("enter_shed")
 			end,
 		},
 		{
-			label = "explore complete",
-			until_fn = function()
-				return TestHooks.tutorial_beat_is("reach_shed")
-					or TestHooks.tutorial_wait_is("reach_shed")
-					or TestHooks.tutorial_wait_is("enter_shed")
-			end,
-		},
-		{
-			label = "move to backdoor (explore)",
+			label = "return to shed",
 			hold = "left",
 			until_fn = function()
-				if TestHooks.player_ready_to_interact_door("backdoor") then
-					return true
-				end
-				return TestHooks.player_west_of_key("backdoor")
-			end,
-		},
-		{
-			label = "align at backdoor (explore)",
-			hold = "right",
-			until_fn = function()
-				return TestHooks.player_ready_to_interact_door("backdoor")
-			end,
-		},
-		{
-			label = "interact backdoor (explore)",
-			do_fn = tap_interact,
-			until_fn = function()
-				return TestHooks.dialogue_active()
-			end,
-		},
-		{
-			label = "backdoor locked (explore)",
-			until_fn = function()
-				return TestHooks.door_is_locked("backdoor")
-					and not TestHooks.dialogue_active()
-			end,
-		},
-		{
-			label = "move to frontdoor (explore)",
-			hold = "left",
-			until_fn = function()
-				if TestHooks.player_ready_to_interact_door("frontdoor") then
-					return true
-				end
-				return TestHooks.player_west_of_key("frontdoor")
-			end,
-		},
-		{
-			label = "align at frontdoor (explore)",
-			hold = "right",
-			until_fn = function()
-				return TestHooks.player_ready_to_interact_door("frontdoor")
-			end,
-		},
-		{
-			label = "interact frontdoor (explore)",
-			do_fn = tap_interact,
-			until_fn = function()
-				return TestHooks.dialogue_active()
-			end,
-		},
-		{
-			label = "frontdoor locked (explore)",
-			until_fn = function()
-				if TestHooks.door_is_locked("frontdoor")
-					and not TestHooks.dialogue_active() then
-					use_normal_game_speed = true
-					return true
-				end
-				return false
-			end,
-		},
-		{
-			label = "reach shed",
-			hold = "left",
-			until_fn = function()
-				if not TestHooks.tutorial_wait_is("enter_shed") then
-					return false
-				end
 				if TestHooks.player_ready_to_interact_shed() then
 					return true
 				end

@@ -52,6 +52,9 @@ function Outside:state_setup()
 	end
 	self.world:emit("parse_room_items", self.id)
 
+	Assemblages.Outside.tutorial_triggers(self.world)
+	Assemblages.Outside.tutorial_walk_sign(self.world)
+
 	Concord.entity(self.world):assemble(Assemblages.Outside.splashes)
 	-- self.world:emit("generate_fireflies")
 
@@ -230,11 +233,7 @@ function Outside:state_init()
 		self.timeline:Pause()
 
 		self.world:emit("tle_log", "car light flicker")
-		self.main_car_light
-			:give("d_light_flicker", 2.5, 0.75, 0.25)
-			:give("on_d_light_flicker_during", "flicker_sync", 0, self.main_car_light, self.pool_car_lights)
-			:give("on_d_light_flicker_after", "on_car_light_flicker_after")
-			:give("d_light_flicker_remove_after")
+		self:start_car_headlight_flicker(nil, { end_on = true })
 		self.timeline:Pause()
 
 		-- self.world:emit("tle_log", "show player")
@@ -250,7 +249,7 @@ function Outside:state_init()
 		dt_cam.x, dt_cam.y = self.camera:getPosition()
 		dt_cam.scale = self.camera:getScale()
 		local player_pos = e_player:get("pos")
-		Flux.to(dt_cam, 3, { x = player_pos.x, y = player_pos.y + 32, scale = 5 })
+		Flux.to(dt_cam, 3, { x = player_pos.x, y = player_pos.y + 72, scale = 4 })
 			:onupdate(function()
 				self.world:emit("set_camera_transform", self.camera, {
 					x = dt_cam.x,
@@ -302,6 +301,9 @@ function Outside:state_draw()
 		love.graphics.pop()
 	end
 	self.world:emit("end_deferred_lighting")
+	love.graphics.setCanvas(self.canvas.canvas)
+	self.world:emit("draw_outside_tutorial_overlays", self.camera)
+	love.graphics.setCanvas()
 	self.world:emit("apply_post_process", self.canvas)
 
 	self.world:emit("draw_ui")
@@ -353,20 +355,50 @@ function Outside:start_rain_fade()
 		end)
 end
 
-function Outside:on_car_light_flicker_after()
-	for _, e in ipairs(self.pool_car_lights) do
+local function restore_car_light_diffuses(world, pool)
+	for _, e in ipairs(pool) do
 		local diff = e:get("diffuse")
-		-- diff.value[1] = diff.orig_value[1]
-		-- diff.value[2] = diff.orig_value[2]
-		-- diff.value[3] = diff.orig_value[3]
-		diff.value[1] = 0
-		diff.value[2] = 0
-		diff.value[3] = 0
-		self.world:emit("update_light_diffuse", e)
+		diff.value[1] = diff.orig_value[1]
+		diff.value[2] = diff.orig_value[2]
+		diff.value[3] = diff.orig_value[3]
+		world:emit("update_light_diffuse", e)
+	end
+end
+
+function Outside:start_car_headlight_flicker(on_after, opts)
+	assert:type_or_nil(on_after, "function")
+	opts = opts or {}
+	self.car_flicker_on_after = on_after
+	self.car_flicker_end_on = opts.end_on == true
+	assert(self.main_car_light, "main_car_light missing")
+	self.main_car_light
+		:give("d_light_flicker", 2.5, 0.75, 0.25)
+		:give("on_d_light_flicker_during", "flicker_sync", 0, self.main_car_light, self.pool_car_lights)
+		:give("on_d_light_flicker_after", "on_car_light_flicker_after")
+		:give("d_light_flicker_remove_after")
+end
+
+function Outside:on_car_light_flicker_after()
+	if self.car_flicker_end_on then
+		restore_car_light_diffuses(self.world, self.pool_car_lights)
+		self.car_flicker_end_on = false
+	else
+		for _, e in ipairs(self.pool_car_lights) do
+			local diff = e:get("diffuse")
+			diff.value[1] = 0
+			diff.value[2] = 0
+			diff.value[3] = 0
+			self.world:emit("update_light_diffuse", e)
+		end
 	end
 
-	-- Assemblages.Outside.glows.car(self.world)
-	self.timeline:Unpause()
+	local on_after = self.car_flicker_on_after
+	self.car_flicker_on_after = nil
+	if on_after then
+		on_after()
+	elseif self.timeline then
+		self.timeline:Unpause()
+	end
 end
 
 function Outside:ev_car_lights_off()

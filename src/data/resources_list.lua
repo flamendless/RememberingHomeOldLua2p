@@ -112,6 +112,7 @@ ResourcesList[G.Outside] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
+		{ "sign",             "res/textures/sign.png" },
 		unpack(textures),
 	},
 	array_images = {

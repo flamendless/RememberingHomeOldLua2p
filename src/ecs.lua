@@ -103,6 +103,7 @@ state_systems[G.Outside] = {
 	"path",
 	"fireflies",
 	"text_paint",
+	"trigger",
 	"tutorial",
 	"billboard_glow",
 	"candle",

@@ -8,8 +8,8 @@ SessionSchemas.tutorial = {
 	"waiting_hide_bars",
 	"phase",
 	"shed_lighter_done",
-	"shed_hand_trigger_x",
 	"shed_hand_shown",
+	"show_window_scare",
 }
 
 return SessionSchemas

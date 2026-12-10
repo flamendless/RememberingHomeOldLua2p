@@ -10,6 +10,12 @@ Concord.component("block_lighter_close")
 Concord.component("can_move_left_only")
 Concord.component("can_move_right_only")
 
+Concord.component("scripted_move_dir", function(c, dir)
+	assert:type(dir, "number")
+	assert(dir == -1 or dir == 1, dir)
+	c.dir = dir
+end)
+
 Concord.component("is_running", function(c)
 	c.value = false
 end)

@@ -134,6 +134,15 @@ Dialogues.outside = {
 		LoveInk.Helpers.text("There!"),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
+	car_wait = {
+		LoveInk.Helpers.text("I'll check first..."),
+		LoveInk.Helpers.text("Wait here and try to fix the radio..."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	car_wait2 = {
+		LoveInk.Helpers.text("..."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
 	car_headlights = {
 		LoveInk.Helpers.text("Headlights busted..."),
 		LoveInk.Helpers.text("Doe might have gutted out the trunk..."),
@@ -155,7 +164,12 @@ Dialogues.outside = {
 		LoveInk.Helpers.divert("car_flashlight"),
 	},
 	car_run_to_house = {
-		LoveInk.Helpers.text("I better check out the area..."),
+		LoveInk.Helpers.text("I should check the shed again..."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	shed_need_car = {
+		LoveInk.Helpers.text("It's going to get dark soon..."),
+		LoveInk.Helpers.text("I must get my things from the car"),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	shed = {

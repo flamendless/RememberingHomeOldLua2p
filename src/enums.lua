@@ -106,6 +106,11 @@ Enums.tutorial_beat = Enum(
 	"move_right",
 	"interact_right",
 	"explore",
+	"walk_sign",
+	"reach_house_window",
+	"shed_locked",
+	"return_car",
+	"interact_car",
 	"reach_shed",
 	"open_lighter",
 	"close_lighter",
@@ -119,11 +124,15 @@ Enums.tutorial_wait_kind = Enum(
 	"move_left",
 	"move_right",
 	"press_interact",
+	"reach_house_window",
+	"reach_car",
+	"shed_locked",
 	"reach_shed",
 	"enter_shed",
 	"open_lighter",
 	"close_lighter",
-	"reach_shed_center"
+	"reach_shed_center",
+	"scripted_walk_left"
 )
 
 Enums.show_keys = Enum(

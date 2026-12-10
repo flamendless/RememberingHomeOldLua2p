@@ -400,6 +400,23 @@ function PlayerController:update(dt)
 		end
 	end
 
+	if self.player:has("scripted_move_dir") then
+		if not self.player:has("can_move") then
+			stop_body_motion(self.player)
+			self.foot_dust_timer = 0
+			return
+		end
+		if self.player:has("override_animation") then
+			stop_body_motion(self.player)
+			self.foot_dust_timer = 0
+			return
+		end
+		local anim_name = self:player_update_animation()
+		self.world:emit("update_speed_data", self.player, anim_name)
+		self:update_foot_dust(dt)
+		return
+	end
+
 	if self.player:has("override_animation") then
 		stop_body_motion(self.player)
 		self.foot_dust_timer = 0
