@@ -69,7 +69,7 @@ function EventScheduler:setup_events(scene_id)
 	self:clear_state()
 	self.scene_id = scene_id
 
-	local config = Data.RoomEvents[scene_id]
+	local config = Data.RoomRegistry.get_events(scene_id)
 	if not config then
 		return
 	end

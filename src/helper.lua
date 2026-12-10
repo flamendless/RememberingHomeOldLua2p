@@ -259,9 +259,9 @@ function Helper.get_fly_ref_xy(room_id, group_key, index)
 	assert:type(group_key, T_STR)
 	assert:type(index, T_NUM)
 
-	local pos = Data.Lights[room_id][group_key].pos[index]
+	local pos = Data.Rooms.get_lights(room_id)[group_key].pos[index]
 	local x = pos.x
-	local y = Data.Lights.get_light_y(room_id, group_key, index)
+	local y = Data.Rooms.get_light_y(room_id, group_key, index)
 	if pos.bulb_quad_h then
 		assert:type(pos.y, T_NUM)
 		y = pos.y + pos.bulb_quad_h - 8

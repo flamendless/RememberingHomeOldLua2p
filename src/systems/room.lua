@@ -35,13 +35,11 @@ function Room:toggle_bg_gen()
 	self:set_bg_gen(not self.use_gen)
 end
 
-function Room:parse_room_items(res)
+function Room:spawn_entity_list(res, list)
 	assert:type(res, T_STR)
-	self.current_res = res
-	self.world:setResource("scene_id", res)
+	assert:type(list, T_TAB)
 
 	local data = require("atlases.atlas_" .. res)
-	local list = require("atlases." .. res .. "_items")
 	local frames = data.frames
 	local has_group = false
 	local group = {}
@@ -68,8 +66,94 @@ function Room:parse_room_items(res)
 	if has_group then
 		self:create_grouped_items(group, group_t, frames, list)
 	end
+end
 
+function Room:parse_room_entities(state_id)
+	assert:type(state_id, T_STR)
+	local doc = Data.RoomRegistry.get_by_state(state_id)
+	assert(doc, state_id)
+	local res = doc.scene
+	self.current_res = res
+	self.world:setResource("scene_id", res)
+
+	self:spawn_entity_list(res, Data.RoomEntityFormat.to_spawn_list(doc.entities))
 	self.world:emit("setup_events", res)
+end
+
+local function trigger_anchor_y(room_id, room_h, anchor, y_offset)
+	if anchor == "ground_top" then
+		return Data.Rooms.ground_top_y(room_id, room_h) + (y_offset or 0)
+	end
+	if anchor == "ceiling_bottom" then
+		return Data.Rooms.get_ceiling_bottom_y(room_id) + (y_offset or 0)
+	end
+	return y_offset or 0
+end
+
+function Room:spawn_exterior_triggers(state_id, triggers)
+	assert:type(state_id, T_STR)
+	assert:type(triggers, T_TAB)
+	local room_size = self.world:getResource("room_size")
+	assert(room_size and room_size.height, "room_size")
+	local room_h = room_size.height
+
+	local function spawn_one(t)
+		if self.world:getEntityByKey(t.key) then
+			return
+		end
+		local at = t.at
+		local y = at.y
+		if at.anchor_y then
+			y = trigger_anchor_y(state_id, room_h, at.anchor_y, at.y_offset)
+		end
+		Concord.entity(self.world)
+			:give("key", t.key)
+			:give("id", t.key)
+			:give("pos", at.x, y)
+			:give("size", t.size[1], t.size[2])
+			:give("trigger", t.dir)
+			:give("on_trigger", t.signal)
+	end
+	for _, t in ipairs(triggers) do
+		spawn_one(t)
+	end
+end
+
+function Room:load_scene(state_id)
+	assert:type(state_id, T_STR)
+	self:parse_room_entities(state_id)
+end
+
+function Room:load_exterior_from_doc(state_id)
+	assert:type(state_id, T_STR)
+	local doc = Data.RoomRegistry.get_by_state(state_id)
+	assert(doc and doc.exterior, state_id)
+	local ext = doc.exterior
+
+	if ext.colliders then
+		local room_size = self.world:getResource("room_size")
+		local w, h = room_size.width, room_size.height
+		for _, name in ipairs(ext.colliders) do
+			local recipe = Assemblages.Outside.colliders[name]
+			assert(recipe, name)
+			Concord.entity(self.world):assemble(recipe, w, h)
+		end
+	end
+
+	if ext.triggers then
+		self:spawn_exterior_triggers(state_id, ext.triggers)
+	end
+
+	if ext.light_assembles then
+		for _, id in ipairs(ext.light_assembles) do
+			local recipe = Assemblages.Outside.lights[id]
+			assert(recipe, id)
+			local e = Concord.entity(self.world):assemble(recipe, id)
+			if id == "pl_car_headlight" then
+				self.world:setResource("main_car_light", e)
+			end
+		end
+	end
 end
 
 local function apply_interact_box(e, pos_x, pos_y, interact_box)
@@ -212,10 +296,13 @@ end
 if DEV then
 	function Room:debug_hot_reload()
 		Log.info("Triggered hot reload", "res:", self.current_res)
-		local rawlist, err = loadfile("src/atlases/" .. self.current_res .. "_items.lua")
-		assert(not err, err)
+		local doc_path = "src/data/rooms/" .. self.current_res .. ".lua"
+		local chunk, err = loadfile(doc_path)
+		assert(chunk, err)
 
-		local list = rawlist and rawlist() or {}
+		local raw_doc = chunk()
+		assert(raw_doc and raw_doc.entities, doc_path)
+		local list = Data.RoomEntityFormat.to_spawn_list(raw_doc.entities)
 		local frames = require("atlases.atlas_" .. self.current_res).frames
 		local spr_res = "atlas_" .. self.current_res .. "_items"
 

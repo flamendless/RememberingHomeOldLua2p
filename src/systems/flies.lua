@@ -37,7 +37,8 @@ function Flies:generate_flies_for_room_lights(room_id, motion)
 	assert:type(room_id, T_STR)
 	assert:type(motion, T_TAB)
 
-	local d = Data.Lights[room_id]
+	local d = Data.Rooms.get_lights(room_id)
+	assert(d, room_id)
 	for i in ipairs(d.pl.pos) do
 		local x, y = Helper.get_fly_ref_xy(room_id, "pl", i)
 		self:generate_flies(

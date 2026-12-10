@@ -300,7 +300,7 @@ function PlayerController:spawn_player(fn)
 
 	local x, y, face = Data.Rooms.get_spawn(GameStates.current_id, GameStates.prev_id)
 	local room_size = self.world:getResource("room_size")
-	local room_node = Data.Rooms.nodes[GameStates.current_id]
+	local room_node = Data.Rooms.get_node(GameStates.current_id)
 	if room_size and room_size.height and room_node and room_node.bounds and room_node.bounds.ground then
 		y = Data.Rooms.player_foot_y(GameStates.current_id, room_size.height)
 	end

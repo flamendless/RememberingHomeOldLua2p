@@ -1,5 +1,6 @@
-local Animation = {}
-Animation.__index = Animation
+local Animation = class({
+	name = "Animation",
+})
 
 local function prepare_clip(clip)
 	assert:type(clip, T_TAB)
@@ -32,9 +33,8 @@ local function prepare_clips(data, mods)
 	return data
 end
 
-local function new(clips, first, is_multi, stop_on_last)
+function Animation:new(clips, first, is_multi, stop_on_last)
 	assert:type(is_multi, T_BOO)
-	local self = setmetatable({}, Animation)
 	self.clips = clips
 	self.cache = {}
 	self.callbacks = {}
@@ -52,7 +52,6 @@ local function new(clips, first, is_multi, stop_on_last)
 			self:pause_at_end()
 		end)
 	end
-	return self
 end
 
 function Animation.get_multi_by_id(id, tbl)
@@ -82,14 +81,14 @@ end
 
 function Animation.new_single(clip, stop_on_last)
 	prepare_clip(clip)
-	return new({ default = clip }, "default", false, stop_on_last == true)
+	return Animation({ default = clip }, "default", false, stop_on_last == true)
 end
 
 function Animation.new_multi(data, mods, first)
 	assert:type(first, T_STR)
 	prepare_clips(data, mods)
 	assert(data[first], first)
-	return new(data, first, true, false)
+	return Animation(data, first, true, false)
 end
 
 function Animation:set_data(data, mods, first)

@@ -128,12 +128,24 @@ Data = {
 	Colliders = require("data.colliders"),
 	Dialogues = require("data.dialogues"),
 	Items = require("data.items"),
-	Lights = require("data.lights"),
+	Ref = require("data.ref"),
+	RoomEntityFormat = require("data.room_entity_format"),
+	RoomDocs = {
+		Outside = require("data.rooms.outside"),
+		Shed = require("data.rooms.shed"),
+		StorageRoom = require("data.rooms.storage_room"),
+		UtilityRoom = require("data.rooms.utility_room"),
+		Kitchen = require("data.rooms.kitchen"),
+		LivingRoom = require("data.rooms.living_room"),
+		TotallyDarkRoom = require("data.rooms.living_room"),
+		Office1 = require("data.rooms.office1"),
+		Office2 = require("data.rooms.office2"),
+	},
+	RoomRegistry = require("data.room_registry"),
 	Notes = require("data.notes"),
 	ResourcesList = require("data.resources_list"),
 	Rooms = require("data.rooms"),
 	SessionSchemas = require("data.session_schemas"),
-	RoomEvents = require("data.room_events"),
 	AtmosphericSpecs = require("data.atmospheric_specs"),
 	Vignette = require("data.vignette"),
 	Visibility = require("data.visibility"),
@@ -162,11 +174,6 @@ ParticleSystems = {
 Atlases = {
 	AtlasIntro = require("atlases.atlas_intro"),
 	AtlasKeys = require("atlases.atlas_keys"),
-	KitchenItems = require("atlases.kitchen_items"),
-	LivingRoomItems = require("atlases.living_room_items"),
-	OutsideItems = require("atlases.outside_items"),
-	StorageRoomItems = require("atlases.storage_room_items"),
-	UtilityRoomItems = require("atlases.utility_room_items"),
 }
 
 Ctor = {
@@ -209,6 +216,7 @@ LoadingScreen = require("loading_screen")
 Notes = require("notes")
 BloodHighlight = require("blood_highlight")
 Palette = require("palette")
+Data.RoomRegistry.ensure_ready()
 Preloader = require("preloader")
 Resources = require("resources")
 Save = require("save")
@@ -252,6 +260,7 @@ Assemblages = {
 	HandDecal = require("assemblages.hand_decal"),
 }
 
+SceneBootstrap = require("scene_bootstrap")
 ECS = require("ecs")
 GameStates = require("gamestates")
 

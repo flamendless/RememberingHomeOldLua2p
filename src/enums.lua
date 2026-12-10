@@ -258,6 +258,8 @@ Enums.event = Enum(
 
 Enums.dust_kind = Enum("foot", "ceiling", "emitter")
 
+Enums.room_kind = Enum("interior", "exterior")
+
 Enums.sfx = Enum(
 	"car_door_open",
 	"car_door_hit",

@@ -46,31 +46,18 @@ function Outside:state_setup()
 		Concord.entity(self.world):assemble(Assemblages.Outside.bg_house, x, y, quad)
 	end
 
-	--setup colliders
-	for _, v in pairs(Assemblages.Outside.colliders) do
-		Concord.entity(self.world):assemble(v, w, h)
-	end
-	self.world:emit("parse_room_items", self.id)
+	self.world:emit("load_exterior_from_doc", Enums.game_state.Outside)
+	self.world:emit("parse_room_entities", Enums.game_state.Outside)
 
-	Assemblages.Outside.tutorial_triggers(self.world)
 	Assemblages.Outside.tutorial_walk_sign(self.world)
 
 	Concord.entity(self.world):assemble(Assemblages.Outside.splashes)
 	-- self.world:emit("generate_fireflies")
 
-	self.world:emit("setup_post_process", {
-		Shaders.ngrading("lut_dusk"),
-		Shaders.blur(),
-		Shaders.glitch(),
-	})
+	local outside_doc = Data.RoomRegistry.get_by_state(Enums.game_state.Outside)
+	self.world:emit("setup_post_process", SceneBootstrap.build_post_process(outside_doc.scene_config.post_process))
 
-	--setup lights
-	for k, v in pairs(Assemblages.Outside.lights) do
-		local e = Concord.entity(self.world):assemble(v, k)
-		if e:get("id").value == "pl_car_headlight" then
-			self.main_car_light = e
-		end
-	end
+	self.main_car_light = self.world:getResource("main_car_light")
 
 	--setup end of headlights
 	local bx, by = 585, 323

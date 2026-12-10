@@ -430,8 +430,9 @@ end
 
 function RoomMap.build_from_rooms(rooms)
 	assert:type(rooms, T_TAB)
-	assert:type(rooms.nodes, T_TAB)
-	return RoomMap.build(rooms.nodes, {
+	local nodes = rooms.get_nodes()
+	assert:type(nodes, T_TAB)
+	return RoomMap.build(nodes, {
 		root = Enums.game_state.Outside,
 		dark_room_id = Enums.game_state.TotallyDarkRoom,
 		living_room_id = Enums.game_state.LivingRoom,

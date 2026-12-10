@@ -111,6 +111,7 @@ return {
 		"WindowMode",
 		"ECS",
 		"GameStates",
+		"SceneBootstrap",
 
 		-- Set in conf.lua / global.lua / main.lua (strict)
 		"GEN_BG_ASSETS",

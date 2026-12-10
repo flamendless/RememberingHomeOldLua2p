@@ -25,88 +25,23 @@ if [ -z "$snake" ]; then
 fi
 
 lower="$(echo "$pascal" | tr '[:upper:]' '[:lower:]')"
-pascal_items="$(echo "$snake" | sed -r 's/(^|_)([a-z])/\U\2/g' | sed 's/_//g')"
-
 state_file="$root/src/states/${lower}.lua"
 assemblage_file="$root/src/assemblages/${lower}.lua"
-atlas_file="$root/src/atlases/${snake}_items.lua"
+room_doc_file="$root/src/data/rooms/${snake}.lua"
 
-for f in "$state_file" "$assemblage_file" "$atlas_file"; do
+for f in "$state_file" "$assemblage_file" "$room_doc_file"; do
 	if [ -f "$f" ]; then
 		echo "Refusing to overwrite existing file: $f"
 		exit 1
 	fi
 done
 
-mkdir -p "$(dirname "$state_file")" "$(dirname "$assemblage_file")" "$(dirname "$atlas_file")"
+mkdir -p "$(dirname "$state_file")" "$(dirname "$assemblage_file")"
 
 cat >"$state_file" <<EOF
 local ${pascal} = Concord.system()
 
-function ${pascal}:init(world)
-	self.id = "${snake}"
-	self.world = world
-end
-
-function ${pascal}:state_setup()
-	local w, h = Resources.data.images.${snake}:getDimensions()
-	local ww, wh = love.graphics.getDimensions()
-
-	self.canvas = Canvas.create_main()
-	self.scale = math.min(ww / w, wh / h)
-	self.camera = Gamera.new(0, 0, w, h)
-	self.camera:setWindow(0, 0, ww, wh)
-	Concord.entity(self.world):assemble(Assemblages.Common.camera, self.camera, self.scale, w, h)
-	Concord.entity(self.world):assemble(Assemblages.Common.bg, self.id)
-
-	self.world:emit("create_room_bounds", w, h)
-	self.world:emit("parse_room_items", self.id)
-	self.world:emit("setup_post_process", {
-		Shaders.ngrading("lut_dusk"),
-		Shaders.film_grain(),
-		Shaders.blur(),
-		Shaders.glitch(),
-	})
-
-	for _, v in pairs(Assemblages.${pascal}.lights) do
-		Concord.entity(self.world):assemble(v)
-	end
-	self.world:emit("set_ambiance", Palette.get_diffuse("ambiance_${snake}"))
-	self.world:emit("set_draw", "ev_draw_ex")
-end
-
-function ${pascal}:state_init()
-	self.world:emit("spawn_player", function(e_player)
-		self.world:emit("camera_follow", e_player, 0.25)
-		self.world:emit("toggle_component", e_player, "can_move", true)
-		self.world:emit("toggle_component", e_player, "can_interact", true)
-		self.world:emit("toggle_component", e_player, "can_run", true)
-	end)
-
-	self.timeline = TLE.Do(function()
-		Fade.fade_in(nil, 1)
-		self.camera:setScale(4)
-		self.timeline:Pause()
-	end)
-end
-
-function ${pascal}:state_update(dt)
-	self.world:emit("preupdate", dt)
-	self.world:emit("update", dt)
-end
-
-function ${pascal}:state_draw()
-	self.world:emit("begin_deferred_lighting", self.camera, self.canvas)
-	self.world:emit("end_deferred_lighting")
-	self.world:emit("apply_post_process", self.canvas)
-	self.world:emit("draw_ui")
-	Fade.draw()
-end
-
-function ${pascal}:ev_draw_ex()
-	self.world:emit("draw_bg")
-	self.world:emit("draw")
-end
+SceneBootstrap.define_interior_state(${pascal}, Enums.game_state.${pascal})
 
 return ${pascal}
 EOF
@@ -116,7 +51,7 @@ local ${pascal} = {
 	lights = {},
 }
 
-local pl = Data.Lights.${snake}.pl
+local pl = Data.Rooms.get_lights(Enums.game_state.${pascal}).pl
 for i, pos in ipairs(pl.pos) do
 	${pascal}.lights["pl" .. i] = function(e)
 		e:assemble(Assemblages.Light.point, pos.x, pos.y, pl.lz, pl.ls, Palette.get_diffuse("${snake}_side"))
@@ -130,12 +65,60 @@ end
 return ${pascal}
 EOF
 
-cat >"$atlas_file" <<EOF
-local Data = {
-	-- Add exported item placements for ${pascal}. See src/atlases/kitchen_items.lua.
-}
+mkdir -p "$(dirname "$room_doc_file")"
 
-return Data
+cat >"$room_doc_file" <<EOF
+return {
+	scene = "${snake}",
+	kind = "@enums.room_kind.interior",
+
+	bg = { key = "${snake}", container = "array_images" },
+
+	navigation = {
+		default_spawn = { 360, 64 },
+		doors = {},
+	},
+
+	bounds = {
+		left = { width = 16 },
+		right = { width = 16 },
+		ground = { height = 16 },
+		ceiling = {
+			bottom_y = 21,
+			emitter_h = 10,
+			emitter_margin_x = 48,
+			zones = {},
+		},
+	},
+
+	entities = {},
+
+	lights = {
+		pl = {
+			lz = 48,
+			ls = 128,
+			fade = 6,
+			fixture_drop = 6,
+			pos = {
+				{ x = 86 },
+				{ x = 386 },
+			},
+		},
+	},
+
+	scene_config = {
+		ambiance_key = "ambiance_${snake}",
+		post_process = {
+			"@shaders.ngrading:lut_dusk",
+			"@shaders.film_grain",
+			"@shaders.blur",
+			"@shaders.glitch",
+		},
+		player_caps = { move = true, interact = true, run = true },
+	},
+
+	events = {},
+}
 EOF
 
 insert_after_line() {
@@ -148,10 +131,6 @@ insert_after_line() {
 	fi
 	perl -i -0pe "s/(${pattern}\n)/\${1}${block}/s" "$file"
 }
-
-insert_after_line "	KitchenItems = require(\"atlases.kitchen_items\")," \
-	"$root/src/global.lua" \
-	"	${pascal_items}Items = require(\"atlases.${snake}_items\"),\n"
 
 insert_after_line "	Kitchen = require(\"assemblages.kitchen\")," \
 	"$root/src/global.lua" \
@@ -196,32 +175,27 @@ ResourcesList.${pascal} = {
 EOF
 fi
 
-if ! grep -q "Rooms.nodes\[G.${pascal}\]" "$root/src/data/rooms.lua"; then
-	perl -i -pe "s/(Rooms\.nodes\[G\.Kitchen\] = \{)/Rooms.nodes[G.${pascal}] = {\n\tdefault = { 360, 64 },\n\tdoors = {},\n}\n\n\${1}/" "$root/src/data/rooms.lua"
-fi
-
-if ! grep -q "Lights.${snake}" "$root/src/data/lights.lua"; then
-	perl -i -pe "s/(Lights\.kitchen = \{)/Lights.${snake} = {\n\tpl = {\n\t\tlz = 48,\n\t\tls = 128,\n\t\tfade = 6,\n\t\tpos = {\n\t\t\t{ x = 86,  y = 26 },\n\t\t\t{ x = 386, y = 27 },\n\t\t},\n\t},\n}\n\n\${1}/" "$root/src/data/lights.lua"
-fi
+insert_after_line "		Kitchen = require(\"data.rooms.kitchen\")," \
+	"$root/src/global.lua" \
+	"		${pascal} = require(\"data.rooms.${snake}\"),\n"
 
 echo "Created room scaffold: ${pascal} (${snake})"
 echo ""
 echo "Files created:"
 echo "  $state_file"
 echo "  $assemblage_file"
-echo "  $atlas_file"
 echo ""
 echo "Updated:"
 echo "  src/global.lua"
 echo "  src/ecs.lua"
 echo "  src/data/resources_list.lua"
-echo "  src/data/rooms.lua"
-echo "  src/data/lights.lua"
+echo "  $room_doc_file"
 echo ""
 echo "Manual steps remaining:"
 echo "  1. Add art to res/images/${snake}/ and export layers to res/exported/${snake}/"
 echo "  2. Run: ./run.sh gen_atlas ${snake} && ./run.sh copy_res"
-echo "  3. Fill in src/atlases/${snake}_items.lua item placements"
-echo "  4. Wire door edges and spawn points in src/data/rooms.lua"
+echo "  3. Add entities in src/data/rooms/${snake}.lua (see kitchen.lua)"
+echo "  4. Wire door edges and spawn points in src/data/rooms/${snake}.lua"
 echo "  5. Add Palette entries for ambiance_${snake} and ${snake}_side if needed"
-echo "  6. Test with: GameStates.switch(\"${pascal}\")"
+echo "  6. Add Enums.game_state.${pascal} and state_systems entry in src/ecs.lua"
+echo "  7. Test with: GameStates.switch(Enums.game_state.${pascal})"
