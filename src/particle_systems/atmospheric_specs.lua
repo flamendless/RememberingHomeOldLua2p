@@ -29,7 +29,7 @@ local function generate_texture(size)
 	end)
 
 	local image = lg.newImage(data)
-	image:setFilter("nearest", "nearest")
+	image:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	return image
 end
 
@@ -85,7 +85,7 @@ function PSAtmosphericSpecs:configure(config)
 	local linear_accel_min_y = zone.linear_accel_min_y or gravity_min
 	local linear_accel_max_y = zone.linear_accel_max_y or gravity_max
 
-	local emission_mode = zone.emission_mode or config.emission_mode or "borderrectangle"
+	local emission_mode = zone.emission_mode or config.emission_mode or Enums.particle_emission_shape.borderrectangle
 	local w = zone.w or config.width or 1
 	local h = zone.h or emission_height
 	local x = zone.x or 0
@@ -99,7 +99,7 @@ function PSAtmosphericSpecs:configure(config)
 
 	local ps = lg.newParticleSystem(shared_image, BUFFER)
 
-	ps:setInsertMode("random")
+	ps:setInsertMode(Enums.particle_insert_mode.random)
 	ps:setColors(colors_from_base(color))
 	ps:setDirection(direction)
 	ps:setEmissionArea(emission_mode, w, h, 0, false)

@@ -2,7 +2,7 @@ return {
 	scene = "living_room",
 	kind = "@enums.room_kind.interior",
 
-	bg = { key = "living_room", container = "array_images" },
+	bg = { key = "living_room", container = Enums.resource_bucket.array_images },
 
 	navigation = {
 		default_spawn = { 360, 64 },
@@ -142,7 +142,7 @@ return {
 	scene_config = {
 		ambiance_key = "ambiance_living_room",
 		post_process = {
-			"@shaders.ngrading:lut_dusk",
+			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,
 			"@shaders.film_grain",
 			"@shaders.blur",
 			"@shaders.dither_gradient",

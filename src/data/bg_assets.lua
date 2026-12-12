@@ -18,18 +18,72 @@ local interior_light = {
 }
 
 BgAssets.list = {
-	make_entry("storage_room", "Storage Room", "res/images/storage_room/storage_room.png", interior_light, "array_images"),
-	make_entry("utility_room", "Utility Room", "res/images/utility_room/utility_room.png", interior_light, "array_images"),
-	make_entry("kitchen", "Kitchen", "res/images/kitchen/kitchen.png", interior_light, "array_images"),
-	make_entry("living_room", "Living Room", "res/images/living_room/living_room.png", interior_light, "array_images"),
-	make_entry("office1", "Office 1", "res/images/office1/office1.png", interior_light, "array_images"),
-	make_entry("office2", "Office 2", "res/images/office2/office2.png", interior_light, "array_images"),
+	make_entry(
+		"storage_room",
+		"Storage Room",
+		"res/images/storage_room/storage_room.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"utility_room",
+		"Utility Room",
+		"res/images/utility_room/utility_room.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"kitchen",
+		"Kitchen",
+		"res/images/kitchen/kitchen.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"living_room",
+		"Living Room",
+		"res/images/living_room/living_room.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"office1",
+		"Office 1",
+		"res/images/office1/office1.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"office2",
+		"Office 2",
+		"res/images/office2/office2.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
 	make_entry("bg_sky", "Outside Sky", "res/images/outside/bg_sky.png", {
 		light_enabled = false,
-	}, "array_images"),
-	make_entry("bg_house", "Outside House", "res/images/outside/bg_house.png", interior_light, "array_images"),
-	make_entry("bg_shed", "Shed", "res/images/shed/bg_shed.png", interior_light, "array_images"),
-	make_entry("intro", "Intro", "res/images/intro/bg.png", interior_light, "images"),
+	}, Enums.resource_bucket.array_images),
+	make_entry(
+		"bg_house",
+		"Outside House",
+		"res/images/outside/bg_house.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"bg_shed",
+		"Shed",
+		"res/images/shed/bg_shed.png",
+		interior_light,
+		Enums.resource_bucket.array_images
+	),
+	make_entry(
+		"intro",
+		"Intro",
+		"res/images/intro/bg.png",
+		interior_light,
+		Enums.resource_bucket.images
+	),
 }
 
 BgAssets.keys = {}

@@ -18,7 +18,7 @@ function Room:apply_bg_gen()
 		local image = Data.BgAssets.get_image(key, self.use_gen)
 
 		sprite.resource_id = resource_id
-		sprite.container = "images"
+		sprite.container = Enums.resource_bucket.images
 		sprite.image = image
 		sprite.iw, sprite.ih = image:getDimensions()
 	end

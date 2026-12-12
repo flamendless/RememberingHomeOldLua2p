@@ -26,7 +26,7 @@ love.errhand = function(msg)
 	return base_errhand(msg)
 end
 local font = love.graphics.newFont("res/fonts/Jamboree.ttf", 32)
-font:setFilter("nearest", "nearest")
+font:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 
 local mode = "RELEASE"
 if DEV then mode = "DEV" end
@@ -69,7 +69,7 @@ function love.load()
 	Log.info("Starting... Game Version:", Config.this_version)
 	Log.info("Commit:", GIT_COMMIT ~= "" and GIT_COMMIT or "unknown")
 	love.math.setRandomSeed(TEST.mode and TEST.seed or love.timer.getTime())
-	love.graphics.setDefaultFilter("nearest", "nearest")
+	love.graphics.setDefaultFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 
 	if GameLayout.active() then
 		GameLayout.init()
@@ -216,7 +216,7 @@ function love.draw()
 		if DevTools.pause then
 			local ww, wh = love.graphics.getDimensions()
 			love.graphics.setFont(font)
-			love.graphics.printf("DEV PAUSED", 0, wh/2, ww, "center")
+			love.graphics.printf("DEV PAUSED", 0, wh/2, ww, Enums.align_mode.center)
 		end
 
 		if GameStates.is_ready and GameStates.world then
@@ -247,9 +247,9 @@ end
 function love.resize(_w, _h)
 	if GameLayout.active() then
 		GameLayout.refresh()
-		if GameStates.is_ready and GameStates.world then
-			GameStates.world:emit("editor_viewport_changed")
-		end
+	end
+	if DEV and GameStates.is_ready and GameStates.world then
+		GameStates.world:emit("editor_viewport_changed")
 	end
 end
 

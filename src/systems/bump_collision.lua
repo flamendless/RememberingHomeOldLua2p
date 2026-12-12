@@ -448,7 +448,7 @@ if DEV then
 		fill = false,
 	}
 	local fnt = love.graphics.newFont(8)
-	fnt:setFilter("nearest", "nearest")
+	fnt:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 
 	local function edit(field_key, value, t)
 		assert:type(field_key, T_STR)
@@ -580,7 +580,7 @@ if DEV then
 
 			if flags.fill then
 				love.graphics.setColor(1, 0, 0, 0.3)
-				love.graphics.rectangle("fill", rx, ry, rw, rh)
+				love.graphics.rectangle(Enums.mode.fill, rx, ry, rw, rh)
 			end
 
 			love.graphics.setLineWidth(1 / scale)
@@ -591,7 +591,7 @@ if DEV then
 			else
 				love.graphics.setColor(1, 0, 0, 0.7)
 			end
-			love.graphics.rectangle("line", rx, ry, rw, rh)
+			love.graphics.rectangle(Enums.mode.line, rx, ry, rw, rh)
 
 			if flags.ids then
 				love.graphics.print(id, rx, ry)

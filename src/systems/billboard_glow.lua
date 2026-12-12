@@ -62,7 +62,7 @@ function BillboardGlow:generate_glow_texture(size)
 	end)
 
 	local img = love.graphics.newImage(data)
-	img:setFilter("linear", "linear")
+	img:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
 	return img
 end
 
@@ -78,7 +78,7 @@ function BillboardGlow:create_blocker_mask(camera)
 	love.graphics.setCanvas(self.mask_canvas)
 	love.graphics.clear(1, 1, 1, 1)
 
-	love.graphics.setBlendMode("subtract")
+	love.graphics.setBlendMode(Enums.blend_mode.subtract)
 	love.graphics.setColor(1, 1, 1, 1)
 
 	for _, e in ipairs(self.pool_blocker_rect) do
@@ -92,7 +92,7 @@ function BillboardGlow:create_blocker_mask(camera)
 			local y = sy - screen_half_h
 			local sw = screen_half_w * 2
 			local sh = screen_half_h * 2
-			love.graphics.rectangle("fill", x, y, sw, sh)
+			love.graphics.rectangle(Enums.mode.fill, x, y, sw, sh)
 		end
 	end
 
@@ -106,11 +106,11 @@ function BillboardGlow:create_blocker_mask(camera)
 			if circle.segments then
 				segments = circle.segments
 			end
-			love.graphics.circle("fill", sx, sy, screen_radius, segments)
+			love.graphics.circle(Enums.mode.fill, sx, sy, screen_radius, segments)
 		end
 	end
 
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 	love.graphics.setColor(1, 1, 1, 1)
 	love.graphics.setCanvas(prev_canvas)
 
@@ -127,7 +127,7 @@ function BillboardGlow:draw_billboard_glow(camera)
 
 	local prev_blend = love.graphics.getBlendMode()
 	local prev_shader = love.graphics.getShader()
-	love.graphics.setBlendMode("add")
+	love.graphics.setBlendMode(Enums.blend_mode.add)
 	love.graphics.setShader(self.shader)
 	self.shader:send("u_blocker_mask", self.blocker_mask)
 	self.shader:send("u_screen_size", {love.graphics.getWidth(), love.graphics.getHeight()})
@@ -399,13 +399,13 @@ if DEV then
 			local rect = e:get("rect")
 			local x = pos.x - rect.half_w
 			local y = pos.y - rect.half_h
-			love.graphics.rectangle("line", x, y, rect.w, rect.h)
+			love.graphics.rectangle(Enums.mode.line, x, y, rect.w, rect.h)
 		end
 
 		for _, e in ipairs(self.pool_blocker_circle) do
 			local pos = e:get("pos")
 			local circle = e:get("circle")
-			love.graphics.circle("line", pos.x, pos.y, circle.radius, circle.segments)
+			love.graphics.circle(Enums.mode.line, pos.x, pos.y, circle.radius, circle.segments)
 		end
 
 		local tex = self.glow_texture
@@ -413,7 +413,7 @@ if DEV then
 		for _, e in ipairs(self.pool) do
 			local pos = e:get("pos")
 			local g = e:get("billboard_glow")
-			love.graphics.circle("line", pos.x + w/2, pos.y + h/2, w/g.size, 32)
+			love.graphics.circle(Enums.mode.line, pos.x + w/2, pos.y + h/2, w/g.size, 32)
 		end
 
 		camera:detach()

@@ -3,14 +3,17 @@ local defaults = {
 	window_mode = 1,
 	muted = false,
 	volume = 100,
-	graphics_quality = "low",
+	graphics_quality = Enums.graphics_quality.low,
 	show_keys = true,
 	tutorial = true,
 }
 
 local Settings = {
 	current = tablex.copy(defaults),
-	available_graphics_quality = { "low", "high" },
+	available_graphics_quality = {
+		Enums.graphics_quality.low,
+		Enums.graphics_quality.high,
+	},
 }
 
 local filename = "user_settings"
@@ -35,9 +38,9 @@ function Settings.create_new()
 	Settings.current = tablex.copy(defaults)
 	local gl_version = string.sub(Info.data.renderer.version, 1, 3)
 	if gl_version == "2.1" then
-		Settings.current.graphics_quality = "low"
+		Settings.current.graphics_quality = Enums.graphics_quality.low
 	else
-		Settings.current.graphics_quality = "high"
+		Settings.current.graphics_quality = Enums.graphics_quality.high
 	end
 	Settings.overwrite()
 end

@@ -275,11 +275,11 @@ if DEV then
 						love.graphics.setColor(1, 1, 1, 0.2)
 					end
 					local pos = e:get("pos")
-					love.graphics.circle("line", pos.x, pos.y, saf.distance, 32)
+					love.graphics.circle(Enums.mode.line, pos.x, pos.y, saf.distance, 32)
 
 					local e_target = self.world:getEntityByKey(saf.key)
 					local px, py, iw, ih = Helper.get_ltwh(e_target)
-					love.graphics.rectangle("line", px, py, iw, ih)
+					love.graphics.rectangle(Enums.mode.line, px, py, iw, ih)
 				end
 			end
 		end

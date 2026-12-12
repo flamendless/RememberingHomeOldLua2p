@@ -2,7 +2,7 @@ return {
 	scene = "office2",
 	kind = "@enums.room_kind.interior",
 
-	bg = { key = "office2", container = "array_images" },
+	bg = { key = "office2", container = Enums.resource_bucket.array_images },
 
 	navigation = {
 		default_spawn = { 127, 64 },
@@ -292,7 +292,7 @@ return {
 	scene_config = {
 		ambiance_key = "ambiance_office2",
 		post_process = {
-			"@shaders.ngrading:lut_dusk",
+			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,
 			"@shaders.film_grain",
 			"@shaders.blur",
 			"@shaders.dither_gradient",

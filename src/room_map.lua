@@ -78,7 +78,7 @@ local function draw_arrowhead_dir(ax, ay, dir_x, dir_y, size)
 	local back = size * 0.55
 	local a1 = angle + math.pi * 0.85
 	local a2 = angle - math.pi * 0.85
-	love.graphics.polygon("fill",
+	love.graphics.polygon(Enums.mode.fill,
 		tip_x, tip_y,
 		ax + math.cos(a1) * back, ay + math.sin(a1) * back,
 		ax + math.cos(a2) * back, ay + math.sin(a2) * back
@@ -595,7 +595,7 @@ function RoomMap.draw(graph, opts)
 				local label_h = map_font:getHeight()
 				love.graphics.setColor(0, 0, 0, 0.6)
 				love.graphics.rectangle(
-					"fill",
+					Enums.mode.fill,
 					mx - label_w / 2 - 2,
 					my - label_h / 2 - 1,
 					label_w + 4,

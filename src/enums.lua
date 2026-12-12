@@ -5,14 +5,32 @@ local Enums = {
 
 Enums.mode = Enum("fill", "line")
 Enums.arc_type = Enum("pie", "open", "closed")
-Enums.bump_filter = Enum("touch", "slide", "cross", "bounce")
 Enums.align_mode = Enum("center", "left", "right", "justify")
 Enums.anchor = Enum("top", "left", "center", "bottom", "right")
-Enums.item = Enum("note", "inventory", "choice")
+
+Enums.texture_filter = Enum("nearest", "linear")
+Enums.texture_wrap = Enum("repeat", "clamp", "clampzero")
+Enums.blend_mode = Enum("alpha", "add", "subtract", "multiply", "lighten")
+Enums.blend_alpha_mode = Enum("alphamultiply", "premultiplied")
+
+Enums.particle_emission_shape = Enum("none", "ellipse", "uniform", "borderrectangle")
+Enums.particle_insert_mode = Enum("top", "bottom", "random")
+Enums.particle_system_op = Enum("stop", "pause", "start", "reset", "setEmissionRate")
+
+Enums.bump_filter = Enum("touch", "slide", "cross", "bounce")
+
+Enums.graphics_quality = Enum("low", "high")
+Enums.ngrading_lut = Enum("lut_afternoon", "lut_dusk")
+Enums.resource_bucket = Enum("images", "fonts", "image_data", "sources", "array_images")
+
 Enums.light_shape = Enum("round", "rectangle", "cone", "custom")
+Enums.light_wind_mode = Enum("flicker", "dim", "instant")
+
+Enums.anim8_status = Enum("playing", "paused")
 Enums.pause_at = Enum("first", "last")
 Enums.stop_at = Enum("pauseAtStart", "pauseAtEnd")
-Enums.anim8_status = Enum("playing", "paused")
+
+Enums.item = Enum("note", "inventory", "choice")
 
 Enums.ease = Enum(
 	"linear",
@@ -282,6 +300,8 @@ Enums.lighter_spark_intensity = Enum("subtle", "strong")
 
 Enums.lighter_fuel_tier = Enum("full", "medium", "low", "critical", "empty")
 
+Enums.dev_image_view = Enum("quad", "full")
+
 if DEV then
 	Enums.ordered.game_state = {
 		Enums.game_state.Splash,
@@ -302,6 +322,10 @@ if DEV then
 		Enums.survival_state.warning,
 		Enums.survival_state.critical,
 		Enums.survival_state.dead,
+	}
+	Enums.ordered.graphics_quality = {
+		Enums.graphics_quality.low,
+		Enums.graphics_quality.high,
 	}
 end
 

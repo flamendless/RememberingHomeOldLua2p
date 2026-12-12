@@ -2,7 +2,7 @@ return {
 	scene = "outside",
 	kind = "@enums.room_kind.exterior",
 
-	bg = { key = "bg_house", container = "array_images" },
+	bg = { key = "bg_house", container = Enums.resource_bucket.array_images },
 
 	bounds = {
 		ground = { height = 48 },
@@ -73,7 +73,7 @@ return {
 	scene_config = {
 		ambiance_key = "ambiance_outside",
 		post_process = {
-			"@shaders.ngrading:lut_dusk",
+			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,
 			"@shaders.blur",
 			"@shaders.glitch",
 		},

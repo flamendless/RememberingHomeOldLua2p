@@ -21,11 +21,68 @@ function GameLayout.refresh()
 	GameLayout.y = math.floor((wh - GameLayout.h) * 0.5)
 end
 
-function GameLayout.init()
-	assert(GameLayout.active())
+function GameLayout.enter_editor()
+	assert(DEV)
+	EDITOR = true
+	local w, h, flags = love.window.getMode()
+	flags.resizable = true
+	love.window.setMode(w, h, flags)
 	love.window.maximize()
 	GameLayout.refresh()
 	love.graphics.setBackgroundColor(0.12, 0.12, 0.14, 1)
+end
+
+function GameLayout.leave_editor()
+	assert(DEV)
+	EDITOR = false
+	local mode = Config.getWindowMode()
+	love.window.setMode(mode.width, mode.height, { resizable = false })
+	love.graphics.setBackgroundColor(0, 0, 0, 1)
+end
+
+function GameLayout.toggle_editor()
+	if not DEV then
+		return
+	end
+	if EDITOR then
+		GameLayout.leave_editor()
+	else
+		GameLayout.enter_editor()
+	end
+end
+
+function GameLayout.set_editor_enabled(enabled)
+	if not DEV then
+		return
+	end
+	enabled = not not enabled
+	if EDITOR == enabled then
+		return
+	end
+	if enabled then
+		GameLayout.enter_editor()
+	else
+		GameLayout.leave_editor()
+	end
+end
+
+function GameLayout.init()
+	assert(GameLayout.active())
+	GameLayout.enter_editor()
+end
+
+function GameLayout.resize_game_framebuffer(canvas)
+	assert(canvas and canvas.type and canvas:type() == "CustomCanvas", canvas)
+	local gw, gh = GameLayout.get_game_size()
+	if canvas.width ~= gw or canvas.height ~= gh then
+		canvas.canvas = love.graphics.newCanvas(gw, gh)
+		canvas.canvas:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+	end
+	canvas.width = gw
+	canvas.height = gh
+	canvas.x = 0
+	canvas.y = 0
+	canvas.scale = 1
 end
 
 function GameLayout.get_rect()
@@ -118,11 +175,13 @@ function GameLayout.present_canvas(canvas)
 		canvas:render_n()
 		return
 	end
-	local x, y = GameLayout.get_rect()
+	local x, y, w, h = GameLayout.get_rect()
+	love.graphics.setColor(0, 0, 0, 1)
+	love.graphics.rectangle(Enums.mode.fill, x, y, w, h)
 	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.setBlendMode("alpha", "premultiplied")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha, Enums.blend_alpha_mode.premultiplied)
 	love.graphics.draw(canvas.canvas, x, y, 0, 1, 1)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 end
 
 function GameLayout.begin_screen_ui()

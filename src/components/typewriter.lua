@@ -8,6 +8,7 @@ end)
 Concord.component("reflowprint", function(c, width, alignment, speed)
 	assert:type(width, T_NUM)
 	assert:type(alignment, T_STR)
+	assert(Enums.align_mode[alignment], alignment)
 	assert:type_or_nil(speed, T_NUM)
 	c.width = width
 	c.alignment = alignment

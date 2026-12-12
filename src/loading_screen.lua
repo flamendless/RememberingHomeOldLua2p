@@ -1,7 +1,7 @@
 local LoadingScreen = {}
 
 local font_preload = love.graphics.newFont("res/fonts/Jamboree.ttf", 48)
-font_preload:setFilter("nearest", "nearest")
+font_preload:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 
 local timer = 0
 local canvas, shader
@@ -41,7 +41,7 @@ function LoadingScreen.draw()
 	love.graphics.setCanvas(canvas)
 	love.graphics.clear()
 	love.graphics.setColor(0, 0, 0, 1)
-	love.graphics.rectangle("fill", 0, 0, w, h)
+	love.graphics.rectangle(Enums.mode.fill, 0, 0, w, h)
 
 	local str_loading = string.format("LOADING: %i%%", Preloader.percent)
 	local ox = font_preload:getWidth(str_loading)/2

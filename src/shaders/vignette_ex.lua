@@ -14,8 +14,8 @@ function VignetteEx:new(...)
 	--TODO: find a better texture?
 	Log.debug("TODO: find a better texture?")
 	self.tex_splat = Resources.data.images.vignette_part
-	self.tex_splat:setFilter("nearest", "nearest")
-	self.tex_splat:setWrap("clampzero", "clampzero")
+	self.tex_splat:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+	self.tex_splat:setWrap(Enums.texture_wrap.clampzero, Enums.texture_wrap.clampzero)
 
 	self.shader = love.graphics.newShader(Shaders.paths.vignette_ex)
 	self.shader:send("tex_vignette", self.tex_splat)

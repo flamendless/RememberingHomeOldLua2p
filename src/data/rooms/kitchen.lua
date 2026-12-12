@@ -4,7 +4,7 @@ return {
 
 	bg = {
 		key = "kitchen",
-		container = "array_images",
+		container = Enums.resource_bucket.array_images,
 	},
 
 	navigation = {
@@ -229,7 +229,7 @@ return {
 	scene_config = {
 		ambiance_key = "ambiance_kitchen",
 		post_process = {
-			"@shaders.ngrading:lut_dusk",
+			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,
 			"@shaders.film_grain",
 			"@shaders.blur",
 			"@shaders.glitch",

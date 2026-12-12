@@ -12,7 +12,7 @@ function FilmGrain:new()
 		return nr, ng, nb, a
 	end)
 	local noise_texture = love.graphics.newImage(image_data)
-	noise_texture:setWrap("repeat", "repeat")
+	noise_texture:setWrap(Enums.texture_wrap["repeat"], Enums.texture_wrap["repeat"])
 
 	self.random_offset = {}
 	self.shader = love.graphics.newShader(Shaders.paths.film_grain)

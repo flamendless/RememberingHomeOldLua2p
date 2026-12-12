@@ -60,7 +60,7 @@ function Cache.manage_resources(resources, list, prev_res)
 	assert:type(prev_res, T_TAB)
 	for kind, t in pairs(list) do
 		local res = prev_res[kind]
-		local array_res = (kind == "images") and prev_res.array_images or nil
+		local array_res = (kind == Enums.resource_bucket.images) and prev_res[Enums.resource_bucket.array_images] or nil
 		if res or array_res then
 			if res then
 				setmetatable(res, nil)

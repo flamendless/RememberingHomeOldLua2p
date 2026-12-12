@@ -88,7 +88,7 @@ function Canvas:new_default(x, y, width, height, rotation, scale)
 	assert:type(rotation, T_NUM)
 	assert:type(scale, T_NUM)
 	self.canvas = love.graphics.newCanvas(width, height)
-	self.canvas:setFilter("nearest", "nearest")
+	self.canvas:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	self.x, self.y = x, y
 	self.width, self.height = width, height
 	self.rotation = rotation
@@ -105,14 +105,14 @@ function Canvas:new_from_table(tbl)
 	self.rotation = tbl.rotation
 	self.scale = tbl.scale or 1
 	self.canvas = love.graphics.newCanvas(self.width, self.height)
-	self.canvas:setFilter("nearest", "nearest")
+	self.canvas:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	return self
 end
 
 function Canvas:new_from_canvas(source)
 	assert(source:type() == "CustomCanvas", source)
 	self.canvas = love.graphics.newCanvas(source.width, source.height)
-	self.canvas:setFilter("nearest", "nearest")
+	self.canvas:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	self.x, self.y = source.x, source.y
 	self.width, self.height = source.width, source.height
 	self.rotation = source.rotation
@@ -187,7 +187,7 @@ end
 function Canvas:attach()
 	love.graphics.setCanvas(self.canvas)
 	love.graphics.clear(0, 0, 0, 1)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 	love.graphics.setColor(1, 1, 1, 1)
 end
 
@@ -204,16 +204,16 @@ end
 
 function Canvas:render()
 	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.setBlendMode("alpha", "premultiplied")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha, Enums.blend_alpha_mode.premultiplied)
 	love.graphics.draw(self.canvas, self.x, self.y, self.rotation, self.scale, self.scale)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 end
 
 function Canvas:render_n()
 	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.setBlendMode("alpha", "premultiplied")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha, Enums.blend_alpha_mode.premultiplied)
 	love.graphics.draw(self.canvas)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 end
 
 return Canvas

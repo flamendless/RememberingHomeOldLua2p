@@ -11,8 +11,11 @@ end)
 local c_sprite = Concord.component("sprite", function(c, resource_id, container)
 	assert:type(resource_id, T_STR)
 	assert:type_or_nil(container, T_STR)
+	if container then
+		assert(Enums.resource_bucket[container], container)
+	end
 	c.resource_id = resource_id
-	c.container = container or "images"
+	c.container = container or Enums.resource_bucket.images
 	c.image = Resources.data[c.container][resource_id]
 	c.iw, c.ih = c.image:getDimensions()
 end)
@@ -37,8 +40,8 @@ local c_noise_tex = Concord.component("noise_texture", function(c, w, h)
 	c.w = w
 	c.h = h
 	c.texture = love.graphics.newImage(Image.generate_noise(w, h))
-	c.texture:setWrap("repeat", "repeat")
-	c.texture:setFilter("linear", "linear")
+	c.texture:setWrap(Enums.texture_wrap["repeat"], Enums.texture_wrap["repeat"])
+	c.texture:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
 end)
 
 function c_noise_tex:serialize()

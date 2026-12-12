@@ -12,6 +12,9 @@ Concord.component("collider", function(c, w, h, filter)
 	assert:type(w, T_NUM)
 	assert:type(h, T_NUM)
 	assert:type_or_nil(filter, T_STR)
+	if filter then
+		assert(Enums.bump_filter[filter], filter)
+	end
 	c.w = w
 	c.h = h
 	c.w_h = w/2

@@ -20,8 +20,8 @@ function Decals.init(main_renderer, world)
 	Decals.world = world
 
 	Decals.tex_hand = Resources.data.images.tex_hand
-	Decals.tex_hand:setFilter("nearest", "nearest")
-	Decals.tex_hand:setWrap("clampzero", "clampzero")
+	Decals.tex_hand:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+	Decals.tex_hand:setWrap(Enums.texture_wrap.clampzero, Enums.texture_wrap.clampzero)
 
 	local sheet_w, sheet_h = Decals.tex_hand:getDimensions()
 	local hand_tex = Assemblages.HandDecal.HAND_TEX
@@ -240,7 +240,7 @@ if DEV then
 				local hand_tex = Assemblages.HandDecal.HAND_TEX
 				local pos = e:get("pos")
 				love.graphics.rectangle(
-					"line",
+					Enums.mode.line,
 					pos.x - hand_tex * sx/2,
 					pos.y - hand_tex * sy/2,
 					hand_tex * sx,

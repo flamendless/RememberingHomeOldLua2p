@@ -155,6 +155,20 @@ function SceneBootstrap.setup_interior_camera(state_sys, state_id)
 	return doc
 end
 
+function SceneBootstrap.on_editor_viewport_changed(state_sys, world_w, world_h)
+	assert:system(state_sys)
+	assert:type(world_w, T_NUM)
+	assert:type(world_h, T_NUM)
+	if state_sys.canvas then
+		GameLayout.resize_game_framebuffer(state_sys.canvas)
+	end
+	if state_sys.camera and state_sys.world then
+		state_sys.scale = GameLayout.fit_scale(world_w, world_h)
+		state_sys.world:emit("set_camera_transform", state_sys.camera, { scale = state_sys.scale })
+		GameLayout.apply_camera(state_sys.camera)
+	end
+end
+
 function SceneBootstrap.define_interior_state(sys_class, state_id, hooks)
 	assert:type(sys_class, T_TAB)
 	assert:type(state_id, T_STR)
@@ -206,6 +220,17 @@ function SceneBootstrap.define_interior_state(sys_class, state_id, hooks)
 	if not sys_class.ev_draw_ex then
 		function sys_class:ev_draw_ex()
 			SceneBootstrap.interior_draw_ex(self)
+		end
+	end
+
+	if not sys_class.editor_viewport_changed then
+		function sys_class:editor_viewport_changed()
+			local doc = Data.RoomRegistry.get_by_state(state_id)
+			if not doc then
+				return
+			end
+			local rw, h, mult = SceneBootstrap.bg_dimensions(doc)
+			SceneBootstrap.on_editor_viewport_changed(self, rw / mult, h)
 		end
 	end
 end

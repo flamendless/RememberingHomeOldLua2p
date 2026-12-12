@@ -13,7 +13,7 @@ local function draw()
 	--TODO: (Brandon) improve this
 	love.graphics.clear()
 	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.printf(p, pos_x, pos_y, love.graphics.getWidth(), "center")
+	love.graphics.printf(p, pos_x, pos_y, love.graphics.getWidth(), Enums.align_mode.center)
 	love.graphics.present()
 end
 
@@ -66,7 +66,7 @@ function ErrorHandler.callback(msg)
 
 	love.graphics.reset()
 	font = love.graphics.newFont("res/fonts/DigitalDisco.ttf", 16)
-	font:setFilter("nearest", "nearest")
+	font:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	love.graphics.setFont(font)
 	love.graphics.setColor(1, 1, 1, 1)
 

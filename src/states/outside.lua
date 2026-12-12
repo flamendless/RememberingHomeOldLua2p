@@ -302,7 +302,7 @@ function Outside:state_draw()
 		self.camera:attach()
 		local l, t, w, h = self.camera:getVisible()
 		love.graphics.setColor(self.overlay)
-		love.graphics.rectangle("fill", l, t, w, h)
+		love.graphics.rectangle(Enums.mode.fill, l, t, w, h)
 		self.camera:detach()
 	end
 	GameLayout.begin_screen_ui()
@@ -313,6 +313,12 @@ end
 function Outside:ev_draw_ex()
 	self.world:emit("draw_bg")
 	self.world:emit("draw")
+end
+
+function Outside:editor_viewport_changed()
+	local bg_house = Data.BgAssets.get_image("bg_house", Data.BgAssets.get_use_gen(self.world))
+	local w, h = bg_house:getDimensions()
+	SceneBootstrap.on_editor_viewport_changed(self, w, h)
 end
 
 function Outside:start_rain_fade()

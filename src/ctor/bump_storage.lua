@@ -45,7 +45,7 @@ function BumpStorage:projectMove(item, x, y, w, h, goalX, goalY, filter)
 	assert:type(w, T_NUM)
 	assert:type(h, T_NUM)
 	filter = filter or function(_, _)
-		return "slide"
+		return Enums.bump_filter.slide
 	end
 
 	local projected_cols, projected_len = self:project(item, x, y, w, h, goalX, goalY, filter)

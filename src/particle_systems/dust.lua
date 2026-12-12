@@ -49,7 +49,7 @@ local function generate_dust_texture(size)
 	end)
 
 	local image = lg.newImage(data)
-	image:setFilter("nearest", "nearest")
+	image:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	return image
 end
 
@@ -61,7 +61,7 @@ function PSDust:new(image)
 	assert(image:type() == "Image", image)
 	self.image = image
 	self.system = nil
-	self.blend_mode = "alpha"
+	self.blend_mode = Enums.blend_mode.alpha
 	self.x = 0
 	self.y = 0
 end
@@ -69,7 +69,7 @@ end
 function PSDust:create_system()
 	local ps = lg.newParticleSystem(self.image, BUFFER)
 
-	ps:setInsertMode("top")
+	ps:setInsertMode(Enums.particle_insert_mode.top)
 	ps:setLinearAcceleration(
 		HP.linear_accel_min_x,
 		HP.linear_accel_min_y,
@@ -100,7 +100,7 @@ function PSDust:configure(config)
 
 	ps:setColors(dust_colors_from_base(config.color))
 	ps:setDirection(config.direction)
-	ps:setEmissionArea("ellipse", math.max(config.w / 2, 1), HP.emission_height, 0, false)
+	ps:setEmissionArea(Enums.particle_emission_shape.ellipse, math.max(config.w / 2, 1), HP.emission_height, 0, false)
 	ps:setEmissionRate(HP.emission_rate * strength)
 	ps:setEmitterLifetime(config.emitter_lifetime or HP.emitter_lifetime)
 	ps:setParticleLifetime(
@@ -186,7 +186,7 @@ function DustPool:draw()
 	for _, burst in ipairs(self.pool) do
 		burst:draw()
 	end
-	lg.setBlendMode("alpha")
+	lg.setBlendMode(Enums.blend_mode.alpha)
 end
 
 return DustPool

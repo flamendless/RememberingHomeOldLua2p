@@ -18,6 +18,7 @@ end)
 Concord.component("textf", function(c, limit, align)
 	assert:type(limit, T_NUM)
 	assert:type(align, T_STR)
+	assert(Enums.align_mode[align], align)
 	c.limit = limit
 	c.align = align
 end)

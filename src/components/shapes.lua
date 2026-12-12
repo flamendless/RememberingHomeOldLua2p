@@ -48,5 +48,7 @@ Concord.component("line_width", function(c, line_width)
 end)
 
 Concord.component("arc_type", function(c, arc_type)
+	assert:type(arc_type, T_STR)
+	assert(Enums.arc_type[arc_type], arc_type)
 	c.value = arc_type
 end)

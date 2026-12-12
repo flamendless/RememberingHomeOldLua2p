@@ -53,7 +53,7 @@ if DEV then
 	}
 	local e_right_clicked
 	local fnt = love.graphics.newFont(8)
-	fnt:setFilter("nearest", "nearest")
+	fnt:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 
 	function ID:debug_e_right_clicked(e)
 	assert:entity(e)

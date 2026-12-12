@@ -26,7 +26,7 @@ function Depth:tween_depth_zoom(dur, factor, ease)
 		Flux.to(t, dur, {
 			sx = math.max(t.orig_sx, t.orig_sx + zf * factor),
 			sy = math.max(t.orig_sy, t.orig_sy + zf * factor),
-		}):ease(ease or "linear")
+		}):ease(ease or Enums.ease.linear)
 	end
 end
 

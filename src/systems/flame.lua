@@ -307,7 +307,7 @@ if DEV then
 			local pos = e:get("pos")
 			local pl = e:get("point_light")
 			love.graphics.setColor(1, 0, 0, 1)
-			love.graphics.circle("line", pos.x, pos.y, pl.value)
+			love.graphics.circle(Enums.mode.line, pos.x, pos.y, pl.value)
 		end
 	end
 end

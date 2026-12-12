@@ -12,10 +12,10 @@ function RainOutsideParticles:new(image, buffer, w)
 
 	ps:setColors(1, 1, 1, 0.60000002384186)
 	ps:setDirection(1.5707963705063)
-	ps:setEmissionArea("borderrectangle", w, 8, 0, false)
+	ps:setEmissionArea(Enums.particle_emission_shape.borderrectangle, w, 8, 0, false)
 	ps:setEmissionRate(500)
 	ps:setEmitterLifetime(-1)
-	ps:setInsertMode("random")
+	ps:setInsertMode(Enums.particle_insert_mode.random)
 	ps:setLinearAcceleration(0, 0, 0, 0)
 	ps:setLinearDamping(0, 0)
 	ps:setOffset(16, 0)
@@ -33,7 +33,7 @@ function RainOutsideParticles:new(image, buffer, w)
 	ps:setQuads(lg.newQuad(0, 0, 32, 32, 96, 32), lg.newQuad(32, 0, 32, 32, 96, 32), lg.newQuad(64, 0, 32, 32, 96, 32))
 
 	self.system = ps
-	self.blend_mode = "alpha"
+	self.blend_mode = Enums.blend_mode.alpha
 end
 
 function RainOutsideParticles:update(dt)

@@ -35,7 +35,7 @@ function DitherGradient:new(is_active, t_dither, t_pal, values)
 	assert((self.offset >= ranges.offset.min and self.offset <= ranges.offset.max), self)
 
 	local tex_dither = t_dither or Resources.data.images.bayer16
-	tex_dither:setWrap("repeat", "repeat")
+	tex_dither:setWrap(Enums.texture_wrap["repeat"], Enums.texture_wrap["repeat"])
 	local tex_palette = t_pal or Resources.data.images.pal_hollow
 
 	self.shader:send("u_tex_dither", tex_dither)

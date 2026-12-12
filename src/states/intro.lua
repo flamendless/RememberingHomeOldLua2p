@@ -28,8 +28,8 @@ function Intro:state_setup()
 		ParticleSystems.RainIntro(Resources.data.images.rain_drop_tilted2, 128, w),
 	})
 	self.world:emit("setup_post_process", {
-		Shaders.ngrading("lut_afternoon"),
-		Shaders.ngrading("lut_afternoon", "lut_dusk", false),
+		Shaders.ngrading(Enums.ngrading_lut.lut_afternoon),
+		Shaders.ngrading(Enums.ngrading_lut.lut_afternoon, Enums.ngrading_lut.lut_dusk, false),
 	})
 
 	-- self.world:emit("set_ambiance", Palette.get_diffuse("ambiance_intro"))
@@ -134,18 +134,18 @@ function Intro:state_init()
 
 		TLE.Event.Wait(2)
 		self.world:emit("fade_in_fog", "fog3", 32)
-		self.world:emit("tween_depth_zoom", 5, 1 / max_n_cam_t, "cubicinout")
-		self.world:emit("tween_camera_pos_rel", self.camera, 5, 0, -64, "cubicinout")
-		self.world:emit("tween_camera_scale", self.camera, 5, 10, "cubicinout")
+		self.world:emit("tween_depth_zoom", 5, 1 / max_n_cam_t, Enums.ease.cubicinout)
+		self.world:emit("tween_camera_pos_rel", self.camera, 5, 0, -64, Enums.ease.cubicinout)
+		self.world:emit("tween_camera_scale", self.camera, 5, 10, Enums.ease.cubicinout)
 
 		TLE.Event.Wait(2)
 		self.world:emit("enable_next_intro_text")
 		self.world:emit("pause_timeline")
 
 		local car_pos = self.e_car:get("pos")
-		self.world:emit("tween_depth_zoom", 5, 2 / max_n_cam_t, "circout")
-		self.world:emit("tween_camera_scale", self.camera, 5, 5, "circout")
-		self.world:emit("tween_camera_pos_rel", self.camera, 5, 160, -32, "circout")
+		self.world:emit("tween_depth_zoom", 5, 2 / max_n_cam_t, Enums.ease.circout)
+		self.world:emit("tween_camera_scale", self.camera, 5, 5, Enums.ease.circout)
+		self.world:emit("tween_camera_pos_rel", self.camera, 5, 160, -32, Enums.ease.circout)
 		Flux.to(car_pos, 5, { x = 128 })
 
 		self.world:emit("update_rain", 16)
@@ -175,9 +175,9 @@ function Intro:state_init()
 		-- ngrading.status = 2
 		-- current_ngrading = ngrading.multi
 		-- Flux.to(ngrading, 15, {dt = 1})
-		self.world:emit("tween_depth_zoom", 5, 3 / max_n_cam_t, "backout")
-		self.world:emit("tween_camera_scale", self.camera, 5, 3, "backout")
-		self.world:emit("tween_camera_pos_rel", self.camera, 5, 72, -32, "backout")
+		self.world:emit("tween_depth_zoom", 5, 3 / max_n_cam_t, Enums.ease.backout)
+		self.world:emit("tween_camera_scale", self.camera, 5, 3, Enums.ease.backout)
+		self.world:emit("tween_camera_pos_rel", self.camera, 5, 72, -32, Enums.ease.backout)
 		Flux.to(car_pos, 3, { x = 160 })
 
 		self.world:emit("enable_next_intro_text")
@@ -270,6 +270,11 @@ function Intro:ev_draw_ex()
 	if self.is_raining then
 		self.world:emit("draw_particle_system", 0, -16)
 	end
+end
+
+function Intro:editor_viewport_changed()
+	local w, h = Resources.data.images.intro:getDimensions()
+	SceneBootstrap.on_editor_viewport_changed(self, w, h)
 end
 
 function Intro:state_keypressed(key)

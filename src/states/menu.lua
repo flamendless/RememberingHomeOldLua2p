@@ -251,8 +251,11 @@ function Menu:state_draw()
 end
 
 function Menu:editor_viewport_changed()
-	if not GameLayout.active() or not self.camera then
+	if not self.camera then
 		return
+	end
+	if self.canvases then
+		Canvas.init_canvases(self.canvases)
 	end
 	GameLayout.apply_camera(self.camera)
 end

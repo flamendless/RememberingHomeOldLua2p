@@ -282,10 +282,10 @@ if DEV or TEST.mode then
 			local text_x = icon_x + DEBUG_SOUND_ICON + icon_gap
 
 			if entry.stopped then
-				love.graphics.rectangle("fill", icon_x, icon_y, DEBUG_SOUND_ICON, DEBUG_SOUND_ICON)
+				love.graphics.rectangle(Enums.mode.fill, icon_x, icon_y, DEBUG_SOUND_ICON, DEBUG_SOUND_ICON)
 			else
 				local half = DEBUG_SOUND_ICON * 0.5
-				love.graphics.polygon("fill",
+				love.graphics.polygon(Enums.mode.fill,
 					icon_x + DEBUG_SOUND_ICON, icon_y + half,
 					icon_x, icon_y,
 					icon_x, icon_y + DEBUG_SOUND_ICON

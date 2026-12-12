@@ -84,7 +84,7 @@ end
 if DEV then
 	local _
 	local fnt = love.graphics.newFont(8)
-	fnt:setFilter("nearest", "nearest")
+	fnt:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	local debug_draw_overlay = true
 	local debug_selected_key
 
@@ -188,7 +188,7 @@ if DEV then
 			else
 				love.graphics.setColor(1, 0.85, 0.2, 0.45)
 			end
-			love.graphics.rectangle("line", pos.x, pos.y, size.w, size.h)
+			love.graphics.rectangle(Enums.mode.line, pos.x, pos.y, size.w, size.h)
 			if ent:has("id") then
 				love.graphics.print(ent:get("id").value, pos.x, pos.y - 10)
 			end

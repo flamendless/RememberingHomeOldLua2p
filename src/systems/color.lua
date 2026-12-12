@@ -252,7 +252,7 @@ function Color:lerp_color(e, color, dur, ease)
 		[2] = color[2],
 		[3] = color[3],
 		[4] = color[4],
-	}):ease(ease or "linear")
+	}):ease(ease or Enums.ease.linear)
 end
 
 return Color

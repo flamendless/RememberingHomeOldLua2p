@@ -219,8 +219,8 @@ if DEV then
 		[Enums.event.dust_ceiling] = { key = "ceiling_main" },
 		[Enums.event.dust_foot] = { key = "player" },
 		[Enums.event.light_wind_pass] = {
-			direction = "left",
-			mode = "flicker",
+			direction = Enums.face_dir.left,
+			mode = Enums.light_wind_mode.flicker,
 			stagger = 0.08,
 		},
 	}

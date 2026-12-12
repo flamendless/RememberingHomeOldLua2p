@@ -240,11 +240,11 @@ if DEV then
 		end
 
 		love.graphics.setColor(1, 0, 0, 1)
-		love.graphics.circle("fill", fx, fy, 2)
+		love.graphics.circle(Enums.mode.fill, fx, fy, 2)
 
 		local e_pos = self.end_l:get("pos")
 		love.graphics.setColor(1, 0, 0, 1)
-		love.graphics.circle("fill", e_pos.x, e_pos.y, 2)
+		love.graphics.circle(Enums.mode.fill, e_pos.x, e_pos.y, 2)
 	end
 end
 

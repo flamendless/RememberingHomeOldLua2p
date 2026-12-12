@@ -2,7 +2,7 @@ return {
 	scene = "storage_room",
 	kind = "@enums.room_kind.interior",
 
-	bg = { key = "storage_room", container = "array_images" },
+	bg = { key = "storage_room", container = Enums.resource_bucket.array_images },
 
 	navigation = {
 		default_spawn = { 312, 48 },
@@ -134,7 +134,7 @@ return {
 	scene_config = {
 		ambiance_key = "ambiance_storage_room",
 		post_process = {
-			"@shaders.ngrading:lut_dusk",
+			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,
 			"@shaders.film_grain",
 			"@shaders.blur",
 			"@shaders.glitch",
@@ -166,7 +166,11 @@ return {
 				{
 					type = "light_wind_pass",
 					weight = 2,
-					opts = { direction = "left", mode = "flicker", stagger = 0.08 },
+					opts = {
+						direction = Enums.face_dir.left,
+						mode = Enums.light_wind_mode.flicker,
+						stagger = 0.08,
+					},
 				},
 			},
 		},
@@ -180,7 +184,11 @@ return {
 				{
 					delay = 3.0,
 					type = "light_wind_pass",
-					opts = { direction = "right", mode = "flicker", stagger = 0.06 },
+					opts = {
+						direction = Enums.face_dir.right,
+						mode = Enums.light_wind_mode.flicker,
+						stagger = 0.06,
+					},
 				},
 			},
 		},

@@ -179,6 +179,12 @@ function Splash:state_update(dt)
 	end
 end
 
+function Splash:editor_viewport_changed()
+	if self.canvas then
+		GameLayout.resize_game_framebuffer(self.canvas)
+	end
+end
+
 function Splash:state_draw()
 	love.graphics.setCanvas(self.canvas.canvas)
 	love.graphics.clear()

@@ -22,8 +22,8 @@ local function ensure_buffers(w, h)
 	end
 	buffer_a = love.graphics.newCanvas(w, h)
 	buffer_b = love.graphics.newCanvas(w, h)
-	buffer_a:setFilter("nearest", "nearest")
-	buffer_b:setFilter("nearest", "nearest")
+	buffer_a:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+	buffer_b:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	buffer_w = w
 	buffer_h = h
 	BgAssetProcessor.dirty = true
@@ -62,7 +62,7 @@ function BgAssetProcessor.ensure_preview_effects()
 		return false
 	end
 	BgAssetProcessor.preview_effects = {
-		Shaders.ngrading("lut_dusk"),
+		Shaders.ngrading(Enums.ngrading_lut.lut_dusk),
 		Shaders.film_grain(),
 	}
 	for _, effect in ipairs(BgAssetProcessor.preview_effects) do

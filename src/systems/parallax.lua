@@ -15,7 +15,7 @@ function Parallax:init(world)
 	self.tags = {}
 
 	self.pool.onAdded = function(pool, e)
-		e:get("sprite").image:setWrap("repeat")
+		e:get("sprite").image:setWrap(Enums.texture_wrap["repeat"], Enums.texture_wrap["repeat"])
 	end
 
 	self.pool_multi.onAdded = function(pool, e)

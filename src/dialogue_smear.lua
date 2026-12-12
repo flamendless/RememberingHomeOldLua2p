@@ -10,8 +10,8 @@ function DialogueSmear.init()
 	data:setPixel(0, 0, 1, 1, 1, 1)
 	white_pixel = love.graphics.newImage(data)
 	tex_vignette = love.graphics.newImage("res/textures/vignette_part.png")
-	tex_vignette:setFilter("nearest", "nearest")
-	tex_vignette:setWrap("clampzero", "clampzero")
+	tex_vignette:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+	tex_vignette:setWrap(Enums.texture_wrap.clampzero, Enums.texture_wrap.clampzero)
 end
 
 function DialogueSmear:new(opts)

@@ -553,18 +553,18 @@ function DeferredLighting:begin_deferred_lighting(camera, canvas)
 	self.lighting_pass:send("u_cb", self.buffers[1].canvas)
 
 	love.graphics.clear()
-	love.graphics.setBlendMode("add")
+	love.graphics.setBlendMode(Enums.blend_mode.add)
 	self:cull_and_draw_lights(camera)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 	love.graphics.setShader()
 	camera:detach()
-	love.graphics.setBlendMode("add")
+	love.graphics.setBlendMode(Enums.blend_mode.add)
 	self.world:emit("apply_ambiance")
 	love.graphics.draw(self.buffers[1].canvas)
 
 	camera:attach()
 	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 	self.world:emit("draw_lighter_sparks")
 	self.world:emit("draw_dust")
 	self.world:emit("draw_atmospheric_specs")
@@ -572,7 +572,7 @@ function DeferredLighting:begin_deferred_lighting(camera, canvas)
 end
 
 function DeferredLighting:end_deferred_lighting()
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 	self.world:emit("draw_clip")
 	love.graphics.setCanvas() --unset canvas.canvas
 end

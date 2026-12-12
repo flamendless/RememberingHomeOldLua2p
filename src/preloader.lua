@@ -3,11 +3,11 @@ local Preloader = {
 }
 
 local keys = {
-	images = "newImage",
-	image_data = "newImageData",
-	array_images = "newArrayImage",
-	sources = "newSource",
-	fonts = "newFont",
+	[Enums.resource_bucket.images] = "newImage",
+	[Enums.resource_bucket.image_data] = "newImageData",
+	[Enums.resource_bucket.array_images] = "newArrayImage",
+	[Enums.resource_bucket.sources] = "newSource",
+	[Enums.resource_bucket.fonts] = "newFont",
 }
 
 function Preloader.start(resources, container, on_complete)
@@ -23,14 +23,14 @@ function Preloader.start(resources, container, on_complete)
 			local id = t[j][1]
 			local path = t[j][2]
 
-			if kind == "images" or kind == "image_data" then
+			if kind == Enums.resource_bucket.images or kind == Enums.resource_bucket.image_data then
 				data[i] = { keys[kind], path }
-			elseif kind == "array_images" then
+			elseif kind == Enums.resource_bucket.array_images then
 				data[i] = { keys[kind], { path } }
-			elseif kind == "sources" then
+			elseif kind == Enums.resource_bucket.sources then
 				local source_type = t[j][3]
 				data[i] = { keys[kind], path, source_type }
-			elseif kind == "fonts" then
+			elseif kind == Enums.resource_bucket.fonts then
 				local font_size = t[j][3]
 				local font_sub = t[j][4]
 				if not font_sub then
@@ -64,23 +64,24 @@ function Preloader.load(data, userdata, container, on_complete)
 
 			if data_type == "Image" then
 				local tt = pdata:getTextureType()
-				pdata:setFilter("nearest", "nearest")
+				pdata:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+				local rb = Enums.resource_bucket
 				if tt == "array" then
-					assert:type(container.array_images, T_TAB)
-					container.array_images[pid] = pdata
+					assert:type(container[rb.array_images], T_TAB)
+					container[rb.array_images][pid] = pdata
 				end
-				assert:type(container.images, T_TAB)
-				container.images[pid] = pdata
+				assert:type(container[rb.images], T_TAB)
+				container[rb.images][pid] = pdata
 			elseif data_type == "ImageData" then
-				assert:type(container.image_data, T_TAB)
-				container.image_data[pid] = pdata
+				assert:type(container[Enums.resource_bucket.image_data], T_TAB)
+				container[Enums.resource_bucket.image_data][pid] = pdata
 			elseif data_type == "Source" then
-				assert:type(container.sources, T_TAB)
-				container.sources[pid] = pdata
+				assert:type(container[Enums.resource_bucket.sources], T_TAB)
+				container[Enums.resource_bucket.sources][pid] = pdata
 			elseif data_type == "Font" then
-				assert:type(container.fonts, T_TAB)
-				pdata:setFilter("nearest", "nearest")
-				container.fonts[pid] = pdata
+				assert:type(container[Enums.resource_bucket.fonts], T_TAB)
+				pdata:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+				container[Enums.resource_bucket.fonts][pid] = pdata
 			end
 
 			local str = string.format("Loaded: #%i - %s : %s", i, data_type, pid)

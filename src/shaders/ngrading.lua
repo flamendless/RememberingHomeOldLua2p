@@ -33,8 +33,12 @@ local default_setting = { linear = true, dpiscale = 1 }
 function NGrading:new(res_id, res_id2, is_active)
 	assert:type_or_nil(is_active, T_BOO)
 	assert:type(res_id, T_STR)
+	assert(Enums.ngrading_lut[res_id], res_id)
 	assert:type_or_nil(res_id2, T_STR)
-	local lut_size = Settings.current.graphics_quality == "low" and 16 or 64
+	if res_id2 then
+		assert(Enums.ngrading_lut[res_id2], res_id2)
+	end
+	local lut_size = Settings.current.graphics_quality == Enums.graphics_quality.low and 16 or 64
 	local lut_img = Resources.data.image_data[res_id .. "_" .. lut_size]
 	local effect
 
@@ -74,12 +78,12 @@ function NGrading:new_single(img, cs)
 		end
 
 		volume_img = love.graphics.newVolumeImage(imgs, default_setting)
-		volume_img:setFilter("linear", "linear")
-		volume_img:setWrap("clamp", "clamp", "clamp")
+		volume_img:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
+		volume_img:setWrap(Enums.texture_wrap.clamp, Enums.texture_wrap.clamp, Enums.texture_wrap.clamp)
 	else
 		image = love.graphics.newImage(data, default_setting)
-		image:setFilter("linear", "linear")
-		image:setWrap("clamp", "clamp")
+		image:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
+		image:setWrap(Enums.texture_wrap.clamp, Enums.texture_wrap.clamp)
 	end
 
 	self.tile_size = { tw, th }
@@ -126,20 +130,20 @@ function NGrading:new_multi(img, img2, cs)
 		end
 
 		volume_img = love.graphics.newVolumeImage(imgs, default_setting)
-		volume_img:setFilter("linear", "linear")
-		volume_img:setWrap("clamp", "clamp", "clamp")
+		volume_img:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
+		volume_img:setWrap(Enums.texture_wrap.clamp, Enums.texture_wrap.clamp, Enums.texture_wrap.clamp)
 
 		volume_img2 = love.graphics.newVolumeImage(imgs2, default_setting)
-		volume_img2:setFilter("linear", "linear")
-		volume_img2:setWrap("clamp", "clamp", "clamp")
+		volume_img2:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
+		volume_img2:setWrap(Enums.texture_wrap.clamp, Enums.texture_wrap.clamp, Enums.texture_wrap.clamp)
 	else
 		image = love.graphics.newImage(data, default_setting)
-		image:setFilter("linear", "linear")
-		image:setWrap("clamp", "clamp")
+		image:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
+		image:setWrap(Enums.texture_wrap.clamp, Enums.texture_wrap.clamp)
 
 		image2 = love.graphics.newImage(data2, default_setting)
-		image2:setFilter("linear", "linear")
-		image2:setWrap("clamp", "clamp")
+		image2:setFilter(Enums.texture_filter.linear, Enums.texture_filter.linear)
+		image2:setWrap(Enums.texture_wrap.clamp, Enums.texture_wrap.clamp)
 	end
 
 	self.is_multi = true

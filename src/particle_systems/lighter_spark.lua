@@ -54,7 +54,7 @@ local function generate_light_dot_texture(size)
 	end)
 
 	local image = lg.newImage(data)
-	image:setFilter("nearest", "nearest")
+	image:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 	return image
 end
 
@@ -66,7 +66,7 @@ function PSLighterSpark:new(image)
 	assert(image:type() == "Image", image)
 	self.image = image
 	self.system = nil
-	self.blend_mode = "alpha"
+	self.blend_mode = Enums.blend_mode.alpha
 	self.x = 0
 	self.y = 0
 	self.emit_count = 0
@@ -78,8 +78,8 @@ function PSLighterSpark:create_system()
 
 	ps:setEmissionRate(0)
 	ps:setEmitterLifetime(-1)
-	ps:setEmissionArea("none", 0, 0, 0, false)
-	ps:setInsertMode("top")
+	ps:setEmissionArea(Enums.particle_emission_shape.none, 0, 0, 0, false)
+	ps:setInsertMode(Enums.particle_insert_mode.top)
 	ps:setLinearAcceleration(0, 0, 0, 0)
 	ps:setLinearDamping(HP.linear_damping_min, HP.linear_damping_max)
 	ps:setOffset(TEXTURE_SIZE / 2, TEXTURE_SIZE / 2)
@@ -201,7 +201,7 @@ function LighterSparkPool:draw()
 	for _, burst in ipairs(self.pool) do
 		burst:draw()
 	end
-	lg.setBlendMode("alpha")
+	lg.setBlendMode(Enums.blend_mode.alpha)
 end
 
 return LighterSparkPool

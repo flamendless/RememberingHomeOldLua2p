@@ -36,14 +36,14 @@ local textures = {
 }
 
 ResourcesList[G.Splash] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "flamendless_logo", "res/images/splash/flamendless_logo.png" },
 		{ "sheet_wits",       "res/images/splash/sheet_wits.png" },
 		{ "tex_displacement", "res/textures/displacement.png" },
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "tex_hand",         "res/textures/sheet_hand.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "ui",         "res/fonts/Jamboree.ttf",   32,  "default" },
 		{ "firefly",    "res/fonts/Firefly.ttf",    172, "default" },
 		{ "uncle_type", "res/fonts/uncle_type.ttf", 32 },
@@ -51,7 +51,7 @@ ResourcesList[G.Splash] = {
 }
 
 ResourcesList[G.Menu] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "bg_door",     "res/images/menu/bg_door.png" },
 		{ "bg_hallway",  "res/images/menu/bg_hallway.png" },
 		{ "sheet_desk",  "res/images/menu/sheet_desk.png" },
@@ -64,7 +64,7 @@ ResourcesList[G.Menu] = {
 		{ "keyboard1",   "res/ui/keyboard1.png" },
 		{ "keyboard2",   "res/ui/keyboard2.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "menu",        "res/fonts/Jamboree.ttf",     24, "default" },
 		{ "about",       "res/fonts/DigitalDisco.ttf", 20 },
 		{ "about",       "res/fonts/DigitalDisco.ttf", 64 },
@@ -72,7 +72,7 @@ ResourcesList[G.Menu] = {
 }
 
 ResourcesList[G.Intro] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "intro",     "res/images/intro/bg.png" },
 		{ "intro_gen", "res/images/intro/bg_gen.png" },
 		{ "atlas_intro",       "res/images/atlases/intro.png" },
@@ -86,19 +86,19 @@ ResourcesList[G.Intro] = {
 		{ "sheet_title",       "res/images/intro/sheet_title.png" },
 		{ "tex_hand",          "res/textures/sheet_hand.png" },
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_afternoon_16", "res/lut/lut_afternoon_16.png" },
 		{ "lut_afternoon_64", "res/lut/lut_afternoon_64.png" },
 		{ "lut_dusk_16",      "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64",      "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		unpack(fnt_common),
 	},
 }
 
 ResourcesList[G.Outside] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "rain_drop",        "res/images/rain/rain_drop.png" },
 		{ "rain_drop2",       "res/images/rain/rain_drop2.png" },
 		{ "sheet_cloud",      "res/ui/sheet_cloud.png" },
@@ -115,7 +115,7 @@ ResourcesList[G.Outside] = {
 		{ "sign",             "res/textures/sign.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "bg_sky",      "res/images/outside/bg_sky.png" },
 		{ "bg_sky_gen",  "res/images/outside/bg_sky_gen.png" },
 		{ "bg_house",    "res/images/outside/bg_house.png" },
@@ -126,11 +126,11 @@ ResourcesList[G.Outside] = {
 		{ "splashes_low",        "res/images/outside/splashes_low.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -140,7 +140,7 @@ ResourcesList[G.Outside] = {
 }
 
 ResourcesList[G.Shed] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
 		{ "flashlight",       "res/images/inventory_notes/flashlight.png" },
@@ -151,17 +151,17 @@ ResourcesList[G.Shed] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "bg_shed",          "res/images/shed/bg_shed.png" },
 		{ "bg_shed_gen",      "res/images/shed/bg_shed_gen.png" },
 		{ "atlas_shed_items", "res/images/atlases/shed.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -171,7 +171,7 @@ ResourcesList[G.Shed] = {
 }
 
 ResourcesList[G.StorageRoom] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
 		{ "flashlight",       "res/images/inventory_notes/flashlight.png" },
@@ -182,17 +182,17 @@ ResourcesList[G.StorageRoom] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "storage_room",     "res/images/storage_room/storage_room.png" },
 		{ "storage_room_gen", "res/images/storage_room/storage_room_gen.png" },
 		{ "atlas_storage_room_items", "res/images/atlases/storage_room.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -202,7 +202,7 @@ ResourcesList[G.StorageRoom] = {
 }
 
 ResourcesList[G.UtilityRoom] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
 		{ "flashlight",       "res/images/inventory_notes/flashlight.png" },
@@ -213,18 +213,18 @@ ResourcesList[G.UtilityRoom] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "utility_room",     "res/images/utility_room/utility_room.png" },
 		{ "utility_room_gen", "res/images/utility_room/utility_room_gen.png" },
 		{ "atlas_utility_room_items", "res/images/atlases/utility_room.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
 
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -234,7 +234,7 @@ ResourcesList[G.UtilityRoom] = {
 }
 
 ResourcesList[G.Kitchen] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
 		{ "flashlight",       "res/images/inventory_notes/flashlight.png" },
@@ -245,17 +245,17 @@ ResourcesList[G.Kitchen] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "kitchen",     "res/images/kitchen/kitchen.png" },
 		{ "kitchen_gen", "res/images/kitchen/kitchen_gen.png" },
 		{ "atlas_kitchen_items", "res/images/atlases/kitchen.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -265,7 +265,7 @@ ResourcesList[G.Kitchen] = {
 }
 
 ResourcesList[G.LivingRoom] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
 		{ "flashlight",       "res/images/inventory_notes/flashlight.png" },
@@ -276,16 +276,16 @@ ResourcesList[G.LivingRoom] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "living_room",     "res/images/living_room/living_room.png" },
 		{ "living_room_gen", "res/images/living_room/living_room_gen.png" },
 		{ "atlas_living_room_items", "res/images/atlases/living_room.png" },
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -293,26 +293,32 @@ ResourcesList[G.LivingRoom] = {
 		unpack(fnt_common),
 	},
 }
-ResourcesList[G.LivingRoom].array_images = tablex.append(ResourcesList[G.LivingRoom].array_images, player)
-ResourcesList[G.LivingRoom].array_images = tablex.append(ResourcesList[G.LivingRoom].array_images, enemy)
+ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
+	ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images],
+	player
+)
+ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
+	ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images],
+	enemy
+)
 
 ResourcesList[G.Office1] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		unpack(textures),
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "office1",     "res/images/office1/office1.png" },
 		{ "office1_gen", "res/images/office1/office1_gen.png" },
 		{ "atlas_office1_items", "res/images/atlases/office1.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },
@@ -322,23 +328,23 @@ ResourcesList[G.Office1] = {
 }
 
 ResourcesList[G.Office2] = {
-	images = {
+	[Enums.resource_bucket.images] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		unpack(textures),
 		{ "vignette_part",    "res/textures/vignette_part.png" },
 	},
-	array_images = {
+	[Enums.resource_bucket.array_images] = {
 		{ "office2",     "res/images/office2/office2.png" },
 		{ "office2_gen", "res/images/office2/office2_gen.png" },
 		{ "atlas_office2_items", "res/images/atlases/office2.png" },
 		unpack(player),
 	},
-	image_data = {
+	[Enums.resource_bucket.image_data] = {
 		{ "lut_dusk_16", "res/lut/lut_dusk_16.png" },
 		{ "lut_dusk_64", "res/lut/lut_dusk_64.png" },
 	},
-	fonts = {
+	[Enums.resource_bucket.fonts] = {
 		{ "item_name",        "res/fonts/DigitalDisco.ttf", 20, "default" },
 		{ "item_desc",        "res/fonts/DigitalDisco.ttf", 16, "default" },
 		{ "note_list",        "res/fonts/DigitalDisco.ttf", 16, "default" },

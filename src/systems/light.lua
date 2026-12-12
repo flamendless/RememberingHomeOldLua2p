@@ -129,7 +129,7 @@ end
 
 function Light:draw_light_start()
 	love.graphics.setCanvas(self.light_map)
-	love.graphics.setBlendMode("add")
+	love.graphics.setBlendMode(Enums.blend_mode.add)
 	love.graphics.clear(self.ambient)
 end
 
@@ -178,15 +178,15 @@ function Light:draw_light()
 	end
 
 	love.graphics.setColor(_r, _g, _b, _a)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 end
 
 function Light:draw_light_end(x, y)
 	assert:type(x, T_NUM)
 	assert:type(y, T_NUM)
-	love.graphics.setBlendMode("multiply", "premultiplied")
+	love.graphics.setBlendMode(Enums.blend_mode.multiply, Enums.blend_alpha_mode.premultiplied)
 	love.graphics.draw(self.light_map, x, y, 0, self.scale, self.scale)
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 end
 
 function Light:cleanup()

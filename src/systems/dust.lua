@@ -410,7 +410,7 @@ if DEV then
 			else
 				love.graphics.setColor(1, 1, 1, 0.5)
 			end
-			love.graphics.rectangle("line", pos.x, pos.y, size.w, size.h)
+			love.graphics.rectangle(Enums.mode.line, pos.x, pos.y, size.w, size.h)
 		end
 		love.graphics.setColor(1, 1, 1, 1)
 	end

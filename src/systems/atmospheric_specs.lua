@@ -132,11 +132,16 @@ function AtmosphericSpecs:draw_atmospheric_specs()
 	for _, ps in ipairs(self.instances) do
 		ps:draw()
 	end
-	love.graphics.setBlendMode("alpha")
+	love.graphics.setBlendMode(Enums.blend_mode.alpha)
 end
 
 if DEV then
-	local BLEND_MODES = { "alpha", "add", "multiply", "lighten" }
+	local BLEND_MODES = {
+		Enums.blend_mode.alpha,
+		Enums.blend_mode.add,
+		Enums.blend_mode.multiply,
+		Enums.blend_mode.lighten,
+	}
 
 	local function format_range(range)
 	assert:type(range, T_TAB)
@@ -352,7 +357,7 @@ if DEV then
 		love.graphics.setColor(1, 1, 1, 1)
 		for _, ps in ipairs(self.instances) do
 			local x, y, w, h = ps:get_emission_rect()
-			love.graphics.rectangle("line", x, y, w, h)
+			love.graphics.rectangle(Enums.mode.line, x, y, w, h)
 		end
 		love.graphics.setColor(1, 1, 1, 1)
 	end

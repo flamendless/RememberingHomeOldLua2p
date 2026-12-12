@@ -321,6 +321,12 @@ function DevTools.update(dt)
 		end
 		dev_hang_leave("list win:fog")
 
+		dev_hang_enter("list win:editor_layout")
+		if Slab.CheckBox(EDITOR, "Game layout (Tab)", { Id = "devtools.panel.editor_layout" }) then
+			DevTools.toggle_editor_layout()
+		end
+		dev_hang_leave("list win:editor_layout")
+
 		dev_hang_enter("list win:panels")
 		for _, v in ipairs(list) do
 			if Slab.CheckBox(v.show, v.title, { Id = "devtools.panel." .. v.title }) then
@@ -1019,13 +1025,13 @@ function DevTools.slab_sprite(e)
 	if Slab.Button("Show Sprite") then
 		image_viewer.show = true
 		image_viewer.e = e
-		image_viewer.mode = "quad"
+		image_viewer.mode = Enums.dev_image_view.quad
 	end
 	Slab.SameLine()
 	if Slab.Button("Show Full") then
 		image_viewer.show = true
 		image_viewer.e = e
-		image_viewer.mode = "full"
+		image_viewer.mode = Enums.dev_image_view.full
 	end
 end
 
@@ -1131,7 +1137,7 @@ function DevTools.draw_image_viewer()
 		Slab.Text("Mode: " .. image_viewer.mode)
 		if e:has("sprite") then
 			local sprite = e:get("sprite")
-			if image_viewer.mode == "quad" and e:has("quad") then
+			if image_viewer.mode == Enums.dev_image_view.quad and e:has("quad") then
 				local quad = e:get("quad")
 				local subx, suby, subw, subh = quad.quad:getViewport()
 				Slab.Image(e:get("id").value,
@@ -1142,7 +1148,7 @@ function DevTools.draw_image_viewer()
 						W = subw * 2, H = subh * 2,
 					}
 				)
-			elseif image_viewer.mode == "full" then
+			elseif image_viewer.mode == Enums.dev_image_view.full then
 				Slab.Image(e:get("id").value, {
 					Image = sprite.image,
 					W = sprite.iw, H = sprite.ih,
@@ -1521,6 +1527,16 @@ function DevTools.draw_bg_asset_processor()
 	love.graphics.setLineWidth(1)
 end
 
+function DevTools.toggle_editor_layout()
+	if not DEV then
+		return
+	end
+	GameLayout.toggle_editor()
+	if GameStates.is_ready and GameStates.world then
+		GameStates.world:emit("editor_viewport_changed")
+	end
+end
+
 function DevTools.toggle_slab_minimize()
 	if DevTools.slab_minimize_backup then
 		local backup = DevTools.slab_minimize_backup
@@ -1659,6 +1675,8 @@ function DevTools.keypressed(key)
 	-- 	GameStates.world:emit("load_game")
 	elseif key == "space" then
 		DevTools.pause = not DevTools.pause
+	elseif key == "tab" then
+		DevTools.toggle_editor_layout()
 	elseif key == "t" then
 		GameStates.world:emit("survival_toggle")
 	elseif key == "s" then

@@ -51,7 +51,7 @@ function Camera:update(dt)
 end
 
 function Camera:editor_viewport_changed()
-	if not GameLayout.active() or not self.main_camera then
+	if not self.main_camera then
 		return
 	end
 	GameLayout.apply_camera(self.main_camera)
@@ -123,16 +123,16 @@ function Camera:draw_clip()
 		local camera_clip = e:get("camera_clip")
 		local diff = (ch - camera_clip.h * scale)/2
 		love.graphics.setColor(camera_clip.color)
-		love.graphics.rectangle("fill", cx, cy, cw, diff)
-		love.graphics.rectangle("fill", cx, ch - diff, cw, diff)
+		love.graphics.rectangle(Enums.mode.fill, cx, cy, cw, diff)
+		love.graphics.rectangle(Enums.mode.fill, cx, ch - diff, cw, diff)
 	end
 
 	if self.bars then
 		local bt = self.bar_top
 		local bb = self.bar_bot
 		love.graphics.setColor(0, 0, 0, 1)
-		love.graphics.rectangle("fill", bt.x, bt.y, bt.w, bt.h)
-		love.graphics.rectangle("fill", bb.x, bb.y, bb.w, bb.h)
+		love.graphics.rectangle(Enums.mode.fill, bt.x, bt.y, bt.w, bt.h)
+		love.graphics.rectangle(Enums.mode.fill, bb.x, bb.y, bb.w, bb.h)
 	end
 end
 
@@ -154,7 +154,7 @@ function Camera:tween_camera(dir)
 
 	Flux.remove_by_object(self)
 	self.flux = Flux.to(self, DUR_TRANSITION, { scale = self.target_scale })
-		:ease("circout")
+		:ease(Enums.ease.circout)
 		:onupdate(function()
 			self.main_camera:setScale(self.scale)
 		end)
@@ -198,16 +198,16 @@ function Camera:display_bars()
 	self.bars = true
 	self.bar_top = { x = l, y = t, w = w, h = 0 }
 	self.bar_bot = { x = l, y = t + h, w = w, h = 0 }
-	Flux.to(self.bar_top, DUR_TRANSITION, { h = h * CAM_BAR_RATIO }):ease("circout")
-	Flux.to(self.bar_bot, DUR_TRANSITION, { h = -h * CAM_BAR_RATIO }):ease("circout")
+	Flux.to(self.bar_top, DUR_TRANSITION, { h = h * CAM_BAR_RATIO }):ease(Enums.ease.circout)
+	Flux.to(self.bar_bot, DUR_TRANSITION, { h = -h * CAM_BAR_RATIO }):ease(Enums.ease.circout)
 	for _, e in ipairs(self.pool) do
 		e:give("bar_height", h * CAM_BAR_RATIO)
 	end
 end
 
 function Camera:hide_bars()
-	Flux.to(self.bar_top, DUR_TRANSITION, { h = 0 }):ease("circout")
-	Flux.to(self.bar_bot, DUR_TRANSITION, { h = 0 }):ease("circout"):oncomplete(function()
+	Flux.to(self.bar_top, DUR_TRANSITION, { h = 0 }):ease(Enums.ease.circout)
+	Flux.to(self.bar_bot, DUR_TRANSITION, { h = 0 }):ease(Enums.ease.circout):oncomplete(function()
 		self.bars = false
 		self.world:emit("ev_on_hide_bars_complete")
 	end)
@@ -427,31 +427,31 @@ if DEV then
 		love.graphics.setLineWidth(1 / scale)
 		if flags.world then
 			love.graphics.setColor(0, 0, 1, 0.7)
-			love.graphics.rectangle("line", wx, wy, ww, wh)
+			love.graphics.rectangle(Enums.mode.line, wx, wy, ww, wh)
 			if flags.center then
 				love.graphics.line(wx + ww/2, wy, wx + ww/2, wy + wh)
 				love.graphics.line(wx, wy + wh/2, wx + ww, wy + wh/2)
-				love.graphics.circle("line", wx + ww/2, wy + wh/2, 1)
+				love.graphics.circle(Enums.mode.line, wx + ww/2, wy + wh/2, 1)
 			end
 		end
 
 		if flags.window then
 			love.graphics.setColor(0, 1, 0, 0.7)
-			love.graphics.rectangle("line", sx, sy, sw, sh)
+			love.graphics.rectangle(Enums.mode.line, sx, sy, sw, sh)
 			if flags.center then
 				love.graphics.line(sw/2, sy, sw/2, sh)
 				love.graphics.line(sx, sh/2, sw, sh/2)
-				love.graphics.circle("line", sw/2, sh/2, 1)
+				love.graphics.circle(Enums.mode.line, sw/2, sh/2, 1)
 			end
 		end
 
 		if flags.visible then
 			love.graphics.setColor(1, 1, 0, 0.7)
-			love.graphics.rectangle("line", vx, vy, vw, vh)
+			love.graphics.rectangle(Enums.mode.line, vx, vy, vw, vh)
 			if flags.center then
 				love.graphics.line(vx + vw/2, vy, vx + vw/2, vy + vh)
 				love.graphics.line(vx, vy + vh/2, vx + vw, vy + vh/2)
-				love.graphics.circle("line", vx + vw/2, vy + vh/2, 1)
+				love.graphics.circle(Enums.mode.line, vx + vw/2, vy + vh/2, 1)
 			end
 		end
 	end

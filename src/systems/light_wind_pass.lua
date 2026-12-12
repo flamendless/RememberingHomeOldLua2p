@@ -60,11 +60,11 @@ function LightWindPass:collect_lights(dl, opts)
 		end
 	end
 
-	local direction = opts.direction or "left"
+	local direction = opts.direction or Enums.face_dir.left
 	table.sort(lights, function(a, b)
 		local ax = a:get("pos").x
 		local bx = b:get("pos").x
-		if direction == "right" then
+		if direction == Enums.face_dir.right then
 			return ax > bx
 		end
 		return ax < bx
@@ -224,9 +224,9 @@ function LightWindPass:affect_light(dl, e, opts, mode)
 	assert:type(opts, T_TAB)
 	self:snapshot_light(e)
 
-	if mode == "instant" then
+	if mode == Enums.light_wind_mode.instant then
 		self:apply_instant(dl, e, opts)
-	elseif mode == "dim" then
+	elseif mode == Enums.light_wind_mode.dim then
 		self:apply_dim(dl, e, opts)
 	else
 		self:apply_flicker(dl, e, opts)
@@ -274,7 +274,7 @@ function LightWindPass:wind_pass_lights(opts)
 	local token = self.pass_token
 	self.pass_restore = {}
 
-	local mode = opts.mode or "flicker"
+	local mode = opts.mode or Enums.light_wind_mode.flicker
 	local stagger = opts.stagger or 0.1
 	local hold = opts.hold or 0.4
 	local recover = opts.recover or 0.6
@@ -297,9 +297,9 @@ function LightWindPass:wind_pass_lights(opts)
 	end
 
 	local tail = (#lights - 1) * stagger
-	if mode == "dim" then
+	if mode == Enums.light_wind_mode.dim then
 		tail = tail + recover
-	elseif mode == "instant" then
+	elseif mode == Enums.light_wind_mode.instant then
 		tail = tail + hold
 	else
 		tail = tail + flicker_during

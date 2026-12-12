@@ -17,12 +17,12 @@ AtmosphericSpecs.defaults = {
 	spin_max = 0.3,
 	spin_variation = 0.2,
 	color = { 0.28, 0.25, 0.2, 1 },
-	blend_mode = "alpha",
+	blend_mode = Enums.blend_mode.alpha,
 }
 
 AtmosphericSpecs.outside = {
 	zone_y_start = 0.6,
-	emission_mode = "uniform",
+	emission_mode = Enums.particle_emission_shape.uniform,
 	emission_rate = 96,
 	size_min = 0.8,
 	size_max = 3,

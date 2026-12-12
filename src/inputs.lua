@@ -312,10 +312,10 @@ if TEST.mode then
 			local icon_y = y + (line_h - DEBUG_INPUT_ICON) * 0.5
 
 			if entry.stopped then
-				love.graphics.rectangle("fill", icon_x, icon_y, DEBUG_INPUT_ICON, DEBUG_INPUT_ICON)
+				love.graphics.rectangle(Enums.mode.fill, icon_x, icon_y, DEBUG_INPUT_ICON, DEBUG_INPUT_ICON)
 			else
 				local half = DEBUG_INPUT_ICON * 0.5
-				love.graphics.polygon("fill",
+				love.graphics.polygon(Enums.mode.fill,
 					icon_x + DEBUG_INPUT_ICON, icon_y + half,
 					icon_x, icon_y,
 					icon_x, icon_y + DEBUG_INPUT_ICON

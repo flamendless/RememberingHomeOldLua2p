@@ -93,7 +93,7 @@ function BoundingBox.render(e, camera)
 		culled = e:get("cullable").value
 	end
 	local is_not_drawn = e:has("nf_renderer") or e:has("hidden") or culled
-	local mode = is_not_drawn and "fill" or "line"
+	local mode = is_not_drawn and Enums.mode.fill or Enums.mode.line
 
 	if
 		(quad and not shows.quad)

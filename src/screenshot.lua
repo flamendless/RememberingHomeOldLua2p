@@ -65,7 +65,7 @@ local function finish_capture(image_data, opts)
 	local prev_r, prev_g, prev_b, prev_a = love.graphics.getColor()
 
 	local upscale = love.graphics.newCanvas(target_w, target_h)
-	upscale:setFilter("nearest", "nearest")
+	upscale:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
 
 	love.graphics.setCanvas(upscale)
 	love.graphics.clear(0, 0, 0, 1)

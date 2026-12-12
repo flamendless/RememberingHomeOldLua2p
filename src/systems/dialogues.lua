@@ -148,7 +148,7 @@ function DialoguesSystem:draw_dialogue_smear()
 	self.dialogue_bg:draw(x, y, w, h)
 	if DEV and self.debug_show_smear_rect then
 		love.graphics.setColor(0, 1, 0, 0.85)
-		love.graphics.rectangle("line", x, y, w, h)
+		love.graphics.rectangle(Enums.mode.line, x, y, w, h)
 		love.graphics.setColor(1, 1, 1, 1)
 	end
 end
@@ -413,7 +413,7 @@ function DialoguesSystem:custom_textbox_ui_draw(component)
 
 	for _, line in ipairs(wrapped_text) do
 		-- love.graphics.print(line, component.x + component.padding, text_y)
-		love.graphics.printf(line, component.x + component.padding, text_y, component.width, "center")
+		love.graphics.printf(line, component.x + component.padding, text_y, component.width, Enums.align_mode.center)
 		text_y = text_y + fh
 	end
 
@@ -436,7 +436,7 @@ function DialoguesSystem:custom_choicelist_ui_draw(component)
 	if component.prompt then
 		love.graphics.setColor(component.text_color)
 		love.graphics.setFont(component.font)
-		love.graphics.printf(component.prompt, component.x, draw_y, component.width, "center")
+		love.graphics.printf(component.prompt, component.x, draw_y, component.width, Enums.align_mode.center)
 		draw_y = draw_y + fh + component.spacing
 	end
 
@@ -477,9 +477,9 @@ function DialoguesSystem:custom_choicelist_ui_draw(component)
 
 		local limit = component.width/2
 		if i == 1 then
-			love.graphics.printf(choice_text, component.x, draw_y, limit, "center")
+			love.graphics.printf(choice_text, component.x, draw_y, limit, Enums.align_mode.center)
 		elseif i == 2 then
-			love.graphics.printf(choice_text, centerx, draw_y, limit, "center")
+			love.graphics.printf(choice_text, centerx, draw_y, limit, Enums.align_mode.center)
 		end
 	end
 end

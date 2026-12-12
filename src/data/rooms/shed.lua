@@ -2,7 +2,7 @@ return {
 	scene = "shed",
 	kind = "@enums.room_kind.interior",
 
-	bg = { key = "bg_shed", container = "array_images" },
+	bg = { key = "bg_shed", container = Enums.resource_bucket.array_images },
 
 	navigation = {
 		default_spawn = { 197, 48 },
@@ -97,7 +97,7 @@ return {
 		ambiance_key = "ambiance_shed",
 		visibility = "@visibility.shed",
 		post_process = {
-			"@shaders.ngrading:lut_dusk",
+			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,
 			"@shaders.film_grain",
 			"@shaders.blur",
 			"@shaders.glitch",

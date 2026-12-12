@@ -64,7 +64,7 @@ end
 function Fade.draw()
 	local w, h = GameLayout.get_game_size()
 	love.graphics.setColor(Fade.getColor())
-	love.graphics.rectangle("fill", 0, 0, w, h)
+	love.graphics.rectangle(Enums.mode.fill, 0, 0, w, h)
 end
 
 function Fade.set_color(color)
