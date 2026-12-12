@@ -140,7 +140,7 @@ function copy_res()
 	echo "copying resources..."
 	rsync -a "$dir_res" "$dir_output" "${exclude_res[@]}" && echo "copied resources to ${dir_output}"
 	rsync -a "$dir_res" "$dir_source" "${exclude_res[@]}" && echo "copied resources to ${dir_source}"
-	rsync -a "slab.style" "$dir_output" && echo "copied slab.style"
+	rsync -a "$dir_source/slab.style" "$dir_output" && echo "copied slab.style"
 	find "$dir_output/res" "$dir_source/res" \( -name '*.ase' -o -name '*.aseprite' \) -type f -delete 2>/dev/null
 }
 
@@ -184,7 +184,6 @@ function rebuild()
 {
 	clean
 	init
-	cp slab.style $dir_output
 }
 
 function run2p()

@@ -27,6 +27,7 @@ function BehaviorTree:debug_update()
 	self.debug_show = Slab.BeginWindow("bt", {
 		Title = "BehaviorTree",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	for _, e in ipairs(self.pool) do
 		local id = e:get("id")

@@ -190,7 +190,9 @@ function Splash:state_draw()
 	self.world:emit("draw_ui")
 	love.graphics.setCanvas()
 	self.world:emit("apply_post_process", self.canvas)
+	GameLayout.begin_screen_ui()
 	Fade.draw()
+	GameLayout.end_screen_ui()
 end
 
 function Splash:cleanup()

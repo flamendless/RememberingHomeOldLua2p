@@ -269,6 +269,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("flame", {
 			Title = "Flame",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		for _, e in ipairs(self.pool) do

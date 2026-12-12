@@ -233,11 +233,33 @@ local cols = 2
 
 function DevTools.init()
 	Slab.Initialize({ "NoDocks" })
+	if GameLayout.active() then
+		DevTools.show = true
+		DevTools.slab_warmup = 2
+	end
+	Slab.EnableStats(DevTools.show)
 	DevTools.init_input()
 end
 
 function DevTools.blocks_input()
 	return room_map.show or bg_asset_processor.show
+end
+
+local function slab_window(id, opts)
+	opts = opts or {}
+	opts.X, opts.Y = GameLayout.ui_pos(opts.X or 50, opts.Y or 50)
+	opts.ConstrainPosition = GameLayout.active()
+	return Slab.BeginWindow(id, opts)
+end
+
+function DevTools.pre_update(dt)
+	assert:type(dt, T_NUM)
+	DevTools._slab_updated = false
+	if not DevTools.show or room_map.show then
+		return
+	end
+	Slab.Update(dt)
+	DevTools._slab_updated = true
 end
 
 function DevTools.update(dt)
@@ -252,7 +274,9 @@ function DevTools.update(dt)
 		if BgAssetProcessor.dirty then
 			BgAssetProcessor.render()
 		end
-		Slab.Update(dt)
+		if not DevTools._slab_updated then
+			Slab.Update(dt)
+		end
 		DevTools.draw_bg_asset_processor_panel()
 		return
 	end
@@ -267,14 +291,16 @@ function DevTools.update(dt)
 		return
 	end
 
-	dev_hang_enter("slab")
-	Slab.Update(dt)
-	dev_hang_leave("slab")
+	if not DevTools._slab_updated then
+		dev_hang_enter("slab")
+		Slab.Update(dt)
+		dev_hang_leave("slab")
+	end
 
 	if not DevTools.slab_main_list_hidden then
 		dev_hang_enter("list win")
 		dev_hang_enter("list win:begin")
-		Slab.BeginWindow("list", { Title = "DevTools" })
+		slab_window("list", { Title = "DevTools" })
 		dev_hang_leave("list win:begin")
 
 		if DevTools.pp_effects then
@@ -434,7 +460,9 @@ function DevTools.draw()
 	end
 
 	love.graphics.setFont(font)
+	local cam_window
 	if DevTools.camera then
+		cam_window = { DevTools.camera:getWindow() }
 		GameLayout.apply_camera_screen(DevTools.camera)
 		DevTools.camera:attach()
 	end
@@ -479,6 +507,9 @@ function DevTools.draw()
 
 	if DevTools.camera then
 		DevTools.camera:detach()
+		if cam_window then
+			DevTools.camera:setWindow(unpack(cam_window))
+		end
 	end
 
 	if bg_asset_processor.show then
@@ -520,7 +551,7 @@ function DevTools.draw_stats()
 	local slab_disabled = DevTools.slab_warmup > 0
 
 	dev_hang_enter("stats:begin")
-	stats.show = Slab.BeginWindow("devtools.stats", {
+	stats.show = slab_window("devtools.stats", {
 		Title = stats.title,
 		IsOpen = stats.show,
 	})
@@ -616,7 +647,7 @@ function DevTools.draw_mouse()
 	if not mouse.show then
 		return
 	end
-	mouse.show = Slab.BeginWindow("mouse", {
+	mouse.show = slab_window("mouse", {
 		Title = mouse.title,
 		IsOpen = mouse.show,
 	})
@@ -655,7 +686,7 @@ function DevTools.draw_inputs()
 	if not input.show then
 		return
 	end
-	input.show = Slab.BeginWindow("input", {
+	input.show = slab_window("input", {
 		Title = input.title,
 		IsOpen = input.show,
 	})
@@ -736,7 +767,7 @@ function DevTools.draw_entities_list()
 	if not entity_list.show then
 		return
 	end
-	entity_list.show = Slab.BeginWindow("ent_list", {
+	entity_list.show = slab_window("ent_list", {
 		Title = entity_list.title,
 		IsOpen = entity_list.show,
 	})
@@ -795,7 +826,7 @@ function DevTools.draw_system_list()
 	if not system_list.show then
 		return
 	end
-	system_list.show = Slab.BeginWindow("systems", {
+	system_list.show = slab_window("systems", {
 		Title = system_list.title,
 		IsOpen = system_list.show,
 	})
@@ -823,7 +854,7 @@ function DevTools.draw_component_list()
 	if not component_list.show then
 		return
 	end
-	component_list.show = Slab.BeginWindow("components", {
+	component_list.show = slab_window("components", {
 		Title = component_list.title,
 		IsOpen = component_list.show,
 	})
@@ -867,7 +898,7 @@ function DevTools.draw_debug_list()
 	if not debug_list.show then
 		return
 	end
-	debug_list.show = Slab.BeginWindow("debug", {
+	debug_list.show = slab_window("debug", {
 		Title = debug_list.title,
 		IsOpen = debug_list.show,
 	})
@@ -1070,7 +1101,7 @@ end
 
 function DevTools.draw_fade()
 	if not fade.show then return end
-	fade.show = Slab.BeginWindow("Fade", {
+	fade.show = slab_window("Fade", {
 		Title = fade.title,
 		IsOpen = fade.show,
 	})
@@ -1085,7 +1116,7 @@ end
 
 function DevTools.draw_image_viewer()
 	if not image_viewer.show then return end
-	image_viewer.show = Slab.BeginWindow("Image Viewer", {
+	image_viewer.show = slab_window("Image Viewer", {
 		Title = image_viewer.title,
 		IsOpen = image_viewer.show,
 	})
@@ -1127,7 +1158,7 @@ function DevTools.draw_designer()
 		return
 	end
 
-	designer.show = Slab.BeginWindow("designer", {
+	designer.show = slab_window("designer", {
 		Title = designer.title,
 		IsOpen = designer.show,
 	})
@@ -1184,7 +1215,7 @@ function DevTools.draw_rect_selector()
 		return
 	end
 
-	rect_selector.show = Slab.BeginWindow("rect_selector", {
+	rect_selector.show = slab_window("rect_selector", {
 		Title = rect_selector.title,
 		IsOpen = rect_selector.show,
 	})
@@ -1313,7 +1344,7 @@ function DevTools.draw_bg_asset_processor_panel()
 	local _, wh = love.graphics.getDimensions()
 	local panel_w = bg_asset_processor.panel_width
 
-	bg_asset_processor.show = Slab.BeginWindow("bg_asset_processor", {
+	bg_asset_processor.show = slab_window("bg_asset_processor", {
 		Title = bg_asset_processor.title,
 		IsOpen = bg_asset_processor.show,
 		X = 8,

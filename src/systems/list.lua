@@ -283,6 +283,7 @@ function List:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("list_sys", {
 		Title = "List",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 
 	if Slab.BeginComboBox("cb_groups", { Selected = selected or self.focused }) then

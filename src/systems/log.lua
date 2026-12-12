@@ -59,6 +59,7 @@ function LogsSystem:debug_update(dt)
 		Title = self.debug_title,
 		IsOpen = self.debug_show,
 		AutoSizeWindowH = false,
+		ConstrainPosition = GameLayout.active(),
 	})
 	for _, v in ipairs(self.tabs) do
 		if Slab.Button(v) then

@@ -104,6 +104,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("trigger", {
 			Title = "Trigger",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.CheckBox(debug_draw_overlay, "Draw overlays", { Id = "trigger.draw_overlay" }) then

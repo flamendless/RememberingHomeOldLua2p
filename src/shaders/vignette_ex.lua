@@ -49,6 +49,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("vignette", {
 			Title = self:type(),
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		Slab.Text("Time")

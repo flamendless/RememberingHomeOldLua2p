@@ -126,6 +126,7 @@ function Parallax:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("parallax", {
 		Title = "Parallax",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	if Slab.CheckBox(is_running, "run", { Id = "parallax.run" }) then
 		is_running = not is_running

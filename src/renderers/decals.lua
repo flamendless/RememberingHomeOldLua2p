@@ -184,6 +184,7 @@ if DEV then
 		Decals.debug_show = Slab.BeginWindow("renderer_decals", {
 			Title = "Decals",
 			IsOpen = Decals.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.CheckBox(debug_outline, "Outline") then debug_outline = not debug_outline end

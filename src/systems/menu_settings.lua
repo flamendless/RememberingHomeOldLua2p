@@ -79,17 +79,23 @@ local function slab_title(title, text)
 end
 
 function MenuSettings:draw_settings()
+	if DEV and DevTools.show then
+		return
+	end
 	Slab.Draw()
 end
 
 function MenuSettings:update_settings(dt)
 	assert:type(dt, T_NUM)
-	local ww, wh = love.graphics.getDimensions()
-	local x, y = 64, 64
-	local width = ww - (x * 2)
-	local height = wh - (y * 2)
+	local gx, gy, gw, gh = GameLayout.get_rect()
+	local pad = 64
+	local x, y = gx + pad, gy + pad
+	local width = gw - (pad * 2)
+	local height = gh - (pad * 2)
 
-	Slab.Update(dt)
+	if not (DEV and DevTools.show) then
+		Slab.Update(dt)
+	end
 	Slab.BeginWindow("Settings", {
 		X = x,
 		Y = y,
@@ -99,6 +105,7 @@ function MenuSettings:update_settings(dt)
 		AllowResize = false,
 		AutoSizeWindow = false,
 		IsOpen = true,
+		ConstrainPosition = GameLayout.active(),
 	})
 
 	slab_title("GeneralSettingsTitle", "GENERAL SETTINGS")

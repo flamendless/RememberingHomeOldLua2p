@@ -194,6 +194,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("billboard_glow", {
 			Title = "BillboardGlow",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.CheckBox(flags.group, "group", { Id = "billboard_glow.group" }) then

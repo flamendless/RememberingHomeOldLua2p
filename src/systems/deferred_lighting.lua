@@ -725,6 +725,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("deferred_lighting", {
 			Title = "DeferredLighting",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		local ac = self.ambiance

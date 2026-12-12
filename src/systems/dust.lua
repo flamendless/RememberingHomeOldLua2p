@@ -340,6 +340,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("dust", {
 			Title = "Dust",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.CheckBox(self.debug_show_bbox, "draw bounding box", { Id = "dust.bbox" }) then

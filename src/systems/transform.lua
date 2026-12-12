@@ -261,6 +261,7 @@ function Transform:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("transform", {
 		Title = "Transform",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	for _, e in ipairs(self.pool_pos) do
 		local id = e:get("id").value

@@ -111,8 +111,8 @@ function love.load()
 		-- GameStates.switch(Enums.game_state.Splash)
 		-- GameStates.switch(Enums.game_state.Menu)
 		-- GameStates.switch(Enums.game_state.Intro)
-		GameStates.switch(Enums.game_state.Outside)
-		-- GameStates.switch(Enums.game_state.Shed)
+		-- GameStates.switch(Enums.game_state.Outside)
+		GameStates.switch(Enums.game_state.Shed)
 		-- GameStates.switch(Enums.game_state.StorageRoom)
 		-- GameStates.switch(Enums.game_state.UtilityRoom)
 		-- GameStates.switch(Enums.game_state.Kitchen)
@@ -159,6 +159,10 @@ function love.update(dt)
 		hang_watch("flux ok")
 
 		dt = dt - step
+	end
+
+	if DEV then
+		DevTools.pre_update(frame_dt)
 	end
 
 	hang_watch("gamestates")

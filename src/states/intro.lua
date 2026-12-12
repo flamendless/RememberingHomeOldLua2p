@@ -19,8 +19,7 @@ function Intro:state_setup()
 
 	self.canvas = Canvas.create_game_framebuffer()
 	self.scale = GameLayout.fit_scale(w, h)
-	self.camera = Gamera.new(0, 0, w, h)
-	GameLayout.apply_camera(self.camera)
+	self.camera = GameLayout.make_camera(0, 0, w, h)
 	Concord.entity(self.world):assemble(Assemblages.Common.camera, self.camera, self.scale, w, h)
 	Concord.entity(self.world):assemble(Assemblages.Common.bg, self.id)
 
@@ -259,8 +258,10 @@ function Intro:state_draw()
 	self.world:emit("begin_deferred_lighting", self.camera, self.canvas)
 	self.world:emit("end_deferred_lighting")
 	self.world:emit("apply_post_process", self.canvas)
+	GameLayout.begin_screen_ui()
 	self.world:emit("draw_ui")
 	Fade.draw()
+	GameLayout.end_screen_ui()
 end
 
 function Intro:ev_draw_ex()

@@ -103,6 +103,7 @@ function Fireflies:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("Fireflies", {
 		Title = "Fireflies",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 
 	if Slab.CheckBox(self.debug_fireflies, "Show", { Id = "fireflies.show" }) then

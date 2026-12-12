@@ -82,6 +82,7 @@ function EnemyController:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("enemy_controller", {
 		Title = "EnemyController",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	if Slab.CheckBox(cb_line_of_sight, "Line of Sight", { Id = "enemy_controller.los" }) then
 		cb_line_of_sight = not cb_line_of_sight

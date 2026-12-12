@@ -20,6 +20,7 @@ function BoundingBox.debug_update(dt)
 	BoundingBox.debug_show = Slab.BeginWindow("bb", {
 		Title = BoundingBox.id,
 		IsOpen = BoundingBox.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 
 	if Slab.CheckBox(mouse_mode, "mouse_mode") then

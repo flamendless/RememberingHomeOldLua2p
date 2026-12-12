@@ -53,6 +53,7 @@ function Culling:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("culling", {
 		Title = "Culling",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	for _, e in ipairs(self.pool_sprite) do
 		local id = e:get("id").value

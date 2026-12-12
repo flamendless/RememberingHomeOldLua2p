@@ -70,6 +70,7 @@ if DEV then
 			flags.right_clicked = Slab.BeginWindow("id_components", {
 				Title = "Components",
 				IsOpen = flags.right_clicked,
+				ConstrainPosition = GameLayout.active(),
 			})
 			for _, c in pairs(e_right_clicked) do
 				if type(c) == T_TAB and c.__isComponent then

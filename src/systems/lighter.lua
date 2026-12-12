@@ -476,6 +476,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("lighter", {
 			Title = "Lighter",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		local health

@@ -234,6 +234,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("event_scheduler", {
 			Title = "Event Scheduler",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		Slab.Text("Scene: " .. tostring(self.scene_id))

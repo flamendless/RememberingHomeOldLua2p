@@ -94,6 +94,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("glitch_shader", {
 			Title = self:type(),
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		self:debug_slider("u_dis_amount", 0, 0.1)
 		self:debug_slider("u_dis_size", 0.1, 2.0)

@@ -183,9 +183,8 @@ function Menu:init(world)
 end
 
 function Menu:state_setup()
-	local ww, wh = love.graphics.getDimensions()
-	self.camera = Gamera.new(0, 0, ww * 2, wh * 2)
-	self.camera:setWindow(0, 0, ww, wh)
+	local gw, gh = GameLayout.get_game_size()
+	self.camera = GameLayout.make_camera(0, 0, gw * 2, gh * 2)
 	self.canvases = {}
 	Canvas.init_canvases(self.canvases)
 	self.mb = Shaders.motion_blur(self.canvases.main)
@@ -235,25 +234,31 @@ end
 function Menu:state_draw()
 	if self.current_state ~= Enums.menu_state.exit then
 		self.canvases.main:attach()
+		GameLayout.apply_camera(self.camera)
 		self.camera:attach()
 		self.world:emit("draw")
-		if self.current_state == Enums.menu_state.settings and not self.mb.flag_process then
-			local l, t, _, _ = self.camera:getVisible()
-			love.graphics.push()
-			love.graphics.translate(l, t)
-			self.world:emit("draw_settings")
-			love.graphics.pop()
-		end
 		Fade.draw()
 		self.camera:detach()
 		self.canvases.main:detach()
 		self.mb:post_process_draw()
-		self.canvases.main:render()
+		if not self.mb.flag_process then
+			GameLayout.present_canvas(self.canvases.main)
+		end
+		if self.current_state == Enums.menu_state.settings and not self.mb.flag_process then
+			self.world:emit("draw_settings")
+		end
 	end
 end
 
+function Menu:editor_viewport_changed()
+	if not GameLayout.active() or not self.camera then
+		return
+	end
+	GameLayout.apply_camera(self.camera)
+end
+
 function Menu:setup_menu()
-	local ww, wh = love.graphics.getDimensions()
+	local gw, gh = GameLayout.get_game_size()
 	local bg_door = Resources.data.images.bg_door
 	local bg_hallway = Resources.data.images.bg_hallway
 	-- local sheet_title = Resources.data.images.sheet_title
@@ -264,19 +269,19 @@ function Menu:setup_menu()
 	-- local title_w, title_h = sheet_title:getDimensions()
 	-- local subt_w, subt_h = subtitle:getDimensions()
 
-	local scale = math.min(ww / bg_door_w, wh / bg_door_h)
-	local scale_hallway = math.min(ww / bg_hw_w, wh / bg_hw_h)
+	local scale = math.min(gw / bg_door_w, gh / bg_door_h)
+	local scale_hallway = math.min(gw / bg_hw_w, gh / bg_hw_h)
 	-- local scale_title = math.min((bg_door_w * scale) / title_w, (bg_door_h * scale) / title_h)
 	-- local scale_subt = math.min((title_w * scale_title) / subt_w, (title_h * scale) / subt_h)
 	-- scale_subt = scale_subt * 0.75
 
-	Concord.entity(self.world):assemble(Assemblages.Menu.bg_door, ww * 1.5, wh/2, scale, bg_door_w/2, bg_door_h/2)
+	Concord.entity(self.world):assemble(Assemblages.Menu.bg_door, gw * 1.5, gh/2, scale, bg_door_w/2, bg_door_h/2)
 
 	Concord.entity(self.world)
-		:assemble(Assemblages.Menu.bg_hallway, ww/2, wh * 1.5, scale_hallway, bg_hw_w/2, bg_hw_h/2)
+		:assemble(Assemblages.Menu.bg_hallway, gw/2, gh * 1.5, scale_hallway, bg_hw_w/2, bg_hw_h/2)
 
-	self.e_desk = Concord.entity(self.world):assemble(Assemblages.Menu.desk, ww, wh)
-	self.e_title = Concord.entity(self.world):assemble(Assemblages.Menu.sheet_title, ww, wh)
+	self.e_desk = Concord.entity(self.world):assemble(Assemblages.Menu.desk, gw, gh)
+	self.e_title = Concord.entity(self.world):assemble(Assemblages.Menu.sheet_title, gw, gh)
 	-- self.subtitle = Concord.entity(self.world)
 	-- 	:assemble(Assemblages.Menu.subtitle, ww * 0.25, wh * 1.5, self.title, scale_subt, subt_w/2, subt_h/2)
 
@@ -488,7 +493,7 @@ function Menu:hide_sub_menu(duration)
 end
 
 function Menu:on_newgame()
-	local ww, wh = love.graphics.getDimensions()
+	local gw, gh = GameLayout.get_game_size()
 	local dur = 2
 	local timer = 1.25
 	-- TODO turn off BGM
@@ -503,7 +508,7 @@ function Menu:on_newgame()
 		e:give("target_color", Palette.get("white", 0), dur)
 	end
 
-	local e_desk_fast = Concord.entity(self.world):assemble(Assemblages.Menu.desk_fast, ww, wh)
+	local e_desk_fast = Concord.entity(self.world):assemble(Assemblages.Menu.desk_fast, gw, gh)
 
 	GameStates.after(timer, function()
 		local cx, cy = self.camera:getPosition()

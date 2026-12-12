@@ -34,7 +34,7 @@ function MotionBlur:post_process_draw()
 		return
 	end
 	love.graphics.setShader(self.shader_code)
-	self.canvas:render()
+	GameLayout.present_canvas(self.canvas)
 	love.graphics.setShader()
 end
 

@@ -93,6 +93,7 @@ function PostProcessing:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("pp", {
 		Title = "PostProcessing",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 
 	for i, effect in ipairs(self.effects) do

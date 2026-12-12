@@ -209,6 +209,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("Ants", {
 			Title = "Ants",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		data.n, _, _ = UIWrapper.edit_range("n", data.n, 1, 256, true)
 		data.dur, _, _ = UIWrapper.edit_range("dur", data.dur, 0, 128)

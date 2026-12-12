@@ -145,7 +145,11 @@ if DEV then
 		if not self.debug_show then
 			return
 		end
-		self.debug_show = Slab.BeginWindow("Path", { Title = "Path", IsOpen = self.debug_show })
+		self.debug_show = Slab.BeginWindow("Path", {
+			Title = "Path",
+			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
+		})
 
 		if Slab.CheckBox(flags.path, "Path", { Id = "path.path" }) then
 			flags.path = not flags.path

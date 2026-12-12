@@ -55,6 +55,15 @@ function Camera:editor_viewport_changed()
 		return
 	end
 	GameLayout.apply_camera(self.main_camera)
+	if self.bars and self.bar_top then
+		local l, t, w, h = self.main_camera:getWindow()
+		self.bar_top.x = l
+		self.bar_top.y = t
+		self.bar_top.w = w
+		self.bar_bot.x = l
+		self.bar_bot.y = t + h
+		self.bar_bot.w = w
+	end
 end
 
 function Camera:set_camera_transform(camera, t)
@@ -188,7 +197,7 @@ function Camera:display_bars()
 	local l, t, w, h = self.main_camera:getWindow()
 	self.bars = true
 	self.bar_top = { x = l, y = t, w = w, h = 0 }
-	self.bar_bot = { x = l, y = h, w = w, h = 0 }
+	self.bar_bot = { x = l, y = t + h, w = w, h = 0 }
 	Flux.to(self.bar_top, DUR_TRANSITION, { h = h * CAM_BAR_RATIO }):ease("circout")
 	Flux.to(self.bar_bot, DUR_TRANSITION, { h = -h * CAM_BAR_RATIO }):ease("circout")
 	for _, e in ipairs(self.pool) do
@@ -269,6 +278,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("camera", {
 			Title = "Camera",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		local camera = self.main_camera
 		if camera then

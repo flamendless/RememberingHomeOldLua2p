@@ -204,6 +204,7 @@ function Light:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("light", {
 		Title = "Light",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	local t = { self.ambient[1], self.ambient[2], self.ambient[3], 1 }
 	local ret = Slab.ColorPicker({ Color = t })

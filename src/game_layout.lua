@@ -29,7 +29,20 @@ function GameLayout.init()
 end
 
 function GameLayout.get_rect()
+	if not GameLayout.active() then
+		local ww, wh = love.graphics.getDimensions()
+		return 0, 0, ww, wh
+	end
 	return GameLayout.x, GameLayout.y, GameLayout.w, GameLayout.h
+end
+
+function GameLayout.ui_pos(x, y)
+	x = x or 0
+	y = y or 0
+	if GameLayout.active() then
+		return GameLayout.x + x, GameLayout.y + y
+	end
+	return x, y
 end
 
 function GameLayout.get_game_size()
@@ -54,6 +67,18 @@ function GameLayout.apply_camera(camera)
 		local ww, wh = love.graphics.getDimensions()
 		camera:setWindow(0, 0, ww, wh)
 	end
+end
+
+function GameLayout.make_camera(l, t, w, h)
+	assert:type(l, T_NUM)
+	assert:type(t, T_NUM)
+	assert:type(w, T_NUM)
+	assert:type(h, T_NUM)
+	local cam = Gamera.new(l, t, w, h)
+	GameLayout.apply_camera(cam)
+	local gw, gh = GameLayout.get_game_size()
+	cam:setPosition(l + gw * 0.5, t + gh * 0.5)
+	return cam
 end
 
 function GameLayout.apply_camera_screen(camera)
@@ -98,6 +123,22 @@ function GameLayout.present_canvas(canvas)
 	love.graphics.setBlendMode("alpha", "premultiplied")
 	love.graphics.draw(canvas.canvas, x, y, 0, 1, 1)
 	love.graphics.setBlendMode("alpha")
+end
+
+function GameLayout.begin_screen_ui()
+	if not GameLayout.active() then
+		return
+	end
+	local x, y = GameLayout.get_rect()
+	love.graphics.push()
+	love.graphics.translate(x, y)
+end
+
+function GameLayout.end_screen_ui()
+	if not GameLayout.active() then
+		return
+	end
+	love.graphics.pop()
 end
 
 return GameLayout

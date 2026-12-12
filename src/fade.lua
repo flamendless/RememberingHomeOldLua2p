@@ -62,7 +62,7 @@ function Fade.set_alpha(a)
 end
 
 function Fade.draw()
-	local w, h = love.graphics.getDimensions()
+	local w, h = GameLayout.get_game_size()
 	love.graphics.setColor(Fade.getColor())
 	love.graphics.rectangle("fill", 0, 0, w, h)
 end

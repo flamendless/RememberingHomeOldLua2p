@@ -58,6 +58,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("timeline", {
 			Title = "Timeline",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		Slab.Text("State: " .. self.state)

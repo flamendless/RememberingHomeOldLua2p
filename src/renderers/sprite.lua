@@ -157,6 +157,7 @@ if DEV then
 		Sprite.debug_show = Slab.BeginWindow("renderer_sprite", {
 			Title = "Sprite",
 			IsOpen = Sprite.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		Slab.Text("Atlas Batching (highest : total)")

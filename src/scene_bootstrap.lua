@@ -78,8 +78,10 @@ function SceneBootstrap.interior_state_draw(state_sys, billboard_glow)
 	end
 	state_sys.world:emit("end_deferred_lighting")
 	state_sys.world:emit("apply_post_process", state_sys.canvas)
+	GameLayout.begin_screen_ui()
 	state_sys.world:emit("draw_ui")
 	Fade.draw()
+	GameLayout.end_screen_ui()
 end
 
 function SceneBootstrap.interior_draw_ex(state_sys)
@@ -120,8 +122,7 @@ function SceneBootstrap.setup_interior_camera(state_sys, state_id)
 
 	state_sys.canvas = Canvas.create_game_framebuffer()
 	state_sys.scale = GameLayout.fit_scale(rw / mult, h)
-	state_sys.camera = Gamera.new(0, 0, rw, h)
-	GameLayout.apply_camera(state_sys.camera)
+	state_sys.camera = GameLayout.make_camera(0, 0, rw, h)
 	state_sys.id = doc.scene
 
 	local world = state_sys.world
@@ -160,12 +161,10 @@ function SceneBootstrap.define_interior_state(sys_class, state_id, hooks)
 	assert:type_or_nil(hooks, T_TAB)
 	hooks = hooks or {}
 
-	if not sys_class.init then
-		function sys_class:init(world)
-			assert:world(world)
-			self.world = world
-			self._state_id = state_id
-		end
+	function sys_class:init(world)
+		assert:world(world)
+		self.world = world
+		self._state_id = state_id
 	end
 
 	if not sys_class.state_setup then

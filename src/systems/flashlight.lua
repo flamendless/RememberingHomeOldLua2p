@@ -186,6 +186,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("fl", {
 			Title = "Flashlight",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		if Slab.CheckBox(flags.pos, "draw", { Id = "flashlight.draw" }) then
 			flags.pos = not flags.pos

@@ -91,6 +91,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("wind", {
 			Title = "Wind",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		self.debug_wind_strength, _, _ = UIWrapper.edit_range(

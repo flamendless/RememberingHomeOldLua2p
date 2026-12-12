@@ -664,6 +664,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("player", {
 			Title = "PlayerController",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if self.player == nil then

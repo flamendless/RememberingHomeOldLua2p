@@ -209,6 +209,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("atmospheric_specs", {
 			Title = "Atmospheric Specs",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if not self.debug_config then

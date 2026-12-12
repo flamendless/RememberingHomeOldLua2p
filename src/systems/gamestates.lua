@@ -50,6 +50,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("gs", {
 			Title = "GameStatesSystem",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		if Slab.BeginComboBox("cb_gs", { Selected = self.world.current_id }) then
 			for _, v in ipairs(states) do

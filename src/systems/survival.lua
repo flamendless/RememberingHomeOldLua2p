@@ -118,6 +118,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("survival", {
 			Title = "Survival",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		if Slab.CheckBox(self.is_active, "state", { Id = "survival.state" }) then
 			self.is_active = not self.is_active

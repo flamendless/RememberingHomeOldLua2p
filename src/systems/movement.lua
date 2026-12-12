@@ -77,6 +77,7 @@ function Movement:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("Movement", {
 		Title = self.debug_title,
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	if Slab.CheckBox(flags.gravity, "gravity", { Id = "movement.gravity" }) then
 		flags.gravity = not flags.gravity

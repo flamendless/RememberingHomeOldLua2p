@@ -288,6 +288,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("animation_old", {
 			Title = "MultiAnimation",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.BeginComboBox("cb_e", { Selected = selected }) then

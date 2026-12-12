@@ -262,6 +262,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("renderer", {
 			Title = "Renderer",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.Input("renderer.search", { Text = search }) then

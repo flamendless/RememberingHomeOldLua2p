@@ -175,6 +175,15 @@ function DialoguesSystem:ev_main_camera_setup(cam)
 	self:setup_dialogue_ui(cam)
 end
 
+function DialoguesSystem:editor_viewport_changed()
+	if self.dialogue then
+		local cam = self.world:getResource("camera")
+		if cam then
+			self:setup_dialogue_ui(cam)
+		end
+	end
+end
+
 function DialoguesSystem:start_dialogue(e, e_other, override_dialogue_key)
 	assert:entity(e)
 	assert:entity(e_other)
@@ -508,6 +517,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("dialogues", {
 			Title = "Dialogues",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		Slab.Text("ID: " .. GameStates.current_id)
 

@@ -326,6 +326,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("positional_audio", {
 			Title = "PositionalAudio",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.BeginComboBox("cb_positional_audio_sfx", { Selected = debug_selected_sfx }) then

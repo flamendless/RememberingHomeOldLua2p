@@ -81,6 +81,7 @@ function RandomizeUV:debug_update(dt)
 	self.debug_show = Slab.BeginWindow("randomize_uv", {
 		Title = "RandomizeUV",
 		IsOpen = self.debug_show,
+		ConstrainPosition = GameLayout.active(),
 	})
 	if Slab.Button("randomize") then
 		self:randomize_uv()

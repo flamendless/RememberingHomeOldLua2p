@@ -84,6 +84,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("dither_gradient", {
 			Title = self:type(),
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		self:debug_slider("depth", self.depth, ranges.depth.min, ranges.depth.max, opt_slider_int)
 		self:debug_slider("dither_size", self.dither_size, ranges.dither_size.min, ranges.dither_size.max, opt_slider_int)

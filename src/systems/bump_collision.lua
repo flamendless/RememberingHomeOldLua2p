@@ -479,6 +479,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("BumpCollision", {
 			Title = self.debug_title,
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 		tbl_n.Text = tostring(self.pool:countItems())
 		Slab.Input("bump_collision.count", tbl_n)

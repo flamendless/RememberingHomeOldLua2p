@@ -5,7 +5,7 @@ local Canvas = class({
 function Canvas.init_canvases(canvases)
 	assert:type(canvases, T_TAB)
 	local game_size = { x = 128, y = 32 }
-	local ww, wh = love.graphics.getDimensions()
+	local ww, wh = GameLayout.get_game_size()
 	local scale = math.min(ww / game_size.x, wh / game_size.y)
 	local mid_canvas_prop = {}
 	local top_canvas_prop = {}
@@ -65,7 +65,7 @@ end
 
 function Canvas.create_main(canvases)
 	canvases = canvases or {}
-	local ww, wh = love.graphics.getDimensions()
+	local ww, wh = GameLayout.get_game_size()
 	local main_canvas_prop = {}
 	main_canvas_prop.width = ww
 	main_canvas_prop.height = wh
@@ -186,7 +186,7 @@ end
 
 function Canvas:attach()
 	love.graphics.setCanvas(self.canvas)
-	love.graphics.clear()
+	love.graphics.clear(0, 0, 0, 1)
 	love.graphics.setBlendMode("alpha")
 	love.graphics.setColor(1, 1, 1, 1)
 end

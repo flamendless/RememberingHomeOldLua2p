@@ -154,6 +154,7 @@ if DEV then
 		self.debug_show = Slab.BeginWindow("visibility", {
 			Title = "Visibility",
 			IsOpen = self.debug_show,
+			ConstrainPosition = GameLayout.active(),
 		})
 
 		if Slab.CheckBox(self.is_active, "active", { Id = "visibility.active" }) then

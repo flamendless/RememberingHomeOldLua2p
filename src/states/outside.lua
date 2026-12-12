@@ -22,8 +22,7 @@ function Outside:state_setup()
 	self.canvas = Canvas.create_game_framebuffer()
 	self.scale = GameLayout.fit_scale(w, h)
 
-	self.camera = Gamera.new(0, 0, w, h)
-	GameLayout.apply_camera(self.camera)
+	self.camera = GameLayout.make_camera(0, 0, w, h)
 	Concord.entity(self.world):assemble(Assemblages.Common.camera, self.camera, self.scale, w, h)
 
 	self.world:setResource("room_size", { width = w, height = h })
@@ -294,7 +293,9 @@ function Outside:state_draw()
 	love.graphics.setCanvas()
 	self.world:emit("apply_post_process", self.canvas)
 
+	GameLayout.begin_screen_ui()
 	self.world:emit("draw_ui")
+	GameLayout.end_screen_ui()
 
 	if self.overlay_flag then
 		GameLayout.apply_camera_screen(self.camera)
@@ -304,7 +305,9 @@ function Outside:state_draw()
 		love.graphics.rectangle("fill", l, t, w, h)
 		self.camera:detach()
 	end
+	GameLayout.begin_screen_ui()
 	Fade.draw()
+	GameLayout.end_screen_ui()
 end
 
 function Outside:ev_draw_ex()
