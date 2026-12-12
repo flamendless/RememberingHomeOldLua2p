@@ -51,7 +51,7 @@ function Outside:state_setup()
 	Assemblages.Outside.tutorial_walk_sign(self.world)
 
 	Concord.entity(self.world):assemble(Assemblages.Outside.splashes)
-	-- self.world:emit("generate_fireflies")
+	self.world:emit("generate_fireflies")
 
 	local outside_doc = Data.RoomRegistry.get_by_state(Enums.game_state.Outside)
 	self.world:emit("setup_post_process", SceneBootstrap.build_post_process(outside_doc.scene_config.post_process))
@@ -341,14 +341,11 @@ function Outside:start_rain_fade()
 			self.ps2.system:stop()
 			self.world:emit("tle_log", "splashes stopped")
 
-			-- TODO: fix this
-			Log.debug("TODO: fix this")
-			-- self.world:emit("tle_log", "fireflies start")
-			-- self.world:emit("show_fireflies", 5)
-			-- self.world:emit("move_fireflies")
+			self.world:emit("tle_log", "fireflies start")
+			self.world:emit("show_fireflies", 5)
+			self.world:emit("move_fireflies")
 			self.timeline:Unpause()
 
-			self.world:emit("cleanup_rain")
 			self.world:emit("tle_log", "end rain fade")
 		end)
 end

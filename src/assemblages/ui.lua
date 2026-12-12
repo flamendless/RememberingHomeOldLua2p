@@ -65,7 +65,6 @@ function UI.speech_bubble(e, player, x, y)
 		:give("animation", obj)
 		:give("z_index", 99)
 		:give("transform", 0, sx, 0.5, 0, 1)
-		:give("notification", "speech_bubble")
 		:give("attach_to", player)
 		:give("attach_to_offset", 16, 18)
 end

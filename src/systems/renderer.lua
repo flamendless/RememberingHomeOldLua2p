@@ -172,12 +172,7 @@ function Renderer:draw(is_ui)
 	local list = get_list(self, is_ui)
 	for _, e in ipairs(list) do
 		love.graphics.setColor(1, 1, 1, 1)
-		local culled = false
-		local cullable = e:get("cullable")
-		if cullable then
-			culled = cullable.value
-		end
-		local is_not_drawn = e:has("nf_renderer") or e:has("hidden") or culled
+		local is_not_drawn = e:has("nf_renderer") or e:has("hidden")
 
 		if not is_not_drawn then
 			-- local temp_shader
@@ -229,12 +224,7 @@ if DEV then
 		if Slab.BeginTree(id .. " size: " .. #list) then
 			Slab.Indent()
 			for _, e in ipairs(list) do
-				local culled = false
-				local cullable = e:get("cullable")
-				if cullable then
-					culled = cullable.value
-				end
-				local is_not_drawn = e:has("nf_renderer") or e:has("hidden") or culled
+				local is_not_drawn = e:has("nf_renderer") or e:has("hidden")
 				local e_id = e:get("id").value
 				if #search == 0 or stringx.contains(e_id, search) then
 					if Slab.CheckBox(not is_not_drawn, e_id, { Id = id .. ".vis." .. e_id }) then

@@ -11,7 +11,7 @@ local list = {
 		},
 	},
 }
-Log.debug("TODO: (Brandon)")
+Log.debug("TODO:", "(Brandon)")
 
 function ItemsSystem:init(world)
 	assert:world(world)

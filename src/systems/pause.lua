@@ -15,6 +15,7 @@ function Pause:init(world)
 	assert:world(world)
 	self.world = world
 	self.is_paused = false
+	self.settings_open = false
 	self.prev = {}
 	self.reset_after = 0.25
 
@@ -24,6 +25,26 @@ function Pause:init(world)
 		self.world:emit("ev_pp_invoke", Enums.shaders.glitch, "do_random_glitch", self.reset_after)
 		self.timer:reset(get_glitch_timer())
 	end)
+end
+
+function Pause:set_pause_list_hidden(hidden)
+	assert:type(hidden, T_BOO)
+	for _, e in ipairs(self.pool_choice) do
+		if hidden then
+			e:give("hidden")
+		else
+			e:remove("hidden")
+		end
+	end
+	if self.e_bg then
+		if hidden then
+			self.e_bg:give("hidden")
+			self.e_title:give("hidden")
+		else
+			self.e_bg:remove("hidden")
+			self.e_title:remove("hidden")
+		end
+	end
 end
 
 function Pause:create_pause_entities()
@@ -50,17 +71,38 @@ function Pause:create_pause_entities()
 	end
 end
 
+function Pause:pause_settings_close()
+	self.settings_open = false
+	self:set_pause_list_hidden(false)
+end
+
 function Pause:update(dt)
 	assert:type(dt, T_NUM)
+	if self.is_paused and self.settings_open then
+		self.world:emit("update_settings", dt)
+		return
+	end
 	if self.is_paused then
 		self.timer:update(dt)
+	end
+	if self.settings_open then
+		return
 	end
 	if Inputs.pressed(Enums.input.pause) then
 		self:on_pause()
 	end
 end
 
+function Pause:draw_ui()
+	if self.is_paused and self.settings_open then
+		self.world:emit("draw_settings")
+	end
+end
+
 function Pause:on_pause()
+	if self.settings_open then
+		return
+	end
 	if not self.is_paused then
 		for i, v in ipairs(self.world:getSystems()) do
 			self.prev[i] = v:isEnabled()
@@ -72,6 +114,7 @@ function Pause:on_pause()
 		self.world:__flush()
 		self.world:emit("ev_pp_invoke", Enums.shaders.glitch, "do_random_glitch", self.reset_after)
 	else
+		self.settings_open = false
 		for i, v in ipairs(self.world:getSystems()) do
 			v:setEnabled(self.prev[i])
 		end
@@ -88,6 +131,9 @@ function Pause:on_pause()
 end
 
 Pause["on_list_cursor_update_" .. Enums.list_group.pause_choices] = function(self, e_hovered)
+	if self.settings_open then
+		return
+	end
 	self.world:emit("ev_pp_invoke", Enums.shaders.glitch, "do_random_glitch", self.reset_after)
 	for _, e in ipairs(self.pool_choice) do
 		if e ~= e_hovered then
@@ -108,7 +154,9 @@ Pause["on_list_item_interact_" .. Enums.list_group.pause_choices] = function(sel
 	if text == "Resume" then
 		self:on_pause()
 	elseif text == "Settings" then
-		TODO()
+		self.settings_open = true
+		self:set_pause_list_hidden(true)
+		self.world:emit("init_settings", Enums.settings_context.pause)
 	elseif text == "Quit" then
 		local btn = love.window.showMessageBox(
 			"Alert",

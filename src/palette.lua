@@ -8,7 +8,7 @@ local Palette = {
 }
 
 -- TODO: (Brandon) finalize colors
-Log.debug("TODO: (Brandon) finalize colors")
+Log.debug("TODO:", "(Brandon) finalize colors")
 
 Palette.colors = {
 	black = { 0, 0, 0 },
@@ -104,7 +104,7 @@ Palette.diffuse = {
 	lighter_flame = { 3, 2, 0.5 },
 	candle_flame = { 2.5, 1.6, 0.4 },
 }
-Log.debug("TODO: finalize")
+Log.debug("TODO:", "finalize")
 
 function Palette.get(color, alpha)
 	assert:type(color, T_STR)

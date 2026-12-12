@@ -18,7 +18,7 @@ function Items.add(id)
 	assert(Enums.item_id[id], id)
 	assert(Data.Items[id], "no " .. id .. " in data.items")
 	if DEV and Items.has(id) then
-		Log.warn(id .. " was already added")
+		Log.warn(id, "was already added")
 	end
 	table.insert(acquired, { id = id, equipped = false })
 	Log.info("item:", id, "was added")

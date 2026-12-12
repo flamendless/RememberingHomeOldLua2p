@@ -51,6 +51,11 @@ if TEST.mode then
 	})
 else
 	Log = require("modules.log.log")
+	if DEV then
+		Log.level = "trace"
+	else
+		Log.level = "info"
+	end
 end
 LoveInk = {
 	Dialogue = require("modules.loveink.dialogue"),

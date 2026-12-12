@@ -84,6 +84,7 @@ state_systems[G.Outside] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -130,6 +131,7 @@ state_systems[G.Shed] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -178,6 +180,7 @@ state_systems[G.StorageRoom] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -227,6 +230,7 @@ state_systems[G.UtilityRoom] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -273,6 +277,7 @@ state_systems[G.Kitchen] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -319,6 +324,7 @@ state_systems[G.LivingRoom] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -370,6 +376,7 @@ state_systems[G.Office1] = {
 	"movement",
 	"outline",
 	"pause",
+	"menu_settings",
 	"player_controller",
 	"renderer",
 	"room",
@@ -399,9 +406,9 @@ state_systems[G.Office1] = {
 
 state_systems[G.Office2] = tablex.copy(state_systems[G.Office1])
 
-
 local unpausable_list = {
 	"pause",
+	"menu_settings",
 	"renderer",
 	"light",
 	"color",
@@ -547,6 +554,22 @@ function ECS.get_state_class(id)
 end
 
 if DEV then
+	for state_id, list in pairs(state_systems) do
+		local has_pause = false
+		local has_menu_settings = false
+		for _, name in ipairs(list) do
+			if name == "pause" then
+				has_pause = true
+			elseif name == "menu_settings" then
+				has_menu_settings = true
+			end
+		end
+		assert(
+			not has_pause or has_menu_settings,
+			"state " .. tostring(state_id) .. " has pause but not menu_settings"
+		)
+	end
+
 	function ECS.debug_system_names()
 		local names = {}
 		for name, class in pairs(systems) do

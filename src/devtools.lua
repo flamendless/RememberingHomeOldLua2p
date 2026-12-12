@@ -10,7 +10,6 @@ local DevTools = {
 		bounding_box = false,
 		bump_collision = false,
 		camera = false,
-		culling = false,
 		dialogues = false,
 		dust = false,
 		fireflies = false,

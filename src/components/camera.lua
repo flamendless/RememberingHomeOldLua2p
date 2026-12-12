@@ -1,7 +1,3 @@
-Concord.component("cullable", function(c)
-	c.value = false
-end)
-
 Concord.component("bar_height", function(c, h)
 	assert:type(h, T_NUM)
 	c.value = h

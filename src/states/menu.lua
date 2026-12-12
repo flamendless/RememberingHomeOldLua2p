@@ -119,7 +119,7 @@ local about_template = {
 	{ "@COLOR" },
 	{ "TOOLS USED:" },
 }
-Log.debug("TODO: add musician here")
+Log.debug("TODO:", "add musician here")
 
 local function generate_about()
 	local t = about_template
@@ -500,13 +500,13 @@ function Menu:on_newgame()
 	local dur = 2
 	local timer = 1.25
 	-- TODO turn off BGM
-	Log.debug("TODO: turn off BGM")
+	Log.debug("TODO:", "turn off BGM")
 
 	self:hide_sub_menu()
 	self.e_desk:give("hidden")
 
 	--TODO change target_color
-	Log.debug("TODO: change target_color")
+	Log.debug("TODO:", "change target_color")
 	for _, e in ipairs(self.pool_text) do
 		e:give("target_color", Palette.get("white", 0), dur)
 	end
@@ -525,7 +525,7 @@ end
 
 function Menu:on_continue()
 	-- TODO load saved game here
-	Log.debug("TODO: load saved game here")
+	Log.debug("TODO:", "load saved game here")
 end
 
 function Menu:on_settings()

@@ -30,7 +30,7 @@ function PlayerController:init(world)
 		self.turn_delay = 0.01
 	else
 		self.turn_delay = 0.03 -- TODO: finalize value someday
-		Log.debug("TODO: finalize value someday")
+		Log.debug("TODO:", "finalize value someday")
 	end
 	self.last_desired_dir = 0
 	self.foot_dust_timer = 0

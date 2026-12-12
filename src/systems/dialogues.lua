@@ -65,6 +65,21 @@ end
 function DialoguesSystem:init(world)
 	assert:world(world)
 	self.world = world
+	self.typewriter_paused = false
+	self.force_paused_keys = nil
+end
+
+function DialoguesSystem:clear_force_paused()
+	if not self.force_paused_keys then
+		return
+	end
+	for _, key in ipairs(self.force_paused_keys) do
+		local e_to_unpause = self.world:getEntityByKey(key)
+		if e_to_unpause then
+			e_to_unpause:remove("paused")
+		end
+	end
+	self.force_paused_keys = nil
 end
 
 function DialoguesSystem:setup_dialogue_ui(cam)
@@ -219,14 +234,16 @@ function DialoguesSystem:start_dialogue(e, e_other, override_dialogue_key)
 			self.light_switch_movement_locked = true
 		end
 		self.dialogue_advance_pending = false
+		self.typewriter_paused = false
 
-		--TODO: Implement pause (b)
-		Log.debug("TODO: Implement pause (b)")
+		self:clear_force_paused()
 		if e_other:has("dialogue_force_pause") then
+			self.force_paused_keys = {}
 			for _, key in ipairs(e_other:get("dialogue_force_pause").values) do
 				local e_to_pause = self.world:getEntityByKey(key)
 				if e_to_pause then
 					e_to_pause:give("paused")
+					self.force_paused_keys[#self.force_paused_keys + 1] = key
 				else
 					Log.warning("Key was referenced in dialogue_force_pause but does not exist in world", key)
 				end
@@ -254,6 +271,8 @@ function DialoguesSystem:check_if_fin()
 			self.world:emit("unlock_player_capabilities")
 			self.light_switch_movement_locked = false
 		end
+		self:clear_force_paused()
+		self.typewriter_paused = false
 		self.world:emit("ev_dialogue_fin")
 		self.current_content = nil
 		self.e_dialogue = nil
@@ -264,6 +283,7 @@ end
 function DialoguesSystem:ev_advance()
 	if self.current_content then
 		if self.current_content.type == "text" then
+			self.typewriter_paused = false
 			if self.ui:isTextComplete() then
 				self.current_content = self.dialogue:getNext()
 				self.ui:showContent(self.current_content)
@@ -295,7 +315,9 @@ function DialoguesSystem:state_update(dt)
 			self.require_interact_release_before_use = false
 		end
 	elseif self.current_content and self.current_content.type == "text" then
-		if Inputs.pressed(Enums.input.interact) then
+		if not self.ui:isTextComplete() and Inputs.pressed(Enums.input.cancel) then
+			self.typewriter_paused = not self.typewriter_paused
+		elseif Inputs.pressed(Enums.input.interact) then
 			self.dialogue_advance_pending = true
 		elseif self.dialogue_advance_pending and Inputs.released(Enums.input.interact) then
 			self.dialogue_advance_pending = false
@@ -308,7 +330,8 @@ function DialoguesSystem:state_update(dt)
 	for _, component in ipairs(self.ui.components) do
 		if component.enabled then
 			if component.id == "textbox" then
-				component:update(dt)
+				local tw_dt = self.typewriter_paused and 0 or dt
+				component:update(tw_dt)
 
 			elseif component.id == "choicelist" then
 				local has_choices = self.current_content

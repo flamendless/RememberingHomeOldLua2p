@@ -88,11 +88,7 @@ function BoundingBox.render(e, camera)
 	if e:has("static_text") then
 		static_text = e:get("static_text")
 	end
-	local culled = false
-	if e:has("cullable") then
-		culled = e:get("cullable").value
-	end
-	local is_not_drawn = e:has("nf_renderer") or e:has("hidden") or culled
+	local is_not_drawn = e:has("nf_renderer") or e:has("hidden")
 	local mode = is_not_drawn and Enums.mode.fill or Enums.mode.line
 
 	if

@@ -37,7 +37,12 @@ function MenuSettings:init(world)
 	end
 end
 
-function MenuSettings:init_settings()
+function MenuSettings:init_settings(context)
+	assert:type_or_nil(context, T_STR)
+	if context then
+		assert(Enums.settings_context[context], context)
+	end
+	self.settings_context = context or Enums.settings_context.menu
 	local sc = tablex.copy(Settings.current)
 	self.show_message_box_reset = false
 	self.current_gq = sc.graphics_quality
@@ -225,8 +230,14 @@ function MenuSettings:update_settings(dt)
 	end
 	Slab.SameLine()
 
-	if Slab.Button("Return to Main Menu") then
-		self.world:emit("menu_back")
+	if self.settings_context == Enums.settings_context.pause then
+		if Slab.Button("Back") then
+			self.world:emit("pause_settings_close")
+		end
+	else
+		if Slab.Button("Return to Main Menu") then
+			self.world:emit("menu_back")
+		end
 	end
 	Slab.EndLayout()
 

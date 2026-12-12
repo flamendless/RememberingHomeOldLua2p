@@ -251,7 +251,7 @@ end
 
 function Lighter:play_ignition_sfx(sfx)
 	self:queue_ignition_spark(sfx)
-	Log.debug("TODO: lighter ignition sfx stub", sfx)
+	Log.debug("TODO:", "lighter ignition sfx stub", sfx)
 	self.world:emit("play_sound_on_player", sfx)
 end
 

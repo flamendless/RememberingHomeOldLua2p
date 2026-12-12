@@ -35,11 +35,7 @@ end
 
 function RenderUI:draw_ui_default()
 	for _, e in ipairs(self.pool_ui) do
-		local culled = false
-		if e:has("cullable") then
-			culled = e:get("cullable").value
-		end
-		if not e:has("hidden") and not culled then
+		if not e:has("hidden") then
 			local has_text = e:has("text")
 			local has_stext = e:has("static_text")
 			local has_sprite = e:has("sprite")
@@ -58,11 +54,7 @@ end
 function RenderUI:draw_ui_layers()
 	for _, pool in ipairs(self.layers) do
 		for _, e in ipairs(pool) do
-			local culled = false
-			if e:has("cullable") then
-				culled = e:get("cullable").value
-			end
-			if not e:has("hidden") and not culled then
+			if not e:has("hidden") then
 				local has_text = e:has("text")
 				local has_stext = e:has("static_text")
 				local has_sprite = e:has("sprite")

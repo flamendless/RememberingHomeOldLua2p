@@ -33,7 +33,7 @@ function c_sprite:deserialize(data)
 end
 
 --TODO: (Brandon) remove with fog?
-Log.debug("TODO: (Brandon) remove with fog?")
+Log.debug("TODO:", "(Brandon) remove with fog?")
 local c_noise_tex = Concord.component("noise_texture", function(c, w, h)
 	assert:type(w, T_NUM)
 	assert:type(h, T_NUM)

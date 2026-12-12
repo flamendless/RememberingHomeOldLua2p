@@ -39,26 +39,33 @@ function AnimationSystem:refresh_render(e)
 	obj.dirty = false
 end
 
+local function step_animation(self, e, dt)
+	if e:has("paused") then
+		return
+	end
+	local obj = e:get("animation").obj
+	local entity_dt = dt
+	local dt_multiplier = e:get("dt_multiplier")
+	if dt_multiplier then
+		entity_dt = dt * dt_multiplier.mul
+	end
+
+	obj:update(entity_dt)
+
+	if obj.dirty then
+		self:refresh_render(e)
+	end
+
+	local quad = e:get("quad")
+	if quad then
+		quad.quad = obj:get_quad()
+	end
+end
+
 function AnimationSystem:update(dt)
 	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool) do
-		local obj = e:get("animation").obj
-		local entity_dt = dt
-		local dt_multiplier = e:get("dt_multiplier")
-		if dt_multiplier then
-			entity_dt = dt * dt_multiplier.mul
-		end
-
-		obj:update(entity_dt)
-
-		if obj.dirty then
-			self:refresh_render(e)
-		end
-
-		local quad = e:get("quad")
-		if quad then
-			quad.quad = obj:get_quad()
-		end
+		step_animation(self, e, dt)
 	end
 end
 

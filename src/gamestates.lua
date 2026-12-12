@@ -35,7 +35,7 @@ function GameStates.preload()
 
 	Resources.clean()
 
-	Log.info("Preloading: " .. GameStates.current_id)
+	Log.info("Preloading:", GameStates.current_id)
 	Preloader.start(list, resources, function()
 		GameStates.start(resources)
 	end)

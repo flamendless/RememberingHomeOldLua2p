@@ -82,7 +82,7 @@ local added = false
 function Inventory:update(dt)
 	assert:type(dt, T_NUM)
 	--TODO: do we need inventory screen?
-	Log.debug("TODO: do we need inventory screen?")
+	Log.debug("TODO:", "do we need inventory screen?")
 	if DEV then return end
 
 	if not self.is_open and Inputs.pressed(Enums.input.inventory) then

@@ -9,7 +9,7 @@ SceneBootstrap.define_interior_state(StorageRoom, Enums.game_state.StorageRoom, 
 			return
 		end
 		-- TODO: (Brandon) set ants start and end pos based on room?
-		Log.debug("TODO: (Brandon) set ants start and end pos based on room?")
+		Log.debug("TODO:", "(Brandon) set ants start and end pos based on room?")
 		local storage_fly_motion = {
 			max_speed = 200,
 			max_speed_var = 50,

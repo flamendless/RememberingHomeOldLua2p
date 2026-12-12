@@ -17,7 +17,6 @@ Shaders.paths = {
 	interactive_blood = "shaders/interactive_blood.glsl",
 
 	ngrading = true,
-	ngrading_old = "shaders/ngrading_old.glsl",
 	ngrading_volume = "shaders/ngrading_volume.glsl",
 	ngrading_volume_multi = "shaders/ngrading_volume_multi.glsl",
 	ngrading_effect = [[

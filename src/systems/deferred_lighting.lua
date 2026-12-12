@@ -71,7 +71,7 @@ end
 
 function DeferredLighting:init(world)
 	assert:world(world)
-	Log.debug("TODO: we can lower this to 16, but for Outside must be 64")
+	Log.debug("TODO:", "we can lower this to 16, but for Outside must be 64")
 	self.world = world
 	self.timer = Timer.new()
 	self.flicker_handles = {}

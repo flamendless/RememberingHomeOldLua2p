@@ -5,8 +5,9 @@ local Parallax = Concord.system({
 		"sprite",
 		"quad_transform",
 		"!parallax_multi_sprite",
+		"!parallax_stop",
 	},
-	pool_multi = { "parallax", "sprite", "pos", "parallax_multi_sprite" },
+	pool_multi = { "parallax", "sprite", "pos", "parallax_multi_sprite", "!parallax_stop" },
 })
 
 function Parallax:init(world)

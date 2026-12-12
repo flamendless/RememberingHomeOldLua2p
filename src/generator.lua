@@ -5,7 +5,7 @@ function Generator.path_points_fireflies(x, y, n)
 	assert:type(y, T_NUM)
 	assert:type(n, T_NUM)
 	local offset = 8
-	local points = { x = x, y = y }
+	local points = { { x = x, y = y } }
 	local prev_x = x
 	local prev_y = y
 

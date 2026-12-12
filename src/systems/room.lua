@@ -197,7 +197,6 @@ function Room:create_room_item(frames, spr_res, t, g_id)
 		:give("atlas", item)
 		:give("quad_transform", 0, sx, sy, ox, oy)
 		:give("z_index", t.z or 4, false)
-		:give("cullable")
 		:give("color", t.tint or Palette.colors.white)
 
 	if not g_id and not t.no_col then

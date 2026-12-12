@@ -31,6 +31,9 @@ function Path:get_points(e)
 	end
 
 	if has_bezier then
+		if #points < 4 then
+			return nil, high
+		end
 		points = love.math.newBezierCurve(unpack(points))
 	end
 
@@ -78,12 +81,14 @@ function Path:move_curve(dt, e, points)
 		bz.t = 1
 	end
 
-	--TODO: Errors 'Invalid Bezier curve: Not enough control points.'
-	Log.debug("TODO: Errors 'Invalid Bezier curve: Not enough control points.'")
 	local x, y = points:evaluate(bz.t)
 	pos.x, pos.y = x, y
 
-	return bz.t >= 1
+	local reached = bz.t >= 1
+	if reached then
+		bz.t = 0
+	end
+	return reached
 end
 
 function Path:update(dt)
@@ -94,7 +99,15 @@ function Path:update(dt)
 
 		local reached
 		if e:has("apply_bezier_curve") then
-			reached = self:move_curve(dt, e, points)
+			if not points then
+				path.current_point = path.current_point + 1
+				if path.current_point > path.n_points then
+					path.current_point = 1
+				end
+				reached = false
+			else
+				reached = self:move_curve(dt, e, points)
+			end
 		else
 			reached = self:move_linear(dt, e, points)
 		end

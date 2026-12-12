@@ -65,6 +65,7 @@ Enums.ease = Enum(
 
 Enums.splash_state = Enum("love", "wits", "flam")
 Enums.menu_state = Enum("menu", "sub_menu", "play", "settings", "about", "exit")
+Enums.settings_context = Enum("menu", "pause")
 Enums.camera_state = Enum("zoomed_in", "zoomed_out")
 Enums.battery_state = Enum("full", "low", "critical", "empty")
 
@@ -245,7 +246,7 @@ Enums.decals = Enum(
 -- TODO: foot decal for walking/running?
 	"hand"
 )
-Log.debug("TODO: foot decal for walking/running?")
+Log.debug("TODO:", "foot decal for walking/running?")
 
 Enums.dialogue_tags = Enum(
 	"important"
