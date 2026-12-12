@@ -57,16 +57,68 @@ function Splash:set_skippable_timer()
 	end
 end
 
-function Splash:create_splash_love()
+function Splash:ensure_love_splash_canvas(ww, wh)
+	assert:type(ww, T_NUM)
+	assert:type(wh, T_NUM)
+	if self.love_splash_canvas
+		and self.love_splash_canvas_w == ww
+		and self.love_splash_canvas_h == wh
+	then
+		return
+	end
+	self.love_splash_canvas = love.graphics.newCanvas(ww, wh)
+	self.love_splash_canvas:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
+	self.love_splash_canvas_w = ww
+	self.love_splash_canvas_h = wh
+end
+
+function Splash:sync_love_splash_for_window()
+	if self.current_state ~= Enums.splash_state.love then
+		return
+	end
+	local ww, wh = love.graphics.getDimensions()
+	if self.splash_love
+		and self.love_splash_src_w == ww
+		and self.love_splash_src_h == wh
+	then
+		return
+	end
+	self.love_splash_src_w = ww
+	self.love_splash_src_h = wh
+	self.love_splash_canvas = nil
 	self.splash_love = LoveSplash()
-	self.splash_love.onDone = function()
+	self.splash_love.onDone = self._love_splash_on_done
+end
+
+function Splash:draw_splash_love()
+	self:sync_love_splash_for_window()
+	assert(self.splash_love, "splash_love")
+	local gw, gh = GameLayout.get_game_size()
+	local ww, wh = self.love_splash_src_w, self.love_splash_src_h
+	self:ensure_love_splash_canvas(ww, wh)
+	love.graphics.setCanvas(self.love_splash_canvas)
+	love.graphics.clear()
+	self.splash_love:draw()
+	love.graphics.setCanvas(self.canvas.canvas)
+	love.graphics.clear()
+	love.graphics.setColor(1, 1, 1, 1)
+	love.graphics.draw(self.love_splash_canvas, 0, 0, 0, gw / ww, gh / wh)
+end
+
+function Splash:create_splash_love()
+	self._love_splash_on_done = function()
 		self.timeline:Unpause()
 	end
+	self.love_splash_canvas = nil
+	self.splash_love = nil
+	self.love_splash_src_w = nil
+	self.love_splash_src_h = nil
+	self:sync_love_splash_for_window()
 end
 
 function Splash:create_splash_wits()
 	self.world:emit("set_post_process_effect", Enums.shaders.glitch, false)
-	local ww, wh = love.graphics.getDimensions()
+	local ww, wh = GameLayout.get_game_size()
 	local anim = Animation.new_single(Animation.get("wits"))
 	anim:on("loop", function()
 		anim:pause_at_end()
@@ -85,7 +137,7 @@ function Splash:create_splash_wits()
 end
 
 function Splash:create_splash_flamendless()
-	local ww, wh = love.graphics.getDimensions()
+	local ww, wh = GameLayout.get_game_size()
 	self.splash_flamendless = Concord.entity(self.world)
 		:give("id", "splash_flamendless")
 		:give("sprite", "flamendless_logo")
@@ -103,7 +155,7 @@ function Splash:create_splash_flamendless()
 end
 
 function Splash:create_effects()
-	local ww, wh = love.graphics.getDimensions()
+	local ww, wh = GameLayout.get_game_size()
 	self.typewriter = Concord.entity(self.world)
 		:give("id", "typewriter")
 		:give("color", Palette.colors.white)
@@ -183,14 +235,15 @@ function Splash:editor_viewport_changed()
 	if self.canvas then
 		GameLayout.resize_game_framebuffer(self.canvas)
 	end
+	self:sync_love_splash_for_window()
 end
 
 function Splash:state_draw()
-	love.graphics.setCanvas(self.canvas.canvas)
-	love.graphics.clear()
 	if self.current_state == Enums.splash_state.love then
-		self.splash_love:draw()
+		self:draw_splash_love()
 	else
+		love.graphics.setCanvas(self.canvas.canvas)
+		love.graphics.clear()
 		self.world:emit("draw")
 	end
 	self.world:emit("draw_ui")
@@ -206,6 +259,12 @@ function Splash:cleanup()
 		self.timer_skip:clear()
 	end
 	self.splash_love = nil
+	self.love_splash_canvas = nil
+	self.love_splash_canvas_w = nil
+	self.love_splash_canvas_h = nil
+	self.love_splash_src_w = nil
+	self.love_splash_src_h = nil
+	self._love_splash_on_done = nil
 end
 
 return Splash

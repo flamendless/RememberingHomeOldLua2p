@@ -6,8 +6,8 @@ local function screen_bottom_right(world)
 		local wl, wt, ww, wh = camera:getWindow()
 		return wl + ww - 8, wt + wh - 8
 	end
-	local ww, wh = love.graphics.getDimensions()
-	return ww - 8, wh - 8
+	local gw, gh = GameLayout.get_game_size()
+	return gw - 8, gh - 8
 end
 
 local function asm(e, key)
@@ -98,7 +98,7 @@ function ShowKeys:show_skip()
 		wl, wt, ww, wh = camera:getWindow()
 	else
 		wl, wt = 0, 0
-		ww, wh = love.graphics.getDimensions()
+		ww, wh = GameLayout.get_game_size()
 	end
 	local hand_size = SKIP_HAND_TEX * SPLASH_HAND_SCALE
 	local half = hand_size / 2
