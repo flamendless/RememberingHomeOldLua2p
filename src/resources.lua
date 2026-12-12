@@ -20,7 +20,7 @@ Resources.meta = Data.ResourcesList
 function Resources.get_meta(key)
 	assert:type(key, T_STR)
 	local src = Resources.meta[key]
-	assert(src, key .. " is invalid")
+	assert(src, "key " .. key .. " is invalid")
 	local t = tablex.copy(src)
 
 	local rb = Enums.resource_bucket

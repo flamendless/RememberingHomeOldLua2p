@@ -207,12 +207,12 @@ function get_git_tag()
 
 function run()
 {
-	love "$dir_source" --dev "$(get_git_tag)"
+	love "$dir_source" --dev "$(get_git_tag)" "$@"
 }
 
 function dev()
 {
-	love "$dir_source" --dev --editor "$(get_git_tag)"
+	love "$dir_source" --dev --editor "$(get_git_tag)" "$@"
 }
 
 function gen_bg_assets()
@@ -291,7 +291,8 @@ function lovebuild() {
 
 if [ $# -eq 0 ]; then
 	echo "Must pass command:"
-	echo "  init, rebuild, clean, run, dev, test"
+	echo "  init, rebuild, clean, run, dev [--start=STATE], test"
+	echo "  --start examples: --start=Splash, --start=Menu, --start=Shed"
 	echo "  gen_atlas, gen_bg_assets, copy_res, copy_modules, new_room, check"
 else
 	"$@"

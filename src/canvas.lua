@@ -139,12 +139,14 @@ function Canvas:new(x, y, width, height, rotation, scale)
 end
 
 function Canvas:set(x, y, width, height, rotation, scale)
-	assert:type(x, T_NUM)
-	assert:type(y, T_NUM)
-	assert:type(width, T_NUM)
-	assert:type(height, T_NUM)
-	assert:type_or_nil(rotation, T_NUM)
-	assert:type_or_nil(scale, T_NUM)
+	assert:one_of(type(x), { T_NUM, T_TAB }, x)
+	if type(x) == T_NUM then
+		assert:type(y, T_NUM)
+		assert:type(width, T_NUM)
+		assert:type(height, T_NUM)
+		assert:type_or_nil(rotation, T_NUM)
+		assert:type_or_nil(scale, T_NUM)
+	end
 	local _x, _y, _w, _h, _rotation, _scale
 
 	if type(x) == T_NUM then

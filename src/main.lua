@@ -108,18 +108,29 @@ function love.load()
 		local state = TestRunner.init(TEST.scenario)
 		GameStates.switch(state)
 	else
-		-- GameStates.switch(Enums.game_state.Splash)
-		-- GameStates.switch(Enums.game_state.Menu)
-		-- GameStates.switch(Enums.game_state.Intro)
-		-- GameStates.switch(Enums.game_state.Outside)
-		GameStates.switch(Enums.game_state.Shed)
-		-- GameStates.switch(Enums.game_state.StorageRoom)
-		-- GameStates.switch(Enums.game_state.UtilityRoom)
-		-- GameStates.switch(Enums.game_state.Kitchen)
-		-- GameStates.switch(Enums.game_state.LivingRoom)
-		-- GameStates.switch(Enums.game_state.TotallyDarkRoom)
-		-- GameStates.switch(Enums.game_state.Office1)
-		-- GameStates.switch(Enums.game_state.Office2)
+		if START_STATE and not DEV then
+			error("--start is only allowed in DEV builds (pass --dev)")
+		end
+
+		if DEV and START_STATE ~= "" then
+			local start_state = Enums.game_state.Splash
+			local found = false
+			for _, id in pairs(Enums.game_state) do
+				if START_STATE == id then
+					start_state = id
+					found = true
+					break
+				end
+			end
+			if not found then
+				error("Unknown --start state: " .. tostring(START_STATE))
+			end
+
+			Log.info("Starting with", start_state)
+			GameStates.switch(start_state)
+		else
+			GameStates.switch(Enums.game_state.Splash)
+		end
 	end
 
 	DevTools.init()
@@ -216,7 +227,7 @@ function love.draw()
 		if DevTools.pause then
 			local ww, wh = love.graphics.getDimensions()
 			love.graphics.setFont(font)
-			love.graphics.printf("DEV PAUSED", 0, wh/2, ww, Enums.align_mode.center)
+			love.graphics.printf("DEV PAUSED", 0, wh / 2, ww, Enums.align_mode.center)
 		end
 
 		if GameStates.is_ready and GameStates.world then

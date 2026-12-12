@@ -1,4 +1,7 @@
+local stringx = require("modules.batteries.stringx")
+
 DEV = false
+START_STATE = ""
 EDITOR = false
 PROF = false
 GEN_BG_ASSETS = false
@@ -11,7 +14,6 @@ TEST = {
 }
 GAME_SPEED_MULT = 1
 
-local stringx = require("modules.batteries.stringx")
 local args = love.arg.parseGameArguments(arg)
 for _, v in pairs(args) do
 	local arg = stringx.split(v, "=")
@@ -36,6 +38,11 @@ for _, v in pairs(args) do
 			GEN_BG_ASSETS = true
 		elseif arg[1] == "--editor" then
 			EDITOR = true
+		elseif arg[1] == "--start" then
+			local raw = arg[2]
+			if raw and raw ~= "" then
+				START_STATE = raw
+			end
 		end
 	end
 end
@@ -67,6 +74,7 @@ if not DEV and not TEST.mode then
 end
 
 print("Running with DEV", DEV)
+print("             START_STATE", START_STATE)
 print("             EDITOR", EDITOR)
 print("             COMMIT", GIT_COMMIT)
 if TEST.mode then

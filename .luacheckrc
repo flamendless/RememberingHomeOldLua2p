@@ -9,6 +9,7 @@ return {
 		"love.math.setRandomSeed",
 
 		"DEV",
+		"START_STATE",
 		"EDITOR",
 		"TEST",
 		"TestHooks",
