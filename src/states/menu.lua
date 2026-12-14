@@ -74,6 +74,13 @@ local function color_to(color, target_color, dur)
 	})
 end
 
+local function about_mouse_world(self, mx, my)
+	assert:type(mx, T_NUM)
+	assert:type(my, T_NUM)
+	GameLayout.apply_camera(self.camera)
+	return GameLayout.camera_to_world(self.camera, mx, my)
+end
+
 local function sync_about_focus(self, e_focused)
 	assert:entity(e_focused)
 	for _, e in ipairs(self.pool_about) do
@@ -220,9 +227,8 @@ function Menu:state_update(dt)
 
 	self.world:emit("update", dt)
 	if self.current_state == Enums.menu_state.about then
-		local mx, my = love.mouse.getPosition()
+		local mx, my = about_mouse_world(self, love.mouse.getPosition())
 		self.world:emit("check_mouse_hover", mx, my)
-		sync_about_focus(self, self:get_about_focused())
 		self.world:emit("hover_effects")
 	end
 
@@ -422,6 +428,7 @@ function Menu:setup_about()
 			base_x = w/2
 			base_y = h * 2
 			local pad = 24
+			local link_scale = 0.75
 			local n = #el
 			local n2 = (n - 1)/2
 			for i2 = 2, n do
@@ -432,10 +439,10 @@ function Menu:setup_about()
 
 				local bx = base_x - (n2 * iw)
 				local x = bx + (iw * (i2 - 2)) + pad/2
-				local y = base_y - ih/2 - pad/2
+				local y = base_y - pad/2 - ih * link_scale
 				Concord.entity(self.world)
 					:assemble(Assemblages.Menu.about_ext_link, id, resource_id, x, y)
-					:give("on_click", 1, "open_url", about_links[i2])
+					:give("on_click", 1, "open_url", about_links[i2 - 1])
 					:give("list_item")
 					:give("list_group", Enums.list_group.about)
 			end
@@ -547,14 +554,6 @@ function Menu:on_about()
 	self:MB_move(nil, cworld.h, ANGLE_UP)
 end
 
-function Menu:get_about_focused()
-	for _, e in ipairs(self.pool_about) do
-		if e:has("list_cursor") then
-			return e
-		end
-	end
-end
-
 function Menu:on_exit()
 	local btn = love.window.showMessageBox(
 		"Alert",
@@ -638,6 +637,7 @@ function Menu:state_mousepressed(mx, my, mb)
 	if self.current_state ~= Enums.menu_state.about then
 		return
 	end
+	mx, my = about_mouse_world(self, mx, my)
 	self.world:emit("mousepressed", mx, my, mb)
 end
 

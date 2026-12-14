@@ -14,13 +14,13 @@ function Click:mousepressed(mx, my, mb)
 			local on_click = e:get("on_click")
 
 			if mb == on_click.mb then
-				local box = e:get("bounding_box")
 				local bx, by = Helper.get_real_pos_box(e)
-				local bw, bh = box.w, box.h
+				local bw, bh = Helper.get_real_size(e)
 				local result = Helper.check_point_rect(mx, my, bx, by, bw, bh)
 
 				if result then
 					self.world:emit(on_click.signal, unpack(on_click.args))
+					return
 				end
 			end
 		end
@@ -40,6 +40,7 @@ function Click:mousepressed_ui(mx, my, mb)
 
 				if result then
 					self.world:emit(on_click.signal, unpack(on_click.args))
+					return
 				end
 			end
 		end
