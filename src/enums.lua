@@ -142,6 +142,8 @@ Enums.tutorial_beat = Enum(
 	"done"
 )
 
+Enums.trigger_mode = Enum("collide", "passed", "stay")
+
 Enums.tutorial_wait_kind = Enum(
 	"null",
 	"hold_interact",

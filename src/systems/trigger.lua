@@ -20,7 +20,33 @@ local function passes_dir(trigger, px, py, pw, ph, tx, ty, tw, th)
 	return cx >= tx + tw
 end
 
-local function try_emit_trigger(world, e_player, e, p_center, p_half, px, py, pw, ph)
+local function passes_required(e)
+	if e:has("trigger_passes_required") then
+		return e:get("trigger_passes_required").value
+	end
+	return 1
+end
+
+local function reset_trigger_progress(t)
+	t.pass_count = 0
+	t.stay_timer = 0
+	t.inside = false
+	t.dir_satisfied = false
+end
+
+local function emit_trigger(world, e_player, e, t, on_trigger)
+	if t.once then
+		t.fired = true
+	end
+	if t.mode == Enums.trigger_mode.stay then
+		t.stay_timer = 0
+	else
+		t.pass_count = 0
+	end
+	world:emit(on_trigger.signal, e_player, e, unpack(on_trigger.args))
+end
+
+local function try_emit_trigger(world, e_player, e, p_center, p_half, px, py, pw, ph, dt)
 	local t = e:get("trigger")
 	if t.once and t.fired then
 		return
@@ -31,18 +57,46 @@ local function try_emit_trigger(world, e_player, e, p_center, p_half, px, py, pw
 	local tx, ty, tw, th = pos.x, pos.y, size.w, size.h
 	local t_center, t_half = center_half_from_rect(tx, ty, tw, th)
 
-	if not intersect.aabb_aabb_overlap(p_center, p_half, t_center, t_half) then
-		return
+	local overlapping = intersect.aabb_aabb_overlap(p_center, p_half, t_center, t_half)
+	local passed = overlapping and passes_dir(t, px, py, pw, ph, tx, ty, tw, th)
+	local mode = t.mode
+
+	if mode == Enums.trigger_mode.collide then
+		if overlapping and not t.inside then
+			t.pass_count = t.pass_count + 1
+		end
+	elseif mode == Enums.trigger_mode.passed then
+		if passed and not t.dir_satisfied then
+			t.pass_count = t.pass_count + 1
+		end
+		t.dir_satisfied = passed
+	elseif mode == Enums.trigger_mode.stay then
+		if not e:has("trigger_stay_duration") then
+			return
+		end
+		if overlapping then
+			t.stay_timer = t.stay_timer + dt
+		else
+			t.stay_timer = 0
+		end
 	end
-	if not passes_dir(t, px, py, pw, ph, tx, ty, tw, th) then
+
+	t.inside = overlapping
+
+	local ready
+	if mode == Enums.trigger_mode.stay then
+		local stay = e:get("trigger_stay_duration")
+		ready = overlapping and t.stay_timer >= stay.value
+	else
+		ready = t.pass_count >= passes_required(e)
+	end
+
+	if not ready then
 		return
 	end
 
 	local on_trigger = e:get("on_trigger")
-	if t.once then
-		t.fired = true
-	end
-	world:emit(on_trigger.signal, e_player, e, unpack(on_trigger.args))
+	emit_trigger(world, e_player, e, t, on_trigger)
 end
 
 function Trigger:init(world)
@@ -61,7 +115,7 @@ function Trigger:update(dt)
 	local p_center, p_half = center_half_from_rect(px, py, pw, ph)
 
 	for _, e in ipairs(self.pool) do
-		try_emit_trigger(self.world, e_player, e, p_center, p_half, px, py, pw, ph)
+		try_emit_trigger(self.world, e_player, e, p_center, p_half, px, py, pw, ph, dt)
 	end
 end
 
@@ -71,7 +125,9 @@ function Trigger:arm_trigger(key)
 	if not e or not e:has("trigger") then
 		return
 	end
-	e:get("trigger").fired = false
+	local t = e:get("trigger")
+	t.fired = false
+	reset_trigger_progress(t)
 	e:give("trigger_enabled")
 end
 
@@ -142,8 +198,16 @@ if DEV then
 			size.h, _, _ = UIWrapper.edit_range("h", size.h, 1, 2048, true)
 
 			Slab.Text("signal: " .. on_trigger.signal)
+			Slab.Text("mode: " .. t.mode)
 			Slab.Text("dir: " .. tostring(t.dir))
 			Slab.Text("once: " .. tostring(t.once))
+			Slab.Text("passes_required: " .. tostring(passes_required(e)))
+			Slab.Text("pass_count: " .. tostring(t.pass_count))
+			Slab.Text(
+				"stay_duration: "
+					.. tostring(e:has("trigger_stay_duration") and e:get("trigger_stay_duration").value or "—")
+			)
+			Slab.Text("stay_timer: " .. tostring(t.stay_timer))
 			Slab.Text("fired: " .. tostring(t.fired))
 			Slab.Text("enabled: " .. tostring(e:has("trigger_enabled")))
 
@@ -157,6 +221,7 @@ if DEV then
 			Slab.SameLine()
 			if Slab.Button("Reset fired") then
 				t.fired = false
+				reset_trigger_progress(t)
 			end
 		else
 			Slab.Text("No trigger selected")

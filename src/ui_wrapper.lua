@@ -63,7 +63,7 @@ end
 function UIWrapper.edit_range_table(id, range, min, max, is_int)
 	assert:type(id, T_STR)
 	assert:type(range, T_TAB)
-	assert:type(is_int, T_BOO)
+	assert:type_or_nil(is_int, T_BOO)
 	local vmin, cmin, _ = UIWrapper.edit_range(id .. ".min", range.min, min, max, is_int)
 	range.min = vmin
 	local vmax, cmax, _ = UIWrapper.edit_range(id .. ".max", range.max, min, max, is_int)

@@ -95,14 +95,19 @@ function Path:update(dt)
 	assert:type(dt, T_NUM)
 	for _, e in ipairs(self.pool_move) do
 		local path = e:get("path")
-		local points, _ = self:get_points(e)
+		local points, high = self:get_points(e)
 
 		local reached
 		if e:has("apply_bezier_curve") then
 			if not points then
-				path.current_point = path.current_point + 1
-				if path.current_point > path.n_points then
+				path.current_point = math.min(path.current_point + 1, path.n_points)
+				if path.current_point >= path.n_points then
 					path.current_point = 1
+					if e:has("path_loop") then
+						local p = path.points[1]
+						local pos = e:get("pos")
+						pos.x, pos.y = p.x, p.y
+					end
 				end
 				reached = false
 			else
@@ -113,12 +118,15 @@ function Path:update(dt)
 		end
 
 		if reached then
-			path.current_point = path.current_point + 1
+			if not e:has("apply_bezier_curve") then
+				high = path.current_point + 1
+			end
+			path.current_point = high
 
-			if path.current_point > path.n_points then
+			if path.current_point >= path.n_points then
 				path.current_point = 1
 
-				if e:has("path_repeat") then
+				if e:has("path_repeat") or e:has("path_loop") then
 					local p = path.points[1]
 					local pos = e:get("pos")
 					pos.x, pos.y = p.x, p.y

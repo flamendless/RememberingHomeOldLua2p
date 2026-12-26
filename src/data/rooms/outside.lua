@@ -6,6 +6,8 @@ return {
 
 	bounds = {
 		ground = { height = 48 },
+		left = { width = 28, height = 72 },
+		right = { width = 52, height = 72 },
 	},
 
 	navigation = {
@@ -93,14 +95,14 @@ return {
 				key = "trigger_house_window",
 				at = { x = 286, anchor_y = "ground_top", y_offset = -72 },
 				size = { 24, 72 },
-				dir = -1,
+				mode = Enums.trigger_mode.collide,
 				signal = "ev_tutorial_house_window",
 			},
 			{
 				key = "trigger_reach_shed",
 				at = { x = 0, anchor_y = "ground_top", y_offset = -72 },
 				size = { 24, 72 },
-				dir = -1,
+				mode = Enums.trigger_mode.collide,
 				signal = "ev_tutorial_reach_shed",
 			},
 			{

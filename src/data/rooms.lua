@@ -47,6 +47,22 @@ function Rooms.player_foot_y(room_id, room_h)
 	return Rooms.ground_top_y(room_id, room_h) - Data.Colliders.player.h
 end
 
+function Rooms.wall_band_rect(room_id, room_w, room_h, side)
+	assert:type(room_id, T_STR)
+	assert:type(room_w, T_NUM)
+	assert:type(room_h, T_NUM)
+	assert:type(side, T_STR)
+	assert(side == "left" or side == "right", side)
+	local b = Rooms.get_bounds(room_id)
+	local seg = b[side]
+	assert(seg and seg.width, side)
+	local sw = seg.width
+	local sh = seg.height or room_h
+	local sy = seg.height and (Rooms.ground_top_y(room_id, room_h) - sh) or 0
+	local sx = (side == "left") and (seg.x or 0) or (room_w - sw)
+	return sx, sy, sw, sh
+end
+
 function Rooms.left_width(room_id, opt)
 	assert:type(room_id, T_STR)
 	assert:type(opt, T_TAB)

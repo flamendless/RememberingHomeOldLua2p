@@ -106,13 +106,20 @@ function Room:spawn_exterior_triggers(state_id, triggers)
 		if at.anchor_y then
 			y = trigger_anchor_y(state_id, room_h, at.anchor_y, at.y_offset)
 		end
-		Concord.entity(self.world)
-			:give("key", t.key)
-			:give("id", t.key)
-			:give("pos", at.x, y)
-			:give("size", t.size[1], t.size[2])
-			:give("trigger", t.dir)
-			:give("on_trigger", t.signal)
+		Concord.entity(self.world):assemble(
+			Assemblages.Outside.zone_trigger,
+			t.key,
+			at.x,
+			y,
+			t.size[1],
+			t.size[2],
+			t.signal,
+			t.dir,
+			t.once,
+			t.mode,
+			t.passes,
+			t.stay_duration
+		)
 	end
 	for _, t in ipairs(triggers) do
 		spawn_one(t)
@@ -136,7 +143,7 @@ function Room:load_exterior_from_doc(state_id)
 		for _, name in ipairs(ext.colliders) do
 			local recipe = Assemblages.Outside.colliders[name]
 			assert(recipe, name)
-			Concord.entity(self.world):assemble(recipe, w, h)
+			Concord.entity(self.world):assemble(recipe, state_id, w, h)
 		end
 	end
 
