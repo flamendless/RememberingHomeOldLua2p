@@ -59,6 +59,15 @@ AnimationDataPlayer.open_locked_door = {
 	n_frames = 7,
 }
 
+AnimationDataPlayer.walk_lighter = {
+	resource_id = "sheet_player_walk_lighter",
+	frames = { "1-4", 1, "1-4", 2 },
+	delay = 0.1,
+	rows_count = 2,
+	columns_count = 4,
+	n_frames = 8,
+}
+
 AnimationDataPlayer.open_lighter = {
 	resource_id = "sheet_player_lighter",
 	frames = { "1-6", 1, "1-5", 2 },

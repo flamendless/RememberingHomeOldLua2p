@@ -7,6 +7,8 @@ local FOOT_DUST = {
 	run_interval = 0.2,
 }
 
+local OPEN_LIGHTER_HOLD_FRAME = 9
+
 local function stop_body_motion(e)
 	assert:entity(e)
 	local body = e:get("body")
@@ -187,7 +189,7 @@ function PlayerController:anim_open_lighter(e)
 	end
 	obj:play(tag, Enums.anim_state.open_lighter, true)
 	obj:on("loop", function()
-		obj:goto_frame(9)
+		obj:goto_frame(OPEN_LIGHTER_HOLD_FRAME)
 	end)
 	e:give("override_animation")
 	self.world:getSystem(ECS.get_system_class("animation")):refresh_render(e)
@@ -279,7 +281,7 @@ function PlayerController:is_lighter_opening()
 	if obj.base_tag ~= Enums.anim_state.open_lighter then
 		return false
 	end
-	return obj.is_playing and math.floor(obj.anim8.position) < 9
+	return obj.is_playing and math.floor(obj.anim8.position) < OPEN_LIGHTER_HOLD_FRAME
 end
 
 function PlayerController:is_lighter_closing()
@@ -292,6 +294,83 @@ function PlayerController:is_lighter_closing()
 		return false
 	end
 	return animation.obj.base_tag == Enums.anim_state.close_lighter
+end
+
+function PlayerController:is_lighter_held()
+	local e = self.player
+	if not e or not self.on_lighter or not e:has("override_animation") then
+		return false
+	end
+	if not e:has("animation") then
+		return false
+	end
+	local obj = e:get("animation").obj
+	if obj.base_tag == Enums.anim_state.walk_lighter then
+		return true
+	end
+	if obj.base_tag ~= Enums.anim_state.open_lighter then
+		return false
+	end
+	return math.floor(obj.anim8.position) >= OPEN_LIGHTER_HOLD_FRAME
+end
+
+function PlayerController:override_blocks_movement()
+	if not self.player or not self.player:has("override_animation") then
+		return false
+	end
+	return not self:is_lighter_held()
+end
+
+function PlayerController:play_lighter_hold(e)
+	assert:entity(e)
+	local obj = e:get("animation").obj
+	local body = e:get("body")
+	local tag
+	if body.dir == -1 then
+		tag = Enums.anim_state.open_lighter_left
+	else
+		tag = Enums.anim_state.open_lighter
+	end
+	if obj.current_tag == tag and obj.base_tag == Enums.anim_state.open_lighter then
+		return
+	end
+	obj:play(tag, Enums.anim_state.open_lighter, true)
+	obj:goto_frame(OPEN_LIGHTER_HOLD_FRAME)
+	obj:on("loop", function()
+		obj:goto_frame(OPEN_LIGHTER_HOLD_FRAME)
+	end)
+	self.world:getSystem(ECS.get_system_class("animation")):refresh_render(e)
+end
+
+function PlayerController:play_walk_lighter(e)
+	local obj = e:get("animation").obj
+	local body = e:get("body")
+	local tag
+	if body.dir == -1 then
+		tag = Enums.anim_state.walk_lighter_left
+	else
+		tag = Enums.anim_state.walk_lighter
+	end
+	if obj.current_tag == tag then
+		return
+	end
+	obj:play(tag, Enums.anim_state.walk_lighter, true)
+	self.world:getSystem(ECS.get_system_class("animation")):refresh_render(e)
+end
+
+function PlayerController:update_lighter_held_animation()
+	local e = self.player
+	local is_running = e:get("is_running")
+	if is_running then
+		is_running.value = false
+	end
+	local moving = e:get("body").dx ~= 0 and not self:is_pressed_into_wall()
+	if moving then
+		self:play_walk_lighter(e)
+		return Enums.anim_state.walk_lighter
+	end
+	self:play_lighter_hold(e)
+	return Enums.anim_state.open_lighter
 end
 
 function PlayerController:spawn_player(fn)
@@ -324,6 +403,9 @@ function PlayerController:player_stop()
 	self.last_desired_dir = 0
 	stop_body_motion(self.player)
 	if self.player:has("override_animation") then
+		if self:is_lighter_held() then
+			self:play_lighter_hold(self.player)
+		end
 		return
 	end
 	local anim_name = self:player_update_animation()
@@ -406,24 +488,32 @@ function PlayerController:update(dt)
 			self.foot_dust_timer = 0
 			return
 		end
-		if self.player:has("override_animation") then
+		if self:override_blocks_movement() then
 			stop_body_motion(self.player)
 			self.foot_dust_timer = 0
 			return
 		end
-		local anim_name = self:player_update_animation()
+		local anim_name
+		if self:is_lighter_held() then
+			anim_name = self:update_lighter_held_animation()
+		else
+			anim_name = self:player_update_animation()
+		end
 		self.world:emit("update_speed_data", self.player, anim_name)
 		self:update_foot_dust(dt)
 		return
 	end
 
-	if self.player:has("override_animation") then
+	if self:override_blocks_movement() then
 		stop_body_motion(self.player)
 		self.foot_dust_timer = 0
 		return
 	end
 	if not self.player:has("can_move") then
 		stop_body_motion(self.player)
+		if self:is_lighter_held() then
+			self:play_lighter_hold(self.player)
+		end
 		self.foot_dust_timer = 0
 		return
 	end
@@ -432,7 +522,12 @@ function PlayerController:update(dt)
 	local body = self.player:get("body")
 	body.dx = 0
 
-	if self.player:has("can_run") then
+	if self:is_lighter_held() then
+		local is_running = self.player:get("is_running")
+		if is_running then
+			is_running.value = false
+		end
+	elseif self.player:has("can_run") then
 		local is_running = self.player:get("is_running")
 		is_running.value = Inputs.down(Enums.input.run_mod)
 	end
@@ -518,7 +613,10 @@ function PlayerController:update(dt)
 		end
 	end
 
-	if self.player:has("override_animation") then
+	if self:is_lighter_held() then
+		local anim_name = self:update_lighter_held_animation()
+		self.world:emit("update_speed_data", self.player, anim_name)
+	elseif self.player:has("override_animation") then
 		stop_body_motion(self.player)
 	else
 		local anim_name = self:player_update_animation()

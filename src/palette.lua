@@ -69,6 +69,7 @@ Palette.diffuse = {
 	firefly = { 3, 2.5, 0 },
 	car_headlight_pl = { 5, 4.5, 2.3 },
 	car_headlight_sl = { 3, 3, 1 },
+	car_headlight_pool = { 1.5, 1.5, 0.5 },
 	door_pl = { 1.62, 1.46, 1.06 },
 	door_sl = { 4, 4, 1 },
 	door_pl_front = { 1.377, 1.241, 0.901 },

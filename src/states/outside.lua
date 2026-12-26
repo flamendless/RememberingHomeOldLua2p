@@ -60,7 +60,7 @@ function Outside:state_setup()
 
 	--setup end of headlights
 	local bx, by = 585, 323
-	local color = Palette.get_diffuse("car_headlight_sl")
+	local color = Palette.get_diffuse("car_headlight_pool")
 	local ix, iy = 10, 1
 	for i = 1, 4 do
 		local r, s
@@ -97,13 +97,16 @@ function Outside:state_init()
 			self.world:emit("toggle_component", e_player, Enums.player_cap.can_interact, true)
 			self.world:emit("camera_follow", e_player, 0.25)
 			self.camera:setScale(3)
+			if Save.data.shed_generator.inspected or Save.data.outside_intro_done then
+				self:open_backdoor()
+				self:open_shed_door()
+			end
 			local player_pos = e_player:get("pos")
 			self.camera:setPosition(player_pos.x, player_pos.y)
 			self.camera:setScale(3)
 			self.e_player = e_player
 		end)
 		Fade.set_alpha(0)
-		self:open_backdoor()
 		return
 	end
 
@@ -181,49 +184,12 @@ function Outside:state_init()
 		self.world:emit("set_camera_transform", self.camera, { x = 0, y = 0, scale = 6 })
 
 		self.world:emit("tle_log", "start fade in")
-		Flux.to(self.overlay, 4, { [4] = 0 }):oncomplete(function()
+		Flux.to(self.overlay, 2, { [4] = 0 }):oncomplete(function()
 			self.overlay_flag = false
 			self.world:emit("tle_log", "end fade in")
 		end)
 
 		self.world:emit("tle_log", "start camera pan and zoom")
-		local dt_cam = {}
-		dt_cam.x, dt_cam.y = self.camera:getPosition()
-		dt_cam.scale = self.camera:getScale()
-		Flux.to(dt_cam, 6, { x = 532, y = 235, scale = 5 })
-			:delay(2)
-			:onupdate(function()
-				self.world:emit("set_camera_transform", self.camera, {
-					x = dt_cam.x,
-					y = dt_cam.y,
-					scale = dt_cam.scale,
-				})
-			end)
-			:oncomplete(function()
-				self.timeline:Unpause()
-			end)
-		self.timeline:Pause()
-
-		Flux.to(dt_cam, 10, { x = 720, y = 263, scale = 3 })
-			:onupdate(function()
-				self.camera:setPosition(dt_cam.x, dt_cam.y)
-				self.camera:setScale(dt_cam.scale)
-			end)
-			:oncomplete(function()
-				self.timeline:Unpause()
-			end)
-		self.timeline:Pause()
-
-		self.world:emit("tle_log", "begin rain fade")
-		self:start_rain_fade()
-		self.timeline:Pause()
-
-		self.world:emit("tle_log", "car light flicker")
-		self:start_car_headlight_flicker(nil, { end_on = true })
-		self.timeline:Pause()
-
-		-- self.world:emit("tle_log", "show player")
-		-- local dur_camera_follow = 1.5
 		local e_player
 		self.world:emit("spawn_player", function(e)
 			e_player = e
@@ -232,10 +198,13 @@ function Outside:state_init()
 			self.world:emit("toggle_component", e_player, Enums.player_cap.can_move, false)
 			self.world:emit("toggle_component", e_player, Enums.player_cap.can_interact, false)
 		end)
+		local player_pos = e_player:get("pos")
+		local dt_cam = {}
 		dt_cam.x, dt_cam.y = self.camera:getPosition()
 		dt_cam.scale = self.camera:getScale()
-		local player_pos = e_player:get("pos")
-		Flux.to(dt_cam, 3, { x = player_pos.x, y = player_pos.y + 72, scale = 4 })
+		Flux.to(dt_cam, 4.5, { x = player_pos.x, y = player_pos.y + 72, scale = 4 })
+			:ease(Enums.ease.sineinout)
+			:delay(0.5)
 			:onupdate(function()
 				self.world:emit("set_camera_transform", self.camera, {
 					x = dt_cam.x,
@@ -244,10 +213,13 @@ function Outside:state_init()
 				})
 			end)
 			:oncomplete(function()
-				--INFO: this block is the start of "after all the animations and cutscenes"
-				-- self.world:emit("camera_follow", e_player, dur_camera_follow)
+				self.world:emit("tle_log", "begin rain fade")
+				self:start_rain_fade()
+				self.world:emit("tle_log", "car light flicker")
+				self:start_car_headlight_flicker(function() end, { end_on = true })
 				self.world:emit("start_tutorial_timeline")
 				self.world:emit("tle_log", "outside intro complete")
+				self.timeline:Unpause()
 			end)
 		self.timeline:Pause()
 	end)
