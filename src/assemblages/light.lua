@@ -126,6 +126,15 @@ function Light.lighter_flame(e, power)
 		:give("light_ramp")
 end
 
+function Light.lighter_floor_spill(e, power)
+	assert:entity(e)
+	assert:type(power, T_NUM)
+
+	Light.point(e, 0, 0, 6, power, Palette.get_diffuse("lighter_flame"))
+	e:give("id", "lighter_floor_spill_pl")
+		:give("light_disabled")
+end
+
 function Light.player_ambient(e, power, diffuse_key)
 	assert:entity(e)
 	assert:type(power, T_NUM)

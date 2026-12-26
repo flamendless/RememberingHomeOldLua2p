@@ -207,12 +207,20 @@ function Outside.lights.sl_car_headlight(e, id)
 		:give("light_rings")
 end
 
+local function maybe_disable_door_light(e)
+	if not Save.data.shed_generator.on then
+		e:give("light_disabled")
+	end
+end
+
 function Outside.lights.pl_backdoor(e, id)
 	assert:entity(e)
 	assert:type(id, T_STR)
 	e:assemble(Assemblages.Light.point, 498, 292, 62, 72, Palette.get_diffuse("door_pl"))
 		:give("id", id)
+		:give("key", id)
 		-- :give("light_rings")
+	maybe_disable_door_light(e)
 end
 
 function Outside.lights.sl_backdoor(e, id)
@@ -228,23 +236,44 @@ function Outside.lights.sl_backdoor(e, id)
 		Palette.get_diffuse("door_sl")
 	)
 		:give("id", id)
+		:give("key", id)
 		-- :give("light_rings")
+	maybe_disable_door_light(e)
 end
 
 function Outside.lights.pl_frontdoor(e, id)
 	assert:entity(e)
 	assert:type(id, T_STR)
-	e:assemble(Assemblages.Light.point, 368, 262, 62, 72, Palette.get_diffuse("door_pl"))
+	e:assemble(
+		Assemblages.Light.point,
+		368,
+		259,
+		62,
+		72,
+		Palette.get_diffuse("door_pl_front")
+	)
 		:give("id", id)
+		:give("key", id)
 		-- :give("light_rings")
+	maybe_disable_door_light(e)
 end
 
 function Outside.lights.sl_frontdoor(e, id)
 	assert:entity(e)
 	assert:type(id, T_STR)
-	e:assemble(Assemblages.Light.spot, 368, 221, 4, { 0, 1, -1, 0.73 }, 64, Palette.get_diffuse("door_sl"))
+	e:assemble(
+		Assemblages.Light.spot,
+		368,
+		218,
+		4,
+		{ 0, 1, -0.8, 0.77 },
+		64,
+		Palette.get_diffuse("door_sl_front")
+	)
 		:give("id", id)
+		:give("key", id)
 		-- :give("light_rings")
+	maybe_disable_door_light(e)
 end
 
 Outside.glows.car = function(world)

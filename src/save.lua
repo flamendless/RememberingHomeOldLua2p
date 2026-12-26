@@ -3,6 +3,10 @@ local Save = {
 		splash_done = false,
 		intro_done = false,
 		outside_intro_done = false,
+		shed_generator = {
+			inspected = false,
+			on = false,
+		},
 		events = {},
 	},
 	checkpoints = {},

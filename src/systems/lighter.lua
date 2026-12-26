@@ -3,6 +3,11 @@ local Lighter = Concord.system({
 })
 
 local FLAME_POWER = 26
+local FLOOR_SPILL_POWER = 52
+local FLOOR_SPILL_OFFSET_X = 6
+local FLOOR_SPILL_OFFSET_Y = 51
+local FLOOR_SPILL_Z = 6
+local FLOOR_SPILL_DIFFUSE_SCALE = 0.62
 local FLAME_FRAME = 8
 local EMPTY_OPEN_FRAME = 8
 local SPARK_FRAME_MIN = 6
@@ -10,8 +15,19 @@ local SPARK_FRAME_MAX = 7
 local WICK_X = 52
 local WICK_Y = 15
 
+local WALK_LIGHTER_BOB_DOWN = { [1] = true, [5] = true }
+local WALK_EXTINGUISH_GRACE = 0.5
+local WALK_EXTINGUISH_INTERVAL = 0.45
+
 local FT = Enums.lighter_fuel_tier
 local SI = Enums.lighter_spark_intensity
+
+local WALK_EXTINGUISH_CHANCE = {
+	[FT.full] = 0.15,
+	[FT.medium] = 0.25,
+	[FT.low] = 0.35,
+	[FT.critical] = 0.50,
+}
 
 local IGNITION_SEQUENCES = {
 	[FT.full] = {
@@ -48,12 +64,15 @@ function Lighter:init(world)
 	self.e_lighter = nil
 	self.e_player = nil
 	self.e_flame = nil
+	self.e_floor_spill = nil
 	self.ignition_complete = true
 	self.ignition_timer = 0
 	self.ignition_steps = nil
 	self.ignition_step_idx = 1
 	self.pending_ignition_spark = nil
 	self.pause_open_at_frame = nil
+	self.walk_lit_time = 0
+	self.walk_extinguish_roll = 0
 end
 
 function Lighter:spawn_lighter(e_player)
@@ -73,6 +92,9 @@ function Lighter:spawn_lighter(e_player)
 			[11] = 0.99,
 		})
 		:give("flame_instability")
+
+	self.e_floor_spill = Concord.entity(self.world)
+		:assemble(Assemblages.Light.lighter_floor_spill, FLOOR_SPILL_POWER)
 
 	self.world:setResource("e_lighter", self.e_lighter)
 	self.sparks = ParticleSystems.LighterSpark()
@@ -100,6 +122,9 @@ function Lighter:is_flame_frame_lit()
 	if tag == Enums.anim_state.open_lighter or tag == Enums.anim_state.open_lighter_left then
 		return frame >= FLAME_FRAME
 	end
+	if tag == Enums.anim_state.walk_lighter or tag == Enums.anim_state.walk_lighter_left then
+		return true
+	end
 	if tag == Enums.anim_state.close_lighter or tag == Enums.anim_state.close_lighter_left then
 		return frame < FLAME_FRAME
 	end
@@ -126,7 +151,78 @@ function Lighter:wick_world_pos(e_player)
 	assert(e_player:has("player") and e_player:has("pos"), e_player)
 	local pos = e_player:get("pos")
 	local sx, sy, ox, oy = Helper.get_animation_draw_params(e_player)
-	return pos.x + (WICK_X - ox) * sx, pos.y + (WICK_Y - oy) * sy
+	local wick_y = WICK_Y
+	if e_player:has("animation") then
+		local obj = e_player:get("animation").obj
+		if obj.base_tag == Enums.anim_state.walk_lighter then
+			local frame = math.floor(obj.anim8.position)
+			if not WALK_LIGHTER_BOB_DOWN[frame] then
+				wick_y = WICK_Y - 1
+			end
+		end
+	end
+	return pos.x + (WICK_X - ox) * sx, pos.y + (wick_y - oy) * sy
+end
+
+function Lighter:is_player_walking_with_lighter()
+	local e = self.e_player
+	if not e or not e:has("body") or not e:has("animation") then
+		return false
+	end
+	if e:get("animation").obj.base_tag ~= Enums.anim_state.walk_lighter then
+		return false
+	end
+	return e:get("body").dx ~= 0
+end
+
+function Lighter:reset_walk_extinguish()
+	self.walk_lit_time = 0
+	self.walk_extinguish_roll = 0
+end
+
+function Lighter:update_walk_extinguish(dt)
+	assert:type(dt, T_NUM)
+	if not self:should_show_flame() or not self:is_player_walking_with_lighter() then
+		self:reset_walk_extinguish()
+		return
+	end
+
+	local flame_health = self.e_flame:get("flame_health")
+	if flame_health and flame_health.health <= 0 then
+		self:reset_walk_extinguish()
+		return
+	end
+
+	self.walk_lit_time = self.walk_lit_time + dt
+	if self.walk_lit_time < WALK_EXTINGUISH_GRACE then
+		return
+	end
+
+	self.walk_extinguish_roll = self.walk_extinguish_roll + dt
+	if self.walk_extinguish_roll < WALK_EXTINGUISH_INTERVAL then
+		return
+	end
+	self.walk_extinguish_roll = self.walk_extinguish_roll - WALK_EXTINGUISH_INTERVAL
+
+	local tier = self:resolve_fuel_tier()
+	local chance = WALK_EXTINGUISH_CHANCE[tier and tier.id or FT.full]
+	if not chance then
+		return
+	end
+	if love.math.random() < chance then
+		self:extinguish_from_walking()
+	end
+end
+
+function Lighter:extinguish_from_walking()
+	self:reset_walk_extinguish()
+	local windable = self.e_flame:get("flame_windable")
+	if windable then
+		windable.extinguished = true
+	end
+	self:emit_instability_sparks()
+	self.world:emit("play_sound_on_player", Enums.sfx.lighter_empty)
+	self.world:emit("on_flame_blown_out", self.e_flame)
 end
 
 function Lighter:request_close()
@@ -429,6 +525,7 @@ function Lighter:update(dt)
 	self:update_ignition_sparks()
 	self:update_open_pause()
 	self:update_instability(dt)
+	self:update_walk_extinguish(dt)
 
 	if self.sparks then
 		self.sparks:update(dt)
@@ -438,6 +535,56 @@ function Lighter:update(dt)
 		self.e_flame:remove("flame_suppressed")
 	else
 		self.e_flame:give("flame_suppressed")
+	end
+
+	self:update_floor_spill()
+end
+
+function Lighter:update_floor_spill()
+	if not self.e_floor_spill or not self.e_player or not self.e_flame then
+		return
+	end
+
+	local flame_health = self.e_flame:get("flame_health")
+	local has_fuel = (not flame_health) or flame_health.health > 0
+	local windable = self.e_flame:get("flame_windable")
+	local not_extinguished = (not windable) or not windable.extinguished
+	local show_spill = self:should_show_flame() and has_fuel and not_extinguished
+
+	if not show_spill then
+		if not self.e_floor_spill:has("light_disabled") then
+			self.world:emit("set_light_enabled", self.e_floor_spill, false)
+		end
+		return
+	end
+
+	local ppos = self.e_player:get("pos")
+	local dir = self.e_player:get("body").dir
+	local anchor = self.e_flame:get("flame_anchor")
+	local sp = self.e_floor_spill:get("pos")
+	sp.x = anchor.base_x + FLOOR_SPILL_OFFSET_X * dir
+	sp.y = ppos.y + FLOOR_SPILL_OFFSET_Y
+	sp.z = FLOOR_SPILL_Z
+
+	local fd = self.e_flame:get("diffuse").value
+	local sd = self.e_floor_spill:get("diffuse").value
+	sd[1] = fd[1] * FLOOR_SPILL_DIFFUSE_SCALE
+	sd[2] = fd[2] * FLOOR_SPILL_DIFFUSE_SCALE
+	sd[3] = fd[3] * FLOOR_SPILL_DIFFUSE_SCALE
+
+	local flame_pl = self.e_flame:get("point_light")
+	local spill_pl = self.e_floor_spill:get("point_light")
+	if flame_pl and spill_pl then
+		local ratio = mathx.clamp(flame_pl.value / FLAME_POWER, 0, 1.2)
+		spill_pl.value = FLOOR_SPILL_POWER * ratio
+	end
+
+	if self.e_floor_spill:has("light_disabled") then
+		self.world:emit("set_light_enabled", self.e_floor_spill, true)
+	end
+	if self.e_floor_spill:has("light_id") then
+		self.world:emit("update_light_pos", self.e_floor_spill)
+		self.world:emit("update_light_diffuse", self.e_floor_spill)
 	end
 end
 

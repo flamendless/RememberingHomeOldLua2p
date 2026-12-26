@@ -85,7 +85,9 @@ Enums.anim_state = Enum(
 	"open_lighter",
 	"open_lighter_left",
 	"close_lighter",
-	"close_lighter_left"
+	"close_lighter_left",
+	"walk_lighter",
+	"walk_lighter_left"
 )
 
 Enums.enemy_type = Enum("suit")
@@ -219,7 +221,9 @@ Enums.item_id = Enum(
 	"frontdoor_key",
 	"storage_room_drawer_key",
 	"lighter1",
-	"lighter2"
+	"lighter2",
+	"diesel_jug",
+	"hand_crank"
 )
 
 Enums.player_cap = Enum(
