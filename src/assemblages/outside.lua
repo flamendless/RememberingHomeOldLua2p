@@ -39,7 +39,6 @@ end
 
 local TUTORIAL_SIGN_CAR_X = 781
 local TUTORIAL_SIGN_Z = 4
-local TUTORIAL_SIGN_TEXT_SCALE = 0.22
 
 function Outside.tutorial_triggers(world)
 	assert:world(world)
@@ -88,28 +87,14 @@ function Outside.tutorial_walk_sign(world)
 	local sign = Resources.data.images.sign
 	local sw, sh = sign:getDimensions()
 
-	local sign_e = world:getEntityByKey("tutorial_walk_sign")
-	if not sign_e then
-		sign_e = Concord.entity(world)
+	if not world:getEntityByKey("tutorial_walk_sign") then
+		Concord.entity(world)
 			:give("key", "tutorial_walk_sign")
 			:give("id", "tutorial_walk_sign")
 			:give("sprite", "sign", "images")
 			:give("pos", bx, by)
 			:give("bounding_box", bx, by, sw, sh)
 			:give("z_index", TUTORIAL_SIGN_Z, false)
-	end
-
-	if not world:getEntityByKey("tutorial_walk_sign_text") then
-		Concord.entity(world)
-			:give("key", "tutorial_walk_sign_text")
-			:give("id", "tutorial_walk_sign_text")
-			:give("static_text", " ")
-			:give("font", "dialogue")
-			:give("anchor", sign_e, Enums.anchor.left, Enums.anchor.top)
-			:give("pos", bx, by)
-			:give("transform", 0, TUTORIAL_SIGN_TEXT_SCALE, TUTORIAL_SIGN_TEXT_SCALE, 0, 0)
-			:give("color", { 0.95, 0.94, 0.98, 1 })
-			:give("z_index", TUTORIAL_SIGN_Z + 1, false)
 			:give("hidden")
 	end
 end

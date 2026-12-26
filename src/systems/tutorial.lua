@@ -1006,18 +1006,10 @@ function Tutorial:state_update(dt)
 end
 
 function Tutorial:reveal_walk_sign_text()
-	local e = self.world:getEntityByKey("tutorial_walk_sign_text")
+	local e = self.world:getEntityByKey("tutorial_walk_sign")
 	if not e then
 		return
 	end
-	local label = string.format(
-		"Walk with\n%s/%s",
-		action_label(Enums.input.left),
-		action_label(Enums.input.right)
-	)
-	local static_text = e:get("static_text")
-	static_text.value = label
-	static_text.obj = love.graphics.newText(e:get("font").value, label)
 	e:remove("hidden")
 end
 

@@ -85,4 +85,13 @@ AnimationData.outside_splashes_low = {
 	start_frame = love.math.random(1, 11),
 }
 
+AnimationData.tutorial_window_scratch = {
+	resource_id = "sheet_window_scratch",
+	frames = { "1-4", 1, "1-4", 2, "1-3", 3 },
+	delay = 0.085,
+	rows_count = 3,
+	columns_count = 4,
+	n_frames = 11,
+}
+
 return AnimationData

@@ -116,6 +116,7 @@ ResourcesList[G.Outside] = {
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "sign",             "res/textures/sign.png" },
+		{ "sheet_window_scratch", "res/textures/sheet_window_scratch.png" },
 		unpack(textures),
 	},
 	[Enums.resource_bucket.array_images] = {
@@ -152,6 +153,7 @@ ResourcesList[G.Shed] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
+		{ "shed_lighter_hint", "res/textures/shed_lighter_hint.png" },
 		unpack(textures),
 	},
 	[Enums.resource_bucket.array_images] = {
