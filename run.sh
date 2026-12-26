@@ -15,7 +15,11 @@ dir_res_atlases="./res/images/atlases"
 dir_source=src
 
 dir_sub=(assemblages components shaders states systems)
-appdata=~/.local/share/love/rememberinghome
+love_identity=rememberinghome
+case "$(uname)" in
+	Darwin) appdata="$HOME/Library/Application Support/LOVE/$love_identity" ;;
+	*)      appdata="$HOME/.local/share/love/$love_identity" ;;
+esac
 
 meta_exclude_modules=(
 	spec docs example test rockspecs main.lua .travis
@@ -153,7 +157,20 @@ function clean()
 function clean_logs()
 {
 	echo "cleaning $appdata..."
-	rm $appdata/* && echo "removed $appdata"
+	rm -f "$appdata"/* && echo "removed logs in $appdata"
+}
+
+function clean_save()
+{
+	local save_data="$appdata/save_data"
+	local data_store="$appdata/data_store"
+	echo "removing save data in $appdata..."
+	rm -f "$save_data" "$data_store"
+	if [ -e "$save_data" ] || [ -e "$data_store" ]; then
+		echo "failed to remove save files (check permissions)"
+		return 1
+	fi
+	echo "removed save_data and data_store"
 }
 
 function init()
@@ -291,7 +308,7 @@ function lovebuild() {
 
 if [ $# -eq 0 ]; then
 	echo "Must pass command:"
-	echo "  init, rebuild, clean, run, dev [--start=STATE], test"
+	echo "  init, rebuild, clean, clean_save, clean_logs, run, dev [--start=STATE], test"
 	echo "  --start examples: --start=Splash, --start=Menu, --start=Shed"
 	echo "  gen_atlas, gen_bg_assets, copy_res, copy_modules, new_room, check"
 else

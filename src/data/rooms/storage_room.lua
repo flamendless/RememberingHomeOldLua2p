@@ -161,7 +161,7 @@ return {
 			interval = { min = 12, max = 30 },
 			events = {
 				{ type = "lightning", weight = 1, opts = {} },
-				{ type = "sound", weight = 2, opts = { source = "static", volume = 0.3, on_player = true } },
+				{ type = "sound", weight = 2, opts = { preset = "ambient_static" } },
 				{ type = "dust_ceiling", weight = 3, opts = { key = "ceiling_main" } },
 				{
 					type = "light_wind_pass",
@@ -178,7 +178,7 @@ return {
 			once = true,
 			save_key = "storage_intro",
 			steps = {
-				{ delay = 2.0, type = "sound", opts = { source = "static", volume = 0.25, on_player = true } },
+				{ delay = 2.0, type = "sound", opts = { preset = "ambient_static" } },
 				{ delay = 0.5, type = "dust_ceiling", opts = { key = "ceiling_main" } },
 				{ delay = 1.5, type = "lightning", opts = {} },
 				{

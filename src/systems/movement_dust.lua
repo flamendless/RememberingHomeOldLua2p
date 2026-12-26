@@ -26,8 +26,14 @@ function MovementDust:player_moving(e_player)
 	assert:entity(e_player)
 	assert:entity(e_player)
 	assert(e_player:has("player") and e_player:has("body"), e_player)
-	if e_player:has("hit_wall") or e_player:has("override_animation") then
+	if e_player:has("hit_wall") then
 		return false
+	end
+	if e_player:has("override_animation") then
+		local pc = self.world:getSystem(ECS.get_system_class("player_controller"))
+		if not pc or pc.player ~= e_player or not pc:is_lighter_held() then
+			return false
+		end
 	end
 
 	return e_player:get("body").dx ~= 0

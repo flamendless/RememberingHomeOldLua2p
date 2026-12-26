@@ -43,14 +43,22 @@ function Audio.set_listener(x, y, dir)
 end
 
 function Audio.resolve_source(source_or_id)
+	if type(source_or_id) == T_USR then
+		return assert:source(source_or_id)
+	end
 	assert:type(source_or_id, T_STR)
-	if type(source_or_id) == T_USR and source_or_id:type() == "Source" then
-		return source_or_id
+
+	local bucket = Resources.data.sources
+	if not bucket then
+		Log.warn("audio source stubbed (no bucket):", source_or_id)
+		return nil
 	end
-	if type(source_or_id) == T_STR and Resources.data.sources then
-		return Resources.data.sources[source_or_id]
+	local src = rawget(bucket, source_or_id)
+	if not src then
+		Log.warn("audio source stubbed (not loaded):", source_or_id)
+		return nil
 	end
-	return nil
+	return src
 end
 
 function Audio.play_positional(template, x, y, opts)

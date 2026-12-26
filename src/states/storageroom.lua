@@ -1,6 +1,16 @@
 local StorageRoom = Concord.system()
 
 SceneBootstrap.define_interior_state(StorageRoom, Enums.game_state.StorageRoom, {
+	on_setup = function(self)
+		SceneBootstrap.spawn_world_pickup(self.world, {
+			item_id = Enums.item_id.diesel_jug,
+			image_id = "diesel_jug",
+			x = 244,
+			y = 93,
+			z = 6,
+			event = "ev_pickup_diesel_jug",
+		})
+	end,
 	on_player = function(self, e_player)
 		self.e_player = e_player
 	end,
@@ -43,6 +53,17 @@ function StorageRoom:search_shelf(e, dialogues_t)
 	else
 		TODO("get item")
 	end
+end
+
+function StorageRoom:ev_pickup_diesel_jug(e_player, e_item)
+	assert:entity(e_player)
+	assert:entity(e_item)
+	if not Items.has(Enums.item_id.diesel_jug) then
+		Items.add(Enums.item_id.diesel_jug)
+	end
+	e_player:remove("within_interactive")
+	self.world:emit("start_dialogue", e_player, e_player, "pickup_diesel_jug")
+	e_item:destroy()
 end
 
 function StorageRoom:check_drawer_key(e, dialogues_t)

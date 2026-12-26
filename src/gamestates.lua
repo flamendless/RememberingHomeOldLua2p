@@ -28,6 +28,7 @@ function GameStates.preload()
 		[rb.image_data] = {},
 		[rb.array_images] = {},
 		[rb.fonts] = {},
+		[rb.sources] = {},
 	}
 	local list = Resources.get_meta(GameStates.current_id)
 

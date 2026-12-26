@@ -82,8 +82,13 @@ end
 
 function Outside.tutorial_walk_sign(world)
 	assert:world(world)
+	if not Settings.current.tutorial then
+		return
+	end
+	local room = world:getResource("room_size")
+	assert(room, "room_size")
+	local ground_top = room.height - GROUND_H
 	local bx = TUTORIAL_SIGN_CAR_X - 104
-	local by = 256
 	local sign = Resources.data.images.sign
 	local sw, sh = sign:getDimensions()
 
@@ -92,8 +97,9 @@ function Outside.tutorial_walk_sign(world)
 			:give("key", "tutorial_walk_sign")
 			:give("id", "tutorial_walk_sign")
 			:give("sprite", "sign", "images")
-			:give("pos", bx, by)
-			:give("bounding_box", bx, by, sw, sh)
+			:give("transform", 0, 1, 1, 0.5, 1)
+			:give("pos", bx, ground_top)
+			:give("bounding_box", 0, 0, sw, sh)
 			:give("z_index", TUTORIAL_SIGN_Z, false)
 			:give("hidden")
 	end

@@ -62,6 +62,7 @@ function Registry.ensure_ready()
 		visibility = Data.Visibility,
 		atmosphere = Data.AtmosphericSpecs,
 		colliders = Data.Colliders,
+		sounds = Data.Sounds,
 	})
 
 	for state_id, raw in pairs(Data.RoomDocs) do

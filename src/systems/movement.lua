@@ -41,7 +41,7 @@ function Movement:update(dt)
 			body.dx = body.dir
 		end
 
-		if e:has("override_animation") then
+		if e:has("override_animation") and not self:lighter_held_allows_walk(e) then
 			body.dx = 0
 		elseif body.dx ~= 0 then
 			vel_x = e:get("speed").vx * body.dx * dt
@@ -51,6 +51,17 @@ function Movement:update(dt)
 		body.vel.x = body.vel_x
 		body.vel.y = body.vel_y
 	end
+end
+
+function Movement:lighter_held_allows_walk(e)
+	if not e:has("player") then
+		return false
+	end
+	local pc = self.world:getSystem(ECS.get_system_class("player_controller"))
+	if not pc or pc.player ~= e then
+		return false
+	end
+	return pc:is_lighter_held()
 end
 
 function Movement:update_speed_data(e, anim_name)

@@ -109,6 +109,7 @@ return {
 		"Save",
 		"Settings",
 		"Shaders",
+		"Sfx",
 		"UIWrapper",
 		"Utils",
 		"WindowMode",

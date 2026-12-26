@@ -33,6 +33,14 @@ local function prepare_clips(data, mods)
 	return data
 end
 
+local function bind_stop_on_last(self)
+	if self.stop_on_last then
+		self:on("loop", function()
+			self:pause_at_end()
+		end)
+	end
+end
+
 function Animation:new(clips, first, is_multi, stop_on_last)
 	assert:type(is_multi, T_BOO)
 	self.clips = clips
@@ -46,12 +54,9 @@ function Animation:new(clips, first, is_multi, stop_on_last)
 	self.frame = 1
 	self.frame_max = 0
 	self.dirty = true
+	self.stop_on_last = stop_on_last == true
 	self:_build(first, first)
-	if stop_on_last then
-		self:on("loop", function()
-			self:pause_at_end()
-		end)
-	end
+	bind_stop_on_last(self)
 end
 
 function Animation.get_multi_by_id(id, tbl)
@@ -201,6 +206,7 @@ function Animation:play(tag, base_tag, override)
 		return self
 	end
 	self.callbacks = {}
+	bind_stop_on_last(self)
 	self:_build(tag, base_tag)
 	self.anim8:gotoFrame(1)
 	self.frame = self.anim8.position

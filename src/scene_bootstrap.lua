@@ -77,6 +77,10 @@ function SceneBootstrap.interior_state_draw(state_sys, billboard_glow)
 		state_sys.world:emit("draw_billboard_glow", state_sys.camera)
 	end
 	state_sys.world:emit("end_deferred_lighting")
+	GameLayout.apply_camera(state_sys.camera)
+	love.graphics.setCanvas(state_sys.canvas.canvas)
+	state_sys.world:emit("draw_interior_overlays", state_sys.camera)
+	love.graphics.setCanvas()
 	state_sys.world:emit("apply_post_process", state_sys.canvas)
 	GameLayout.begin_screen_ui()
 	state_sys.world:emit("draw_ui")
@@ -112,12 +116,23 @@ function SceneBootstrap.bg_dimensions(doc)
 	return w * mult, h, mult
 end
 
+function SceneBootstrap.apply_scene_bgm(world, doc)
+	assert:world(world)
+	assert:type(doc, T_TAB)
+	Sfx.stop_bgm(world)
+	local bgm = doc.scene_config and doc.scene_config.bgm
+	if bgm then
+		Sfx.start_bgm(world, bgm)
+	end
+end
+
 function SceneBootstrap.setup_interior_camera(state_sys, state_id)
 	assert:system(state_sys)
 	assert:world(state_sys.world)
 	assert:type(state_id, T_STR)
 	local doc = Data.RoomRegistry.get_by_state(state_id)
 	assert(doc and doc.kind == Enums.room_kind.interior, state_id)
+	Sfx.stop_bgm(state_sys.world)
 	local rw, h, mult = SceneBootstrap.bg_dimensions(doc)
 
 	state_sys.canvas = Canvas.create_game_framebuffer()
@@ -148,10 +163,13 @@ function SceneBootstrap.setup_interior_camera(state_sys, state_id)
 	if cfg.ambiance_key then
 		world:emit("set_ambiance", Palette.get_diffuse(cfg.ambiance_key))
 	end
-	if cfg.visibility then
+	if not Save.data.shed_generator.on then
+		world:emit("set_visibility", true, cfg.visibility or Data.Visibility.dark_room)
+	elseif cfg.visibility and state_id == Enums.game_state.TotallyDarkRoom then
 		world:emit("set_visibility", true, cfg.visibility)
 	end
 	world:emit("set_draw", "ev_draw_ex")
+	SceneBootstrap.apply_scene_bgm(world, doc)
 	return doc
 end
 
@@ -167,6 +185,30 @@ function SceneBootstrap.on_editor_viewport_changed(state_sys, world_w, world_h)
 		state_sys.world:emit("set_camera_transform", state_sys.camera, { scale = state_sys.scale })
 		GameLayout.apply_camera(state_sys.camera)
 	end
+end
+
+function SceneBootstrap.spawn_world_pickup(world, opts)
+	assert:world(world)
+	assert:type(opts, T_TAB)
+	assert(Enums.item_id[opts.item_id], opts.item_id)
+	if Items.has(opts.item_id) or Save.data.shed_generator.on then
+		return nil
+	end
+	local img = Resources.data.images[opts.image_id]
+	assert(img, "pickup image missing: " .. tostring(opts.image_id))
+	local w, h = img:getDimensions()
+	local e = Concord.entity(world)
+		:give("id", opts.id or opts.item_id)
+		:give("key", opts.key or opts.item_id)
+		:give("sprite", opts.image_id)
+		:give("pos", opts.x, opts.y)
+		:give("z_index", opts.z or 6, false)
+		:give("color", Palette.colors.white)
+		:give("collider", w, h, Enums.bump_filter.cross)
+		:give("bump")
+		:give("interactive")
+		:give("is_door_ev", opts.event)
+	return e
 end
 
 function SceneBootstrap.define_interior_state(sys_class, state_id, hooks)

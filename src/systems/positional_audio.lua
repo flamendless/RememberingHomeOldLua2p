@@ -7,6 +7,8 @@ function PositionalAudio:init(world)
 	assert:world(world)
 	self.world = world
 	self.oneshots = {}
+	self.bgm_active = nil
+	self.bgm_preset_id = nil
 	self.e_player = nil
 	Audio.init_spatial()
 
@@ -178,9 +180,126 @@ function PositionalAudio:resolve_event_source(source)
 	return source
 end
 
+function PositionalAudio:play_oneshot_from_preset(source_id, opts, ctx)
+	assert:type(source_id, T_STR)
+	assert:type(opts, T_TAB)
+	assert:type_or_nil(ctx, T_TAB)
+	ctx = ctx or {}
+
+	local play_opts = tablex.copy(opts)
+	if ctx.volume then
+		play_opts.volume = ctx.volume
+	end
+	play_opts.on_player = nil
+	play_opts.preset = nil
+
+	if ctx.on_player or opts.on_player then
+		self:play_sound_on_player(source_id, play_opts)
+	elseif ctx.x and ctx.y then
+		self:play_positional_sound(source_id, ctx.x, ctx.y, play_opts)
+	else
+		local e_player = self:get_player()
+		if e_player then
+			self:play_sound_on_entity(e_player, source_id, play_opts)
+		end
+	end
+end
+
+function PositionalAudio:play_loop_from_preset(source_id, opts, ctx)
+	assert:type(source_id, T_STR)
+	assert:type(opts, T_TAB)
+	assert:type(ctx, T_TAB)
+	assert:entity(ctx.entity)
+
+	local e = ctx.entity
+	if e:has("sound_emitter") then
+		local se = e:get("sound_emitter")
+		if se.loop and se.playing then
+			return
+		end
+	end
+
+	local play_opts = tablex.copy(opts)
+	if ctx.volume then
+		play_opts.volume = ctx.volume
+	end
+	play_opts.on_player = nil
+	play_opts.preset = nil
+	self:play_sound_on_entity(e, source_id, play_opts)
+end
+
+function PositionalAudio:play_sfx(preset_id, ctx)
+	assert:type(preset_id, T_STR)
+	assert:type_or_nil(ctx, T_TAB)
+	ctx = ctx or {}
+
+	local preset = Data.Sounds.get_preset(preset_id)
+	local source_id, opts, kind = Data.Sounds.play_args(preset)
+
+	if kind == Enums.sfx_kind.bgm then
+		self:start_bgm(preset_id)
+		return
+	end
+
+	if kind == Enums.sfx_kind.loop then
+		assert:entity(ctx.entity)
+		self:play_loop_from_preset(source_id, opts, ctx)
+		return
+	end
+
+	self:play_oneshot_from_preset(source_id, opts, ctx)
+end
+
+function PositionalAudio:start_bgm(preset_id)
+	assert:type(preset_id, T_STR)
+	self:stop_bgm()
+
+	local preset = Data.Sounds.get_preset(preset_id)
+	assert(preset.kind == Enums.sfx_kind.bgm, preset_id)
+
+	local source_id, opts = Data.Sounds.play_args(preset)
+	local template = Audio.resolve_source(source_id)
+	if not template then
+		Log.warn("start_bgm: missing source", source_id)
+		return
+	end
+
+	local x, y = 0, 0
+	local e_player = self:get_player()
+	if e_player then
+		local pos = e_player:get("pos")
+		x, y = pos.x, pos.y
+	end
+
+	self.bgm_active = Audio.play_positional(template, x, y, opts)
+	self.bgm_preset_id = preset_id
+	if DEV or TEST.mode then
+		self:track_debug_sound(source_id, self.bgm_active, opts)
+	end
+end
+
+function PositionalAudio:stop_bgm()
+	if self.bgm_active then
+		Audio.stop_source(self.bgm_active)
+		self.bgm_active = nil
+		self.bgm_preset_id = nil
+	end
+end
+
 function PositionalAudio:play_event_sound(opts)
 	assert:type_or_nil(opts, T_TAB)
 	opts = opts or {}
+	if opts.preset then
+		self:play_sfx(opts.preset, {
+			on_player = opts.on_player,
+			x = opts.x,
+			y = opts.y,
+			volume = opts.volume,
+			entity = opts.entity,
+		})
+		return
+	end
+
 	local source = self:resolve_event_source(opts.source)
 	if not source then
 		Log.warn("play_event_sound: no source", opts.source)

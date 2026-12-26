@@ -15,6 +15,7 @@ function Outside:init(world)
 end
 
 function Outside:state_setup()
+	Sfx.stop_bgm(self.world)
 	local bg_house = Data.BgAssets.get_image("bg_house", Data.BgAssets.get_use_gen(self.world))
 	local w, h = bg_house:getDimensions()
 	local gw, gh = GameLayout.get_game_size()
@@ -56,6 +57,7 @@ function Outside:state_setup()
 
 	local outside_doc = Data.RoomRegistry.get_by_state(Enums.game_state.Outside)
 	self.world:emit("setup_post_process", SceneBootstrap.build_post_process(outside_doc.scene_config.post_process))
+	SceneBootstrap.apply_scene_bgm(self.world, outside_doc)
 
 	self.main_car_light = self.world:getResource("main_car_light")
 
@@ -216,8 +218,6 @@ function Outside:state_init()
 			:oncomplete(function()
 				self.world:emit("tle_log", "begin rain fade")
 				self:start_rain_fade()
-				self.world:emit("tle_log", "car light flicker")
-				self:start_car_headlight_flicker(function() end, { end_on = true })
 				self.world:emit("start_tutorial_timeline")
 				self.world:emit("tle_log", "outside intro complete")
 				self.timeline:Unpause()
@@ -261,9 +261,6 @@ function Outside:state_draw()
 	end
 	self.world:emit("end_deferred_lighting")
 	GameLayout.apply_camera(self.camera)
-	love.graphics.setCanvas(self.canvas.canvas)
-	self.world:emit("draw_outside_tutorial_overlays", self.camera)
-	love.graphics.setCanvas()
 	self.world:emit("apply_post_process", self.canvas)
 
 	GameLayout.begin_screen_ui()

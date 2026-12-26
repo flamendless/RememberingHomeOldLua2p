@@ -81,4 +81,14 @@ function Save.set_flag(id, value, should_overwrite)
 	end
 end
 
+function Save.set_shed_generator(field, value, should_overwrite)
+	assert(field == "inspected" or field == "on", field)
+	assert:type(value, T_BOO)
+	assert:type_or_nil(should_overwrite, T_BOO)
+	Save.data.shed_generator[field] = value
+	if should_overwrite then
+		Save.overwrite()
+	end
+end
+
 return Save

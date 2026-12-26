@@ -39,7 +39,7 @@ function Lightning:lightning_flash(opts)
 		end)
 	end)
 
-	self.world:emit("play_sound_on_player", Enums.sfx.static, { volume = opts.volume or 0.2 })
+	self.world:emit("play_sfx", "lightning_static", { on_player = true, volume = opts.volume })
 
 	if opts.glitch then
 		self.world:emit("ev_pp_invoke", Enums.shaders.glitch, "do_random_glitch")

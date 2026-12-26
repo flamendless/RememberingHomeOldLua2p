@@ -90,6 +90,7 @@ function Tutorial:init(world)
 	self.shed_lighter_done = false
 	self.opening_lighter_hand = false
 	self.closing_lighter_hand = false
+	self.auto_opening_lighter = false
 	self.window_scare_shown = false
 
 	if self.state then
@@ -534,7 +535,6 @@ function Tutorial:run_tutorial()
 	self.e_frontdoor = self.world:getEntityByKey("frontdoor")
 	assert(self.e_shed ~= nil and self.e_frontdoor ~= nil)
 
-	Assemblages.Outside.tutorial_walk_sign(self.world)
 	Assemblages.TutorialProps.outside(self.world)
 	self.window_scare_shown = false
 	local e_scratch = self.world:getEntityByKey("tutorial_window_scratch")
@@ -543,6 +543,10 @@ function Tutorial:run_tutorial()
 		e_scratch:get("animation").obj:goto_frame(1):pause_at_start()
 	end
 	self.e_player:remove("hidden")
+	local e_sign = self.world:getEntityByKey("tutorial_walk_sign")
+	if e_sign then
+		e_sign:remove("hidden")
+	end
 	self.world:emit("camera_follow", self.e_player, 0.25)
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, false)
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_interact, false)
@@ -551,15 +555,15 @@ function Tutorial:run_tutorial()
 	self:wait_seconds(1)
 	self.world:emit("start_dialogue", self.e_player, self.e_dialogue_car1, "car_wait")
 	self:wait_dialogue()
+	self.world:emit("start_car_headlight_flicker", nil, { end_on = true })
 	self:wait_seconds(1)
-	self:scripted_walk_to_sign()
+	self:scripted_walk_to_x(self:sign_walk_target_x())
 	self.world:emit("player_force_face_dir", 1)
 	self:wait_seconds(1)
 	self.world:emit("start_dialogue", self.e_player, self.e_dialogue_car1, "car_wait2")
 	self:wait_dialogue()
 	self.world:emit("player_force_face_dir", -1)
 
-	self:reveal_walk_sign_text()
 	self:set_beat(Enums.tutorial_beat.walk_sign)
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, true)
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_interact, true)
@@ -603,6 +607,7 @@ function Tutorial:run_tutorial()
 		"car_trunk"
 	)
 	self:wait_dialogue()
+	self:grant_trunk_lighter()
 
 	if self.e_shed:has("is_door_ev") then
 		self.e_shed:remove("is_door_ev")
@@ -640,6 +645,7 @@ function Tutorial:begin_shed_open_lighter(e_player)
 	assert:entity(e_player)
 	self.e_player = e_player
 	self.phase = "shed"
+	self:restore_lighter_if_owned(e_player)
 	self:set_beat(Enums.tutorial_beat.open_lighter)
 	self:block_shed_exit_door()
 	self.world:emit("toggle_component", e_player, Enums.player_cap.can_move, false)
@@ -653,18 +659,15 @@ function Tutorial:begin_shed_open_lighter(e_player)
 	end
 
 	self.timeline = TLE.Do(function()
-		self:wait_seconds(2)
+		self:wait_seconds(0.5)
 		self.world:emit("start_dialogue", self.e_player, self.e_dialogue_shed, "shed_interior")
 		self:wait_dialogue()
-		self:prompt_shed_open_lighter()
+		self:auto_open_shed_lighter()
 
-		self:wait_seconds(1)
+		self:wait_seconds(0.4)
 		self.world:emit("start_dialogue", self.e_player, self.e_dialogue_shed, "shed_interior_lit")
 		self:wait_dialogue()
 		self:after_shed_lit_dialogue()
-		self:prompt_shed_close_lighter()
-
-		self:complete_shed_open_lighter()
 	end)
 end
 
@@ -699,14 +702,78 @@ end
 
 function Tutorial:after_shed_lit_dialogue()
 	self:fade_hand_and_glow(0.2)
+	self.e_player:remove("block_lighter_close")
+	local pc = self.world:getSystem(ECS.get_system_class("player_controller"))
+	local lighter_lit = pc ~= nil and pc.on_lighter == true
 	if shed_test_requires_center() then
 		self:begin_shed_walk_to_center()
 	else
 		self:restore_player_controls(self.e_player, {
-			keep_lighter_close_blocked = true,
-			keep_override_animation = true,
-			skip_player_stop = true,
+			keep_override_animation = lighter_lit,
+			skip_player_stop = lighter_lit,
 		})
+	end
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_lighter, true)
+	if Save.data.shed_generator.inspected or Save.data.shed_generator.on then
+		self:complete_shed_open_lighter()
+	end
+end
+
+function Tutorial:on_shed_generator_inspected()
+	if not self.state or not self.e_player then
+		self:unblock_shed_exit_door()
+		return
+	end
+	if not self.shed_lighter_done then
+		self:complete_shed_open_lighter()
+	else
+		self:unblock_shed_exit_door()
+	end
+end
+
+function Tutorial:on_shed_generator_started()
+	self:unblock_shed_exit_door()
+	if self.state and not self.shed_lighter_done then
+		self.shed_lighter_done = true
+		self:kill_timeline()
+	end
+end
+
+function Tutorial:grant_trunk_lighter()
+	if not Items.has(Enums.item_id.lighter1) then
+		Items.add(Enums.item_id.lighter1)
+	end
+	if self.e_player and self.e_player.__isEntity then
+		self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_lighter, false)
+	end
+end
+
+function Tutorial:restore_lighter_if_owned(e_player)
+	if not e_player or not e_player.__isEntity then
+		return
+	end
+	local in_shed = self.phase == "shed"
+	if in_shed and Items.has(Enums.item_id.lighter1) then
+		self.world:emit("toggle_component", e_player, Enums.player_cap.can_lighter, true)
+	else
+		self.world:emit("toggle_component", e_player, Enums.player_cap.can_lighter, false)
+	end
+end
+
+function Tutorial:auto_open_shed_lighter()
+	if not Items.has(Enums.item_id.lighter1) then
+		Items.add(Enums.item_id.lighter1)
+	end
+	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_lighter, true)
+	self.world:__flush()
+	local pc = self.world:getSystem(ECS.get_system_class("player_controller"))
+	self.e_player:give("block_lighter_close")
+	if pc and not pc.on_lighter then
+		self.auto_opening_lighter = true
+		pc:on_toggle_equip_lighter()
+		self:pause_timeline()
+	else
+		self:show_shed_lighter_hint()
 	end
 end
 
@@ -735,15 +802,7 @@ function Tutorial:prompt_shed_hand_lighter(action, glow_opts)
 end
 
 function Tutorial:prompt_shed_open_lighter()
-	self:show_shed_lighter_hint()
-	self:prompt_shed_hand_lighter(Enums.input.lighter, {
-		intensity = 1.2,
-		size = 3.5,
-		pulse_speed = 5,
-		pulse_amplitude = 0.35,
-		hand_light = true,
-	})
-	self:wait_open_lighter()
+	self:auto_open_shed_lighter()
 end
 
 function Tutorial:prompt_shed_close_lighter()
@@ -802,13 +861,19 @@ function Tutorial:complete_shed_open_lighter()
 	self:hide_shed_lighter_hint()
 	self.e_player:remove("block_lighter_close")
 	self:unblock_shed_exit_door()
-	self:restore_player_controls(self.e_player)
+	local pc = self.world:getSystem(ECS.get_system_class("player_controller"))
+	local lighter_lit = pc ~= nil and pc.on_lighter == true
+	self:restore_player_controls(self.e_player, {
+		keep_override_animation = lighter_lit,
+		skip_player_stop = lighter_lit,
+	})
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_lighter, true)
 end
 
 function Tutorial:resume_outside_after_shed(e_player)
 	assert:entity(e_player)
 	self.e_player = e_player
+	self:restore_lighter_if_owned(e_player)
 	self.e_frontdoor = self.world:getEntityByKey("frontdoor")
 	self.e_shed = self.world:getEntityByKey("shed")
 	self.world:emit("open_shed_door")
@@ -860,9 +925,6 @@ function Tutorial:scripted_walk_to_x(target_x)
 	self:pause_timeline()
 end
 
-function Tutorial:scripted_walk_to_sign()
-	self:scripted_walk_to_x(self:sign_walk_target_x())
-end
 
 function Tutorial:complete_move_left()
 	local e = self.e_player
@@ -927,6 +989,15 @@ function Tutorial:state_update(dt)
 	if not self.state then return end
 
 	self:sync_hand_key_label()
+
+	if self.auto_opening_lighter and self.e_player then
+		local progress = open_lighter_anim_progress(self.e_player)
+		if progress and progress >= 1 then
+			self.auto_opening_lighter = false
+			self:show_shed_lighter_hint()
+			self:resume_timeline()
+		end
+	end
 
 	if self.opening_lighter_hand and self.e_player then
 		local progress = open_lighter_anim_progress(self.e_player)
@@ -1050,14 +1121,6 @@ function Tutorial:state_update(dt)
 			self:finish_wait()
 		end
 	end
-end
-
-function Tutorial:reveal_walk_sign_text()
-	local e = self.world:getEntityByKey("tutorial_walk_sign")
-	if not e then
-		return
-	end
-	e:remove("hidden")
 end
 
 function Tutorial:state_draw_ex()

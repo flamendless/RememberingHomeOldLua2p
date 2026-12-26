@@ -120,6 +120,13 @@ function assert:system(s, msg, stack_level)
 	return s
 end
 
+function assert:source(s, msg, stack_level)
+	if type(s) ~= T_USR or s:type() ~= "Source" then
+		error(("assertion failed: not a Source %s"):format(_extra(msg)), 2 + (stack_level or 0))
+	end
+	return s
+end
+
 if not DEV and not TEST.mode then
 	assert:nop()
 end
@@ -132,6 +139,7 @@ Data = {
 	AnimationSyncData = require("data.animation_sync_data"),
 	Colliders = require("data.colliders"),
 	Dialogues = require("data.dialogues"),
+	Sounds = require("data.sounds"),
 	Items = require("data.items"),
 	Ref = require("data.ref"),
 	RoomEntityFormat = require("data.room_entity_format"),
@@ -148,7 +156,6 @@ Data = {
 	},
 	RoomRegistry = require("data.room_registry"),
 	Notes = require("data.notes"),
-	ResourcesList = require("data.resources_list"),
 	Rooms = require("data.rooms"),
 	SessionSchemas = require("data.session_schemas"),
 	AtmosphericSpecs = require("data.atmospheric_specs"),
@@ -156,6 +163,7 @@ Data = {
 	Visibility = require("data.visibility"),
 	BgAssets = require("data.bg_assets"),
 }
+Data.ResourcesList = require("data.resources_list")
 
 Renderers = {
 	BB = require("renderers.bounding_box"),
@@ -202,6 +210,7 @@ Behaviors = {
 
 Animation = require("animation")
 Audio = require("audio")
+Sfx = require("sfx")
 Cache = require("cache")
 Canvas = require("canvas")
 Config = require("config")

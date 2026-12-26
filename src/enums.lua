@@ -24,6 +24,7 @@ Enums.bump_filter = Enum("touch", "slide", "cross", "bounce")
 Enums.graphics_quality = Enum("low", "high")
 Enums.ngrading_lut = Enum("lut_afternoon", "lut_dusk")
 Enums.resource_bucket = Enum("images", "fonts", "image_data", "sources", "array_images")
+Enums.audio_source_type = Enum("static", "stream")
 
 Enums.light_shape = Enum("round", "rectangle", "cone", "custom")
 Enums.light_wind_mode = Enum("flicker", "dim", "instant")
@@ -178,7 +179,8 @@ Enums.dialogue_knot = Enum(
 	"__light_switch_off__",
 	"__light_switch_min__",
 	"__light_switch_on_min__",
-	"__light_switch_off_min__"
+	"__light_switch_off_min__",
+	"__light_switch_no_power__"
 )
 
 Enums.input = Enum(
@@ -285,6 +287,8 @@ Enums.dust_kind = Enum("foot", "ceiling", "emitter")
 
 Enums.room_kind = Enum("interior", "exterior")
 
+Enums.sfx_kind = Enum("oneshot", "loop", "bgm")
+
 Enums.sfx = Enum(
 	"car_door_open",
 	"car_door_hit",
@@ -294,6 +298,7 @@ Enums.sfx = Enum(
 	"inventory_invalid",
 	"flashlight_on",
 	"car_power",
+	"generator_running",
 	"lighter_empty",
 	"lighter_click",
 	"lighter_spark",

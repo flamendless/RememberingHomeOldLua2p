@@ -2,6 +2,11 @@ local DialogueHandlers = require("dialogue_handlers")
 
 local DialoguesSystem = Concord.system()
 
+local KNOT_ENTER_EMITS = {
+	generator_start_fail = "ev_generator_start_fail",
+	generator_start_success = "ev_generator_start_success",
+}
+
 local BG_PAD_X = 8
 local BG_PAD_BOTTOM = 8
 local BG_PAD_TOP = 8
@@ -117,9 +122,8 @@ function DialoguesSystem:setup_dialogue_ui(cam)
 
 	self.ui = LoveInk.DialogueUI.new(self.cfg)
 	self.ui.on_choice_made = function(index)
-		self.current_content = self.dialogue:choose(index)
-		self.ui:showContent(self.current_content)
-		self:check_if_fin()
+		self.knot_enter_emitted = nil
+		self:show_dialogue_content(self.dialogue:choose(index))
 	end
 
 	if not self.e_simple_dialogue then
@@ -224,9 +228,9 @@ function DialoguesSystem:start_dialogue(e, e_other, override_dialogue_key)
 		self.blood_bar_mid = create_choice_bloodbar_mid(self.cfg)
 
 		self.e_dialogue = e_other
+		self.knot_enter_emitted = nil
 		self.dialogue:divertTo(dialogue_key)
-		self.current_content = self.dialogue:getNext()
-		self.ui:showContent(self.current_content)
+		self:show_dialogue_content(self.dialogue:getNext())
 		self.await_interact_release = Inputs.down(Enums.input.interact)
 		if is_light_switch_dialogue_knot(dialogue_key) then
 			self.require_interact_release_before_use = true
@@ -265,6 +269,28 @@ function DialoguesSystem:force_end_dialogue()
 	self:check_if_fin()
 end
 
+function DialoguesSystem:emit_knot_enter_events()
+	local knot = self.dialogue:getCurrentKnot()
+	if knot == self.knot_enter_emitted then
+		return
+	end
+	local emit_name = KNOT_ENTER_EMITS[knot]
+	if not emit_name then
+		return
+	end
+	self.knot_enter_emitted = knot
+	self.world:emit(emit_name, self.world:getResource("e_player"), self.e_dialogue)
+end
+
+function DialoguesSystem:show_dialogue_content(content)
+	self:emit_knot_enter_events()
+	self.current_content = content
+	if content then
+		self.ui:showContent(content)
+	end
+	self:check_if_fin()
+end
+
 function DialoguesSystem:check_if_fin()
 	if self.dialogue:getCurrentKnot() == Enums.dialogue_knot.fin then
 		if self.light_switch_movement_locked then
@@ -285,8 +311,7 @@ function DialoguesSystem:ev_advance()
 		if self.current_content.type == "text" then
 			self.typewriter_paused = false
 			if self.ui:isTextComplete() then
-				self.current_content = self.dialogue:getNext()
-				self.ui:showContent(self.current_content)
+				self:show_dialogue_content(self.dialogue:getNext())
 			else
 				self.ui:skipTypewriter()
 			end

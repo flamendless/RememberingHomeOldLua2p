@@ -227,6 +227,7 @@ return {
 	},
 
 	scene_config = {
+		bgm = "scene_bgm_test",
 		ambiance_key = "ambiance_kitchen",
 		post_process = {
 			"@shaders.ngrading:" .. Enums.ngrading_lut.lut_dusk,

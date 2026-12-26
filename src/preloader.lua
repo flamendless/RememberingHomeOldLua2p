@@ -20,26 +20,29 @@ function Preloader.start(resources, container, on_complete)
 	local userdata = {}
 	for kind, t in pairs(resources) do
 		for j = 1, #t do
-			local id = t[j][1]
-			local path = t[j][2]
+			local id, path, font_size, font_sub = unpack(t[j])
+			local stub = false
 
 			if kind == Enums.resource_bucket.images or kind == Enums.resource_bucket.image_data then
 				data[i] = { keys[kind], path }
 			elseif kind == Enums.resource_bucket.array_images then
 				data[i] = { keys[kind], { path } }
 			elseif kind == Enums.resource_bucket.sources then
-				local source_type = t[j][3]
-				data[i] = { keys[kind], path, source_type }
+				--TODO: all sources are stubs for now
+				-- local source_type = t[j][3] or Enums.audio_source_type.static
+				-- data[i] = { keys[kind], path, source_type }
+				stub = true
 			elseif kind == Enums.resource_bucket.fonts then
-				local font_size = t[j][3]
-				local font_sub = t[j][4]
 				if not font_sub then
 					id = id .. "_" .. font_size
 				end
 				data[i] = { keys[kind], path, font_size }
 			end
-			userdata[i] = id
-			i = i + 1
+
+			if not stub and data[i] then
+				userdata[i] = id
+				i = i + 1
+			end
 		end
 	end
 
@@ -48,6 +51,10 @@ end
 
 function Preloader.load(data, userdata, container, on_complete)
 	assert:type(data, T_TAB)
+	if #data == 0 then
+		on_complete()
+		return
+	end
 	local preloader = Lily.loadMulti(data)
 	preloader:setUserData(userdata)
 	preloader:onLoaded(function(_, _, _)

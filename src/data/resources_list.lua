@@ -38,6 +38,25 @@ local textures = {
 	{ "tex_hand",         "res/textures/sheet_hand.png" },
 }
 
+local sfx_common = {
+	{ "car_door_open",     "res/audio/sfx/car_door_open.ogg" },
+	{ "car_door_hit",      "res/audio/sfx/car_door_hit.ogg" },
+	{ "trunk_open",        "res/audio/sfx/trunk_open.ogg" },
+	{ "light_switch",      "res/audio/sfx/light_switch.ogg" },
+	{ "lights_shutdown",   "res/audio/sfx/lights_shutdown.ogg" },
+	{ "inventory_invalid", "res/audio/sfx/inventory_invalid.ogg" },
+	{ "flashlight_on",     "res/audio/sfx/flashlight_on.ogg" },
+	{ "car_power",         "res/audio/sfx/car_power.ogg" },
+	{ "generator_running", "res/audio/sfx/generator_running.ogg" },
+	{ "lighter_empty",     "res/audio/sfx/lighter_empty.ogg" },
+	{ "lighter_click",     "res/audio/sfx/lighter_click.ogg" },
+	{ "lighter_spark",     "res/audio/sfx/lighter_spark.ogg" },
+	{ "lighter_on",        "res/audio/sfx/lighter_on.ogg" },
+	{ "static",            "res/audio/sfx/static.ogg" },
+	{ "motion_blur",       "res/audio/sfx/motion_blur.ogg" },
+	{ "house_scream",      "res/audio/sfx/house_scream.ogg" },
+}
+
 ResourcesList[G.Splash] = {
 	[Enums.resource_bucket.images] = {
 		{ "flamendless_logo", "res/images/splash/flamendless_logo.png" },
@@ -98,6 +117,7 @@ ResourcesList[G.Intro] = {
 	[Enums.resource_bucket.fonts] = {
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.Outside] = {
@@ -141,6 +161,7 @@ ResourcesList[G.Outside] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.Shed] = {
@@ -173,6 +194,7 @@ ResourcesList[G.Shed] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.StorageRoom] = {
@@ -204,6 +226,7 @@ ResourcesList[G.StorageRoom] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.UtilityRoom] = {
@@ -236,6 +259,7 @@ ResourcesList[G.UtilityRoom] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.Kitchen] = {
@@ -267,6 +291,7 @@ ResourcesList[G.Kitchen] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.LivingRoom] = {
@@ -297,6 +322,7 @@ ResourcesList[G.LivingRoom] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
 	ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images],
@@ -330,6 +356,7 @@ ResourcesList[G.Office1] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.Office2] = {
@@ -356,8 +383,19 @@ ResourcesList[G.Office2] = {
 		{ "inventory_choice", "res/fonts/DigitalDisco.ttf", 24, "default" },
 		unpack(fnt_common),
 	},
+	[Enums.resource_bucket.sources] = sfx_common,
 }
 
 ResourcesList[G.TotallyDarkRoom] = ResourcesList[G.LivingRoom]
+
+if DEV then
+	local sfx_ids = {}
+	for _, row in ipairs(sfx_common) do
+		sfx_ids[row[1]] = true
+	end
+	for sfx_id in pairs(Enums.sfx) do
+		assert(sfx_ids[sfx_id], "sfx_common missing Enums.sfx." .. sfx_id)
+	end
+end
 
 return ResourcesList

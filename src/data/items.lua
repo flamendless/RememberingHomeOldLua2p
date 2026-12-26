@@ -23,7 +23,17 @@ local Items = {
 		id = "lighter2",
 		name = "lighter",
 		desc = "lighter",
-	}
+	},
+	diesel_jug = {
+		id = "diesel_jug",
+		name = "diesel jug",
+		desc = "an old plastic jug sloshing with a liquid inside",
+	},
+	hand_crank = {
+		id = "hand_crank",
+		name = "hand crank",
+		desc = "a heavy steel crank handle",
+	},
 }
 
 return Items

@@ -37,6 +37,9 @@ function DialogueHandlers.resolve_interact_dialogue_key(world, dialogue_key)
 	assert:type(dialogue_key, T_STR)
 	if dialogue_key == Enums.dialogue_knot.__light_switch__
 		or dialogue_key == Enums.dialogue_knot.__light_switch_min__ then
+		if not Save.data.shed_generator.on then
+			return Enums.dialogue_knot.__light_switch_no_power__
+		end
 		local on_knot = Enums.dialogue_knot.__light_switch_on__
 		local off_knot = Enums.dialogue_knot.__light_switch_off__
 		if dialogue_key == Enums.dialogue_knot.__light_switch_min__ then

@@ -40,6 +40,23 @@ local common = {
 	[Enums.dialogue_knot.__light_switch_off_min__] = {
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
+	[Enums.dialogue_knot.__light_switch_no_power__] = {
+		LoveInk.Helpers.text("Nothing. Power's still out."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	pickup_diesel_jug = {
+		LoveInk.Helpers.text("An old jug of something..."),
+		LoveInk.Helpers.text("..."),
+		LoveInk.Helpers.text("Some like this smell..."),
+		LoveInk.Helpers.text("I don't..."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	pickup_hand_crank = {
+		LoveInk.Helpers.text("Kind of rusty..."),
+		LoveInk.Helpers.text("..."),
+		LoveInk.Helpers.text("Looks like a weapon but too short."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
 }
 
 Dialogues.utility_room = {
@@ -195,9 +212,53 @@ Dialogues.shed = {
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	shed_interior_lit = {
-		LoveInk.Helpers.text("I can't move while it's lighted..."),
-		LoveInk.Helpers.text("..."),
-		LoveInk.Helpers.text("I should find the light switch..."),
+		LoveInk.Helpers.text("Careful... walking with it lit might blow the flame out."),
+		LoveInk.Helpers.text("Power's out in the house too."),
+		LoveInk.Helpers.text("Let me check the old generator in here."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	generator_inspect = {
+		LoveInk.Helpers.text("A generator..."),
+		LoveInk.Helpers.text("I could get this running..."),
+		LoveInk.Helpers.text("But something's missing."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	generator_has_diesel = {
+		LoveInk.Helpers.text("It has juice now."),
+		LoveInk.Helpers.text("I need something to get this started."),
+		LoveInk.Helpers.choice(nil, {
+			{ "start",   divert = "generator_start_fail" },
+			{ "dismiss", divert = Enums.dialogue_knot.fin },
+		}),
+	},
+	generator_has_crank = {
+		LoveInk.Helpers.text("I can get this running now."),
+		LoveInk.Helpers.choice(nil, {
+			{ "start",   divert = "generator_start_fail" },
+			{ "dismiss", divert = Enums.dialogue_knot.fin },
+		}),
+	},
+	generator_has_both = {
+		LoveInk.Helpers.text("Looks all good now."),
+		LoveInk.Helpers.choice(nil, {
+			{ "start",   divert = "generator_start_success" },
+			{ "dismiss", divert = Enums.dialogue_knot.fin },
+		}),
+	},
+	generator_missing_parts = {
+		LoveInk.Helpers.text("Still dead. I need diesel and a hand crank."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	generator_start_fail = {
+		LoveInk.Helpers.text("It has no juice to work with."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	generator_start_success = {
+		LoveInk.Helpers.text("Looks like power is on now..."),
+		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
+	},
+	generator_running = {
+		LoveInk.Helpers.text("The generator's humming along."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 }

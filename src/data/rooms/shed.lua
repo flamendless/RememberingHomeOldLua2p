@@ -64,7 +64,8 @@ return {
 		{
 			at = { 40, 98 },
 			frame = "generator",
-			no_col = true,
+			is_door_ev = "ev_interact_shed_generator",
+			key = "generator",
 			z = 4,
 		},
 		{
@@ -91,6 +92,11 @@ return {
 				},
 			},
 		},
+	},
+
+	sounds = {
+		generator_running = "generator_running",
+		generator_start = "generator_start",
 	},
 
 	scene_config = {

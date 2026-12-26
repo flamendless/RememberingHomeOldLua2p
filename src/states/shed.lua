@@ -56,23 +56,138 @@ local function spawn_shed_bugs(world)
 	world:emit("move_ants")
 end
 
+function Shed:sound_preset(key)
+	assert:type(key, T_STR)
+	local sounds = self.room_sounds
+	if sounds and sounds[key] then
+		return sounds[key]
+	end
+	return key
+end
+
+function Shed:ensure_generator_running_sound()
+	if not self.e_generator or not Save.data.shed_generator.on then
+		return
+	end
+	Sfx.emit_play(self.world, self:sound_preset("generator_running"), {
+		entity = self.e_generator,
+	})
+end
+
 SceneBootstrap.define_interior_state(Shed, Enums.game_state.Shed, {
+	on_setup = function(self)
+		local doc = Data.RoomRegistry.get_by_state(Enums.game_state.Shed)
+		self.room_sounds = doc.sounds
+
+		for _, v in pairs(Assemblages.Shed.lights) do
+			local e_light = Concord.entity(self.world):assemble(v)
+			if Save.data.shed_generator.on and e_light:has("light_disabled") then
+				e_light:remove("light_disabled")
+			end
+		end
+		self.e_generator = self.world:getEntityByKey("generator")
+		self:ensure_generator_running_sound()
+	end,
 	on_player = function(self, e_player)
 		self.e_player = e_player
+		self:ensure_generator_running_sound()
 
 		local bag = Session.take("tutorial")
 		local tutorial = self.world:getSystem(ECS.get_system_class("tutorial"))
 		if bag then
 			tutorial:import_session(bag)
-			if bag.phase == "shed" then
+			if bag.phase == "shed"
+				and not Save.data.shed_generator.inspected
+				and not Save.data.shed_generator.on then
 				tutorial:begin_shed_open_lighter(e_player)
 			end
-		elseif DEV and Settings.current.tutorial then
+		elseif DEV and Settings.current.tutorial
+			and not Save.data.shed_generator.inspected
+			and not Save.data.shed_generator.on then
 			tutorial:begin_shed_open_lighter(e_player)
+		end
+
+		if Items.has(Enums.item_id.lighter1) then
+			self.world:emit("toggle_component", e_player, Enums.player_cap.can_lighter, true)
 		end
 
 		spawn_shed_bugs(self.world)
 	end,
 })
+
+function Shed:power_on_shed_lights()
+	self.world:emit("set_visibility", false)
+	self.world:emit("set_ambiance", Palette.get_diffuse("ambiance_shed"))
+	local ls = self.world:getSystem(ECS.get_system_class("light_switch"))
+	if ls and ls.pool_lights then
+		for _, e in ipairs(ls.pool_lights) do
+			self.world:emit("set_light_enabled", e, true)
+		end
+	end
+end
+
+function Shed:play_generator_start_sound()
+	assert:entity(self.e_generator)
+	Sfx.emit_play(self.world, self:sound_preset("generator_start"), {
+		entity = self.e_generator,
+	})
+end
+
+function Shed:ev_generator_start_fail(e_player, _e_gen)
+	assert:entity(e_player)
+	self:play_generator_start_sound()
+end
+
+function Shed:ev_generator_start_success(e_player, _e_gen)
+	assert:entity(e_player)
+	if Save.data.shed_generator.on then
+		return
+	end
+	if not Items.has(Enums.item_id.diesel_jug) or not Items.has(Enums.item_id.hand_crank) then
+		return
+	end
+
+	Items.remove(Enums.item_id.diesel_jug)
+	Items.remove(Enums.item_id.hand_crank)
+	Save.set_shed_generator("inspected", true, false)
+	Save.set_shed_generator("on", true, true)
+	self:play_generator_start_sound()
+	self.world:emit("prepare_screen_shake")
+	self.world:emit("screen_shake", 0.45, 3)
+	self:power_on_shed_lights()
+	self.world:emit("on_shed_generator_started")
+	self:ensure_generator_running_sound()
+end
+
+function Shed:ev_interact_shed_generator(e_player, e_gen)
+	assert:entity(e_player)
+	assert:entity(e_gen)
+	assert(e_gen == self.e_generator, "expected shed generator entity")
+
+	if Save.data.shed_generator.on then
+		self.world:emit("start_dialogue", e_player, self.e_generator, "generator_running")
+		return
+	end
+
+	local has_diesel = Items.has(Enums.item_id.diesel_jug)
+	local has_crank = Items.has(Enums.item_id.hand_crank)
+
+	if not Save.data.shed_generator.inspected then
+		Save.set_shed_generator("inspected", true, true)
+		self.world:emit("on_shed_generator_inspected")
+		self.world:emit("start_dialogue", e_player, self.e_generator, "generator_inspect")
+		return
+	end
+
+	if has_diesel and has_crank then
+		self.world:emit("start_dialogue", e_player, self.e_generator, "generator_has_both")
+	elseif has_diesel then
+		self.world:emit("start_dialogue", e_player, self.e_generator, "generator_has_diesel")
+	elseif has_crank then
+		self.world:emit("start_dialogue", e_player, self.e_generator, "generator_has_crank")
+	else
+		self.world:emit("start_dialogue", e_player, self.e_generator, "generator_missing_parts")
+	end
+end
 
 return Shed

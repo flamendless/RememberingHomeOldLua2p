@@ -215,7 +215,7 @@ end
 
 if DEV then
 	local DEBUG_EVENT_OPTS = {
-		[Enums.event.sound] = { source = "static", volume = 0.3, on_player = true },
+		[Enums.event.sound] = { preset = "ambient_static" },
 		[Enums.event.dust_ceiling] = { key = "ceiling_main" },
 		[Enums.event.dust_foot] = { key = "player" },
 		[Enums.event.light_wind_pass] = {
