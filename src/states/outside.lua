@@ -4,6 +4,9 @@ local Outside = Concord.system({
 	pool_car_lights = { "car_lights" },
 })
 
+local DUR_INTRO_PAN = 4.5
+local DUR_INTRO_PAN_DELAY = 0.5
+
 function Outside:init(world)
 	assert:world(world)
 	self.id = "outside"
@@ -185,9 +188,10 @@ function Outside:state_init()
 
 		self.world:emit("tle_log", "begin timeline")
 		self.world:emit("set_camera_transform", self.camera, { x = 0, y = 0, scale = 6 })
+		self.world:emit("display_bars")
 
 		self.world:emit("tle_log", "start fade in")
-		Flux.to(self.overlay, 2, { [4] = 0 }):oncomplete(function()
+		Flux.to(self.overlay, DUR_INTRO_PAN_DELAY, { [4] = 0 }):oncomplete(function()
 			self.overlay_flag = false
 			self.world:emit("tle_log", "end fade in")
 		end)
@@ -201,13 +205,14 @@ function Outside:state_init()
 			self.world:emit("toggle_component", e_player, Enums.player_cap.can_move, false)
 			self.world:emit("toggle_component", e_player, Enums.player_cap.can_interact, false)
 		end)
-		local player_pos = e_player:get("pos")
+		local camera_system = self.world:getSystem(ECS.get_system_class("camera"))
+		local follow_x, follow_y = camera_system:get_follow_coords(e_player)
 		local dt_cam = {}
 		dt_cam.x, dt_cam.y = self.camera:getPosition()
 		dt_cam.scale = self.camera:getScale()
-		Flux.to(dt_cam, 4.5, { x = player_pos.x, y = player_pos.y + 72, scale = 4 })
+		Flux.to(dt_cam, DUR_INTRO_PAN, { x = follow_x, y = follow_y, scale = 3 })
 			:ease(Enums.ease.sineinout)
-			:delay(0.5)
+			:delay(DUR_INTRO_PAN_DELAY)
 			:onupdate(function()
 				self.world:emit("set_camera_transform", self.camera, {
 					x = dt_cam.x,

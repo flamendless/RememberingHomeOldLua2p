@@ -63,12 +63,11 @@ return {
 			frame = "shed",
 			interact_box = {
 				h = 62,
-				w = 18,
-				x = 79,
+				w = 36,
+				x = 70,
 				y = 263,
 			},
 			key = "shed",
-			req_col_dir = 1,
 			z = 4,
 		},
 	},
@@ -93,8 +92,8 @@ return {
 		triggers = {
 			{
 				key = "trigger_house_window",
-				at = { x = 286, anchor_y = "ground_top", y_offset = -72 },
-				size = { 24, 72 },
+				at = { x = 248, anchor_y = "ground_top", y_offset = -72 },
+				size = { 32, 72 },
 				mode = Enums.trigger_mode.collide,
 				signal = "ev_tutorial_house_window",
 			},
@@ -107,9 +106,9 @@ return {
 			},
 			{
 				key = "trigger_car_return",
-				at = { x = 808, anchor_y = "ground_top", y_offset = -72 },
-				size = { 24, 72 },
-				dir = 1,
+				at = { x = 744, anchor_y = "ground_top", y_offset = -72 },
+				size = { 56, 72 },
+				mode = Enums.trigger_mode.collide,
 				signal = "ev_tutorial_car_return",
 			},
 		},

@@ -1,14 +1,16 @@
-local Save = {
-	data = {
-		splash_done = false,
-		intro_done = false,
-		outside_intro_done = false,
-		shed_generator = {
-			inspected = false,
-			on = false,
-		},
-		events = {},
+local SAVE_DEFAULTS = {
+	splash_done = false,
+	intro_done = false,
+	outside_intro_done = false,
+	shed_generator = {
+		inspected = false,
+		on = false,
 	},
+	events = {},
+}
+
+local Save = {
+	data = tablex.deep_copy(SAVE_DEFAULTS),
 	checkpoints = {},
 	valid_checkpoints = false,
 	exists = false,
@@ -16,6 +18,23 @@ local Save = {
 
 local SAVE_FILENAME = "save_data"
 local KEY_FILENAME = "data_store"
+
+local function merge_defaults(data, defaults)
+	assert:type(data, T_TAB)
+	assert:type(defaults, T_TAB)
+	for k, default_val in pairs(defaults) do
+		local saved_val = data[k]
+		if saved_val == nil then
+			if type(default_val) == T_TAB then
+				data[k] = tablex.deep_copy(default_val)
+			else
+				data[k] = default_val
+			end
+		elseif type(default_val) == T_TAB and type(saved_val) == T_TAB then
+			merge_defaults(saved_val, default_val)
+		end
+	end
+end
 
 local function validate_checkpoints(data)
 	assert:type(data, T_TAB)
@@ -29,10 +48,8 @@ function Save.init()
 		local hashed = love.data.hash(Enums.hash_algorithm.sha256, content)
 		if key == hashed then
 			local data = Utils.serial.de(content)
+			merge_defaults(data, SAVE_DEFAULTS)
 			Save.data = data
-			if not Save.data.events then
-				Save.data.events = {}
-			end
 			validate_checkpoints(data)
 		else
 			local error_msg = string.format(

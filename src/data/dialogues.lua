@@ -23,7 +23,7 @@ local common = {
 	-- 	"I don't need any of these for now",
 	-- },
 	locked_door = {
-		LoveInk.Helpers.text("It's locked..."),
+		LoveInk.Helpers.text("Locked... I should check the other doors"),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	[Enums.dialogue_knot.__light_switch_on__] = {
@@ -140,11 +140,11 @@ Dialogues.kitchen = {
 Dialogues.outside = {
 	start = {},
 	car_doors = {
-		LoveInk.Helpers.text("Handle is a little bit stuck..."),
+		LoveInk.Helpers.text("Handle is a little bit stuck."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	car_doors2 = {
-		LoveInk.Helpers.text("Just a little bit more..."),
+		LoveInk.Helpers.text("Just a little bit more."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	car_doors3 = {
@@ -152,21 +152,21 @@ Dialogues.outside = {
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	car_wait = {
-		LoveInk.Helpers.text("I'll check first..."),
-		LoveInk.Helpers.text("Wait here and try to fix the radio..."),
+		LoveInk.Helpers.text("I'll check first."),
+		LoveInk.Helpers.text("Wait here and try to fix the radio."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	car_wait2 = {
-		LoveInk.Helpers.text("..."),
+		LoveInk.Helpers.text("."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	car_headlights = {
-		LoveInk.Helpers.text("Headlights busted..."),
-		LoveInk.Helpers.text("Doe might have gutted out the trunk..."),
+		LoveInk.Helpers.text("Headlights busted."),
+		LoveInk.Helpers.text("Doe might have gutted out the trunk."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	car_trunk = {
-		LoveInk.Helpers.text("There's a few items here..."),
+		LoveInk.Helpers.text("There's a few items here."),
 		LoveInk.Helpers.divert("car_flashlight"),
 	},
 	car_flashlight = {
@@ -176,27 +176,27 @@ Dialogues.outside = {
 		}),
 	},
 	car_flashlight_prompt = {
-		LoveInk.Helpers.text("It's getting dark..."),
-		LoveInk.Helpers.text("Might need it later..."),
+		LoveInk.Helpers.text("It's getting dark."),
+		LoveInk.Helpers.text("Might need it later."),
 		LoveInk.Helpers.divert("car_flashlight"),
 	},
 	car_run_to_house = {
-		LoveInk.Helpers.text("I should check the shed again..."),
+		LoveInk.Helpers.text("I should check the shed again."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	shed_need_car = {
-		LoveInk.Helpers.text("It's going to get dark soon..."),
+		LoveInk.Helpers.text("It's going to get dark soon."),
 		LoveInk.Helpers.text("I must get my things from the car"),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	shed = {
-		LoveInk.Helpers.text("Worn down..."),
-		LoveInk.Helpers.text("Odd..."),
+		LoveInk.Helpers.text("Worn down."),
+		LoveInk.Helpers.text("Odd."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	shed2 = {
-		LoveInk.Helpers.text("Something came from the house..."),
-		LoveInk.Helpers.text("I should check it..."),
+		LoveInk.Helpers.text("Something came from the house."),
+		LoveInk.Helpers.text("I should check it."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	fin = {},
@@ -206,20 +206,20 @@ Dialogues.shed = {
 	start = {},
 	fin = {},
 	shed_interior = {
-		LoveInk.Helpers.text("It's too dark in here..."),
-		LoveInk.Helpers.text("Good thing I brought my pal..."),
-		LoveInk.Helpers.text("..."),
+		LoveInk.Helpers.text("It's too dark in here."),
+		LoveInk.Helpers.text("Good thing I brought my pal."),
+		LoveInk.Helpers.text("."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	shed_interior_lit = {
-		LoveInk.Helpers.text("Careful... walking with it lit might blow the flame out."),
+		LoveInk.Helpers.text("Careful. Walking with it lit might blow the flame out."),
 		LoveInk.Helpers.text("Power's out in the house too."),
 		LoveInk.Helpers.text("Let me check the old generator in here."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	generator_inspect = {
-		LoveInk.Helpers.text("A generator..."),
-		LoveInk.Helpers.text("I could get this running..."),
+		LoveInk.Helpers.text("A generator."),
+		LoveInk.Helpers.text("I could get this running."),
 		LoveInk.Helpers.text("But something's missing."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
@@ -254,7 +254,7 @@ Dialogues.shed = {
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	generator_start_success = {
-		LoveInk.Helpers.text("Looks like power is on now..."),
+		LoveInk.Helpers.text("Looks like power is on now."),
 		LoveInk.Helpers.divert(Enums.dialogue_knot.fin),
 	},
 	generator_running = {

@@ -565,8 +565,15 @@ function Tutorial:run_tutorial()
 	self.world:emit("player_force_face_dir", -1)
 
 	self:set_beat(Enums.tutorial_beat.walk_sign)
-	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, true)
-	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_interact, true)
+	local camera_system = self.world:getSystem(ECS.get_system_class("camera"))
+	if camera_system.bars then
+		self.waiting_hide_bars = true
+		self.world:emit("hide_bars")
+		self:pause_timeline()
+	else
+		self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, true)
+		self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_interact, true)
+	end
 
 	self:set_beat(Enums.tutorial_beat.reach_house_window)
 	self:wait_reach_house_window()

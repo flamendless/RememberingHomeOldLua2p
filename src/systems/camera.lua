@@ -206,6 +206,11 @@ function Camera:display_bars()
 end
 
 function Camera:hide_bars()
+	if not self.bars or not self.bar_top or not self.bar_bot then
+		return
+	end
+	Flux.remove_by_object(self.bar_top)
+	Flux.remove_by_object(self.bar_bot)
 	Flux.to(self.bar_top, DUR_TRANSITION, { h = 0 }):ease(Enums.ease.circout)
 	Flux.to(self.bar_bot, DUR_TRANSITION, { h = 0 }):ease(Enums.ease.circout):oncomplete(function()
 		self.bars = false
