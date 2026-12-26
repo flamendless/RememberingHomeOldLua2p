@@ -9,7 +9,7 @@ SessionSchemas.tutorial = {
 	"phase",
 	"shed_lighter_done",
 	"shed_hand_shown",
-	"show_window_scare",
+	"window_scare_shown",
 }
 
 return SessionSchemas

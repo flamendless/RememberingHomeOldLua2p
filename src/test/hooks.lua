@@ -141,8 +141,12 @@ function TestHooks.tutorial_explore_ready()
 end
 
 function TestHooks.tutorial_window_scare_active()
-	local tutorial = TestHooks.get_tutorial()
-	return tutorial ~= nil and tutorial.show_window_scare == true
+	local world = GameStates.world
+	if not world then
+		return false
+	end
+	local e = world:getEntityByKey("tutorial_window_scratch")
+	return e ~= nil and not e:has("hidden")
 end
 
 function TestHooks.door_is_locked(key)

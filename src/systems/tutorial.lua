@@ -1,7 +1,5 @@
 local Tutorial = Concord.system()
 
-local HOUSE_WINDOW = { x = 330, y = 210, w = 48, h = 40 }
-
 local PRESS_HAND_PROGRESS_OPTS = {
 	animate_frame = false,
 	fade_opacity = true,
@@ -92,7 +90,6 @@ function Tutorial:init(world)
 	self.shed_lighter_done = false
 	self.opening_lighter_hand = false
 	self.closing_lighter_hand = false
-	self.show_window_scare = false
 	self.window_scare_shown = false
 
 	if self.state then
@@ -138,6 +135,50 @@ function Tutorial:import_session(bag)
 		self.e_dialogue_car1 = Concord.entity(self.world)
 			:give("id", "dialogue_car1")
 			:give("dialogue_key", Enums.dialogue_knot.car_doors)
+	end
+
+	if self.window_scare_shown then
+		self:sync_window_scratch_from_session()
+	end
+end
+
+function Tutorial:sync_window_scratch_from_session()
+	local e = self.world:getEntityByKey("tutorial_window_scratch")
+	if not e then
+		return
+	end
+	e:remove("hidden")
+	local obj = e:get("animation").obj
+	obj:play("default", nil, true)
+	obj:pause_at_end()
+end
+
+function Tutorial:play_window_scratch()
+	local e = self.world:getEntityByKey("tutorial_window_scratch")
+	if not e then
+		return
+	end
+	e:remove("hidden")
+	e:get("animation").obj:play("default", nil, true)
+end
+
+function Tutorial:show_shed_lighter_hint()
+	if not self.e_player then
+		return
+	end
+	local pos = self.e_player:get("pos")
+	local x = mathx.clamp(math.floor(pos.x - 28), 28, 178)
+	Assemblages.TutorialProps.shed_lighter_hint(self.world, x, 42)
+	local e = self.world:getEntityByKey("tutorial_shed_lighter_hint")
+	if e then
+		e:remove("hidden")
+	end
+end
+
+function Tutorial:hide_shed_lighter_hint()
+	local e = self.world:getEntityByKey("tutorial_shed_lighter_hint")
+	if e then
+		e:give("hidden")
 	end
 end
 
@@ -494,8 +535,13 @@ function Tutorial:run_tutorial()
 	assert(self.e_shed ~= nil and self.e_frontdoor ~= nil)
 
 	Assemblages.Outside.tutorial_walk_sign(self.world)
-	self.show_window_scare = false
+	Assemblages.TutorialProps.outside(self.world)
 	self.window_scare_shown = false
+	local e_scratch = self.world:getEntityByKey("tutorial_window_scratch")
+	if e_scratch then
+		e_scratch:give("hidden")
+		e_scratch:get("animation").obj:goto_frame(1):pause_at_start()
+	end
 	self.e_player:remove("hidden")
 	self.world:emit("camera_follow", self.e_player, 0.25)
 	self.world:emit("toggle_component", self.e_player, Enums.player_cap.can_move, false)
@@ -689,6 +735,7 @@ function Tutorial:prompt_shed_hand_lighter(action, glow_opts)
 end
 
 function Tutorial:prompt_shed_open_lighter()
+	self:show_shed_lighter_hint()
 	self:prompt_shed_hand_lighter(Enums.input.lighter, {
 		intensity = 1.2,
 		size = 3.5,
@@ -752,6 +799,7 @@ end
 function Tutorial:complete_shed_open_lighter()
 	self.shed_lighter_done = true
 	self.phase = "outside_resume"
+	self:hide_shed_lighter_hint()
 	self.e_player:remove("block_lighter_close")
 	self:unblock_shed_exit_door()
 	self:restore_player_controls(self.e_player)
@@ -761,7 +809,6 @@ end
 function Tutorial:resume_outside_after_shed(e_player)
 	assert:entity(e_player)
 	self.e_player = e_player
-	self.show_window_scare = false
 	self.e_frontdoor = self.world:getEntityByKey("frontdoor")
 	self.e_shed = self.world:getEntityByKey("shed")
 	self.world:emit("open_shed_door")
@@ -1013,33 +1060,6 @@ function Tutorial:reveal_walk_sign_text()
 	e:remove("hidden")
 end
 
-function Tutorial:walk_sign_world_font()
-	if not self._walk_sign_font then
-		self._walk_sign_font = love.graphics.newFont("res/fonts/DigitalDisco.ttf", 10)
-	end
-	return self._walk_sign_font
-end
-
-function Tutorial:draw_outside_tutorial_overlays(camera)
-	if not self.state or not self.show_window_scare then
-		return
-	end
-	assert:type(camera, T_TAB)
-	local prev_font = love.graphics.getFont()
-
-	camera:attach()
-	love.graphics.setShader()
-	local w = HOUSE_WINDOW
-	local scare_font = self:walk_sign_world_font()
-	love.graphics.setFont(scare_font)
-	love.graphics.setColor(0.85, 0.05, 0.05, 1)
-	local label = "Interact with\n" .. action_label(Enums.input.interact)
-	love.graphics.printf(label, w.x, w.y + 4, w.w, Enums.align_mode.center)
-	love.graphics.setFont(prev_font)
-	love.graphics.setColor(1, 1, 1, 1)
-	camera:detach()
-end
-
 function Tutorial:state_draw_ex()
 	if not self.state then return end
 	if DEV and self.beat then
@@ -1055,9 +1075,7 @@ function Tutorial:ev_tutorial_house_window(e_player, _e_trigger)
 	end
 	if not self.window_scare_shown then
 		self.window_scare_shown = true
-		self.show_window_scare = true
-		self.world:emit("prepare_screen_shake")
-		self.world:emit("screen_shake", 0.35, 0.28)
+		self:play_window_scratch()
 	end
 	self:finish_wait()
 end

@@ -49,6 +49,7 @@ function Outside:state_setup()
 	self.world:emit("parse_room_entities", Enums.game_state.Outside)
 
 	Assemblages.Outside.tutorial_walk_sign(self.world)
+	Assemblages.TutorialProps.outside(self.world)
 
 	Concord.entity(self.world):assemble(Assemblages.Outside.splashes)
 	self.world:emit("generate_fireflies")

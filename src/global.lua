@@ -264,6 +264,7 @@ Assemblages = {
 	UtilityRoom = require("assemblages.utility_room"),
 	BillboardGlow = require("assemblages.billboard_glow"),
 	HandDecal = require("assemblages.hand_decal"),
+	TutorialProps = require("assemblages.tutorial_props"),
 }
 
 SceneBootstrap = require("scene_bootstrap")
