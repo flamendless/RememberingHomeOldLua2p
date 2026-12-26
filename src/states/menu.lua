@@ -16,20 +16,20 @@ local Menu = Concord.system({
 	},
 })
 
-local offset_x = 64
-local dur_in = 0.75
-local dur_out = 0.5
-local color_select = Palette.get("menu_select", 1)
-local color_disabled = Palette.get("menu_disabled", 1)
+local OFFSET_X = 64
+local DUR_IN = 0.75
+local DUR_OUT = 0.5
+local COLOR_SELECT = Palette.get("menu_select", 1)
+local COLOR_DISABLED = Palette.get("menu_disabled", 1)
 local about_done = false
 local ANGLE_UP = 90
 local ANGLE_RIGHT = 0
-local duration_show = 0.75
-local duration_hide = 0.75
-local duration_pos = 0.75
-local duration_panel = 0.45
-local target_x = 176
-local tools = {
+local DURATION_SHOW = 0.75
+local DURATION_HIDE = 0.75
+local DURATION_POS = 0.75
+local DURATION_PANEL = 0.45
+local TARGET_X = 176
+local TOOLS = {
 	"Löve Framework",
 	"Aseprite",
 	"Export-TextureAtlas",
@@ -37,7 +37,7 @@ local tools = {
 	"Vim",
 	"love-build",
 }
-local libs = {
+local LIBS = {
 	"Anim8",
 	"Batteries",
 	"beehive",
@@ -61,8 +61,8 @@ local libs = {
 	"strict",
 	"TimelineEvents",
 }
-local options = { "Play", "Settings", "About", "Exit" }
-local options_sub = { "Continue", "New Game" }
+local OPTIONS = { "Play", "Settings", "About", "Exit" }
+local OPTIONS_SUB = { "Continue", "New Game" }
 
 local function color_to(color, target_color, dur)
 	assert:type(color, T_TAB)
@@ -95,7 +95,7 @@ local function sync_about_focus(self, e_focused)
 	end
 end
 
-local about_template = {
+local ABOUT_TEMPLATE = {
 	{ "@COLOR" },
 	{ "A Game By:" },
 	{ "flamendless studio    @flam8studio" },
@@ -129,11 +129,11 @@ local about_template = {
 Log.debug("TODO:", "add musician here")
 
 local function generate_about()
-	local t = about_template
-	for i = 1, #tools, 3 do
-		local a = tools[i]
-		local b = tools[i + 1] or ""
-		local c = tools[i + 2] or ""
+	local t = ABOUT_TEMPLATE
+	for i = 1, #TOOLS, 3 do
+		local a = TOOLS[i]
+		local b = TOOLS[i + 1] or ""
+		local c = TOOLS[i + 2] or ""
 		if b ~= "" then
 			a = a .. ","
 		end
@@ -148,11 +148,11 @@ local function generate_about()
 	table.insert(t, { "@COLOR" })
 	table.insert(t, { "LIBRARIES USED:" })
 
-	for i = 1, #libs, 4 do
-		local a = libs[i]
-		local b = libs[i + 1] or ""
-		local c = libs[i + 2] or ""
-		local d = libs[i + 3] or ""
+	for i = 1, #LIBS, 4 do
+		local a = LIBS[i]
+		local b = LIBS[i + 1] or ""
+		local c = LIBS[i + 2] or ""
+		local d = LIBS[i + 3] or ""
 		if b ~= "" then
 			a = a .. ","
 		end
@@ -300,10 +300,10 @@ function Menu:setup_menu()
 	local padding = 2
 
 	local has_save = Save.valid_checkpoints
-	local n_opt_sub = has_save and #options_sub or (#options_sub - 1)
+	local n_opt_sub = has_save and #OPTIONS_SUB or (#OPTIONS_SUB - 1)
 
 	self.world:emit("create_list_group", Enums.list_group.sub_menu, true, n_opt_sub)
-	for i, str in ipairs(options_sub) do
+	for i, str in ipairs(OPTIONS_SUB) do
 		local lstr = string.lower(str)
 		lstr = string.gsub(lstr, "%s+", "")
 		local str_w = font_menu:getWidth(str)
@@ -329,8 +329,8 @@ function Menu:setup_menu()
 		end
 	end
 
-	self.world:emit("create_list_group", Enums.list_group.main_menu, true, #options)
-	for i, str in ipairs(options) do
+	self.world:emit("create_list_group", Enums.list_group.main_menu, true, #OPTIONS)
+	for i, str in ipairs(OPTIONS) do
 		local lstr = string.lower(str)
 		local str_w = font_menu:getWidth(str)
 		local x = self.canvases.bot.width - str_w - offset
@@ -461,9 +461,9 @@ end
 function Menu:show_main_menu()
 	for _, e in ipairs(self.pool_main_menu) do
 		e:remove("hidden")
-			:give("target_color", Palette.get("white", 1), duration_show)
+			:give("target_color", Palette.get("white", 1), DURATION_SHOW)
 			:give("lerp_on_finish", "menu_unpause", 0, false)
-			:give("move_to_original", duration_pos)
+			:give("move_to_original", DURATION_POS)
 	end
 	self.current_state = Enums.menu_state.menu
 	self.world:emit("set_focus_list", Enums.list_group.main_menu)
@@ -472,21 +472,21 @@ end
 function Menu:hide_main_menu(duration)
 	assert:type_or_nil(duration, T_NUM)
 	for _, e in ipairs(self.pool_main_menu) do
-		e:give("target_color", Palette.get("white", 0), duration or duration_hide)
+		e:give("target_color", Palette.get("white", 0), duration or DURATION_HIDE)
 			:give("lerp_on_finish_multi", { signal = "hide_entity", args = { e } }, { signal = "menu_unpause" })
-			:give("move_by", target_x, 0, duration or duration_pos)
+			:give("move_by", TARGET_X, 0, duration or DURATION_POS)
 	end
 end
 
 function Menu:show_sub_menu()
 	for _, e in ipairs(self.pool_sub_menu) do
 		e:remove("hidden")
-			:give("target_color", Palette.get("white", 1), duration_show)
+			:give("target_color", Palette.get("white", 1), DURATION_SHOW)
 			:give("lerp_on_finish", "menu_unpause", 0, false)
-			:give("move_to_original", duration_pos)
+			:give("move_to_original", DURATION_POS)
 	end
 
-	GameStates.after(duration_show, function()
+	GameStates.after(DURATION_SHOW, function()
 		self.current_state = Enums.menu_state.sub_menu
 		local override_cursor = Save.valid_checkpoints and 1 or 2
 		self.world:emit("set_focus_list", Enums.list_group.sub_menu, override_cursor)
@@ -496,9 +496,9 @@ end
 function Menu:hide_sub_menu(duration)
 	assert:type_or_nil(duration, T_NUM)
 	for _, e in ipairs(self.pool_sub_menu) do
-		e:give("target_color", Palette.get("white", 0), duration or duration_hide)
+		e:give("target_color", Palette.get("white", 0), duration or DURATION_HIDE)
 			:give("lerp_on_finish", "hide_entity", 0, e)
-			:give("move_by", target_x, 0, duration or duration_pos)
+			:give("move_by", TARGET_X, 0, duration or DURATION_POS)
 	end
 end
 
@@ -583,7 +583,7 @@ function Menu:MB_move(tx, ty, angle)
 	local cx, cy = self.camera:getPosition()
 	self.world:emit("play_positional_sound", Enums.sfx.motion_blur, cx, cy, { relative = true })
 	local cpos = { x = cx, y = cy }
-	local duration = duration_panel
+	local duration = DURATION_PANEL
 	local distance = { 1.0 }
 	local prev_angle = (angle + 180) % 360
 
@@ -609,7 +609,7 @@ function Menu:MB_return()
 	local cx, cy = self.camera:getPosition()
 	self.world:emit("play_positional_sound", Enums.sfx.motion_blur, cx, cy, { relative = true })
 	local cpos = vec2(cx, cy)
-	local duration = duration_panel
+	local duration = DURATION_PANEL
 	local distance = { 1.0 }
 	local temp_mb = self.mb.previous
 
@@ -651,11 +651,11 @@ Menu["on_list_cursor_update_" .. Enums.list_group.main_menu] = function(self, e_
 		local pos = e:get("pos")
 		local color = e:get("color")
 		if e == e_hovered then
-			color_to(color, color_select, dur_in)
-			Flux.to(pos, dur_in, { x = pos.orig_x - offset_x })
+			color_to(color, COLOR_SELECT, DUR_IN)
+			Flux.to(pos, DUR_IN, { x = pos.orig_x - OFFSET_X })
 		else
-			color_to(color, color.original, dur_out)
-			Flux.to(pos, dur_out, { x = pos.orig_x })
+			color_to(color, color.original, DUR_OUT)
+			Flux.to(pos, DUR_OUT, { x = pos.orig_x })
 		end
 	end
 end
@@ -665,14 +665,14 @@ Menu["on_list_cursor_update_" .. Enums.list_group.sub_menu] = function(self, e_h
 		local pos = e:get("pos")
 		local color = e:get("color")
 		if e:has("list_item_skip") then
-			color_to(color, color_disabled, dur_out)
-			Flux.to(pos, dur_out, { x = pos.orig_x })
+			color_to(color, COLOR_DISABLED, DUR_OUT)
+			Flux.to(pos, DUR_OUT, { x = pos.orig_x })
 		elseif e == e_hovered then
-			color_to(color, color_select, dur_in)
-			Flux.to(pos, dur_in, { x = pos.orig_x - offset_x })
+			color_to(color, COLOR_SELECT, DUR_IN)
+			Flux.to(pos, DUR_IN, { x = pos.orig_x - OFFSET_X })
 		else
-			color_to(color, color.original, dur_out)
-			Flux.to(pos, dur_out, { x = pos.orig_x })
+			color_to(color, color.original, DUR_OUT)
+			Flux.to(pos, DUR_OUT, { x = pos.orig_x })
 		end
 	end
 end

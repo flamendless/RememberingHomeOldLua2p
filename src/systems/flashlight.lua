@@ -7,7 +7,8 @@ local Flashlight = Concord.system({
 local X_BALANCER = 4
 local END_LIGHT_CLOSENESS = 0.8 --how close should end light be to the start light
 local MIN_LIGHT_POWER = 48
-local consumption_rate = 0.1
+local CONSUMPTION_RATE_DEFAULT = 0.1
+local consumption_rate = CONSUMPTION_RATE_DEFAULT
 
 local function flashlight_is_off(e)
 	if e:has("light_disabled") then

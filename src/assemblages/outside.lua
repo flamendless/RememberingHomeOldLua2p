@@ -4,16 +4,16 @@ local Outside = {
 	glows = {},
 }
 
-local z_index = {
+local Z_INDEX = {
 	bg_house = 0,
 	firefly = 2,
 	--player = 3,
 	splashes = 4,
 }
 
-local ground_h = 48
+local GROUND_H = 48
 local bounds_w, bounds_h = 52, 72
-local bounds_l_w = 28
+local BOUNDS_L_W = 28
 
 local TUTORIAL_TRIGGER_BAND_H = 72
 local TUTORIAL_TRIGGER_W = 24
@@ -21,7 +21,7 @@ local TUTORIAL_TRIGGER_HOUSE_X = 286
 local TUTORIAL_TRIGGER_CAR_X = 808
 
 local function tutorial_trigger_y(room_h)
-	return room_h - ground_h - TUTORIAL_TRIGGER_BAND_H
+	return room_h - GROUND_H - TUTORIAL_TRIGGER_BAND_H
 end
 
 local function spawn_tutorial_trigger(world, key, x, y, w, h, signal, dir)
@@ -125,7 +125,7 @@ function Outside.bg_house(e, x, y, quad)
 		:give("sprite", resource_id, "images")
 		:give("pos", x, y)
 		:give("quad", quad)
-		:give("z_index", z_index.bg_house, false)
+		:give("z_index", Z_INDEX.bg_house, false)
 end
 
 function Outside.splashes(e)
@@ -140,7 +140,7 @@ function Outside.splashes(e)
 	e:give("id", "splashes")
 		:give("splashes")
 		:give("pos", 52, 4)
-		:give("z_index", z_index.splashes)
+		:give("z_index", Z_INDEX.splashes)
 		:give("color", { 1, 1, 1, 1 })
 		:give("animation", Animation.new_single(Animation.get("outside_" .. resource_id), false))
 
@@ -164,7 +164,7 @@ function Outside.colliders.ground(e, w, h)
 	assert:entity(e)
 	assert:type(w, T_NUM)
 	assert:type(h, T_NUM)
-	e:give("id", "col_ground"):give("pos", 0, h - ground_h):give("collider", w, ground_h):give("bump"):give("ground")
+	e:give("id", "col_ground"):give("pos", 0, h - GROUND_H):give("collider", w, GROUND_H):give("bump"):give("ground")
 end
 
 function Outside.colliders.left_bound(e, w, h)
@@ -172,8 +172,8 @@ function Outside.colliders.left_bound(e, w, h)
 	assert:type(w, T_NUM)
 	assert:type(h, T_NUM)
 	e:give("id", "col_left_bound")
-		:give("pos", 0, h - ground_h - bounds_h)
-		:give("collider", bounds_l_w, bounds_h)
+		:give("pos", 0, h - GROUND_H - bounds_h)
+		:give("collider", BOUNDS_L_W, bounds_h)
 		:give("bump")
 		:give("wall")
 end
@@ -183,7 +183,7 @@ function Outside.colliders.right_bound(e, w, h)
 	assert:type(w, T_NUM)
 	assert:type(h, T_NUM)
 	e:give("id", "col_right_bound")
-		:give("pos", w - bounds_w, h - ground_h - bounds_h)
+		:give("pos", w - bounds_w, h - GROUND_H - bounds_h)
 		:give("collider", bounds_w, bounds_h)
 		:give("bump")
 		:give("wall")

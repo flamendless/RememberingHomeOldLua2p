@@ -51,8 +51,8 @@ end
 function Utils.hash.compare(a, b)
 	assert:type(a, T_STR)
 	assert:type(b, T_STR)
-	local hashed_a = love.data.hash("md5", a)
-	local hashed_b = love.data.hash("md5", b)
+	local hashed_a = love.data.hash(Enums.hash_algorithm.md5, a)
+	local hashed_b = love.data.hash(Enums.hash_algorithm.md5, b)
 	return hashed_a == hashed_b
 end
 

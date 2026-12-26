@@ -5,7 +5,7 @@ local NotesSystem = Concord.system({
 	},
 })
 
-local c_on_hovered = Palette.get("note_on_hovered")
+local C_ON_HOVERED = Palette.get("note_on_hovered")
 
 function NotesSystem:init(world)
 	assert:world(world)
@@ -122,7 +122,7 @@ NotesSystem["on_list_cursor_update_" .. Enums.list_group.notes] = function(self,
 		transform.ox = 0
 	end
 	self.world:emit("lerp_color", self.e_cursor, { 1, 1, 1, 1 }, 0.25, "circin")
-	self.world:emit("lerp_color", e_hovered, c_on_hovered, 0.25, "circin")
+	self.world:emit("lerp_color", e_hovered, C_ON_HOVERED, 0.25, "circin")
 end
 
 NotesSystem["on_list_cursor_remove_" .. Enums.list_group.notes] = function(self, e_hovered)

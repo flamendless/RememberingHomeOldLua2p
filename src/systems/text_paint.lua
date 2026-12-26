@@ -3,9 +3,9 @@ local TextPaint = Concord.system({
 	pool_paint = { "paint" },
 })
 
-local def_delay_paint = 1
-local def_delay_task = 1
-local dur_flash = 0.15
+local DEF_DELAY_PAINT = 1
+local DEF_DELAY_TASK = 1
+local DUR_FLASH = 0.15
 
 local function flash_to_color(source, target_a, target_b, dur, count, current)
 	assert:type(count, T_NUM)
@@ -51,8 +51,8 @@ function TextPaint:fade_text_paint(e, dur, on_complete)
 		local color = e:get("color")
 		local original = { unpack(color.value) }
 
-		flash_to_color(color.value, target, original, dur_flash, 2)
-		delay = def_delay_task
+		flash_to_color(color.value, target, original, DUR_FLASH, 2)
+		delay = DEF_DELAY_TASK
 	end
 
 	Flux.to(e:get("color").value, dur, { [4] = 0 }):delay(delay):oncomplete(function()
@@ -127,7 +127,7 @@ function TextPaint:fade_paint(paint, dur, delay)
 	assert:type(dur, T_NUM)
 	assert(paint:has("paint"), paint)
 	assert:type_or_nil(delay, T_NUM)
-	Flux.to(paint:get("color").value, dur, { [4] = 0 }):delay(delay or def_delay_paint):oncomplete(function()
+	Flux.to(paint:get("color").value, dur, { [4] = 0 }):delay(delay or DEF_DELAY_PAINT):oncomplete(function()
 		paint:destroy()
 	end)
 end

@@ -52,7 +52,7 @@ local Inputs = {
 	hold_timers = {},
 	default_hold_threshold = 0.15,
 }
-local map_names = { "WASD", "Arrows" }
+local MAP_NAMES = { "WASD", "Arrows" }
 
 local key_display = {
 	escape = "Esc",
@@ -228,11 +228,11 @@ function Inputs.get_map_keys()
 end
 
 function Inputs.get_map_names()
-	return tablex.copy(map_names)
+	return tablex.copy(MAP_NAMES)
 end
 
 function Inputs.get_current_map_name()
-	return map_names[Settings.current.key_map]
+	return MAP_NAMES[Settings.current.key_map]
 end
 
 if TEST.mode then

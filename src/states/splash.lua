@@ -179,13 +179,13 @@ function Splash:splash_wits_done()
 	end)
 end
 
-local c = { none = 0.7, reset = 0.25, glitch = 0.05 }
+local GLITCH_WEIGHTS = { none = 0.7, reset = 0.25, glitch = 0.05 }
 function Splash:do_glitch(time, delay)
 	assert:type(time, T_NUM)
 	assert:type_or_nil(delay, T_NUM)
 	GameStates.after(delay or 0, function()
 		Timer.during(time, function()
-			local res = Lume.weightedchoice(c)
+			local res = Lume.weightedchoice(GLITCH_WEIGHTS)
 			if res == "glitch" then
 				self.world:emit("ev_pp_invoke", Enums.shaders.glitch, "do_random_glitch")
 			elseif res == "reset" then

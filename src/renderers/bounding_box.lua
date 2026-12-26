@@ -4,12 +4,12 @@ local BoundingBox = {
 	debug_show = false,
 }
 
-local alpha = 0.7
-local COL_SPRITE = { 1, 0, 0, alpha }
-local COL_RECT = { 0, 1, 0, alpha }
-local COL_QUAD = { 0, 0, 1, alpha }
-local COL_TEXT = { 1, 1, 0, alpha }
-local COL_STATIC_TEXT = { 1, 0, 1, alpha }
+local ALPHA = 0.7
+local COL_SPRITE = { 1, 0, 0, ALPHA }
+local COL_RECT = { 0, 1, 0, ALPHA }
+local COL_QUAD = { 0, 0, 1, ALPHA }
+local COL_TEXT = { 1, 1, 0, ALPHA }
+local COL_STATIC_TEXT = { 1, 0, 1, ALPHA }
 local show_borders, show_borders_ui = true, true
 local mouse_mode = true
 local shows = { quad = true, sprite = true, rect = true, text = true, static_text = true }

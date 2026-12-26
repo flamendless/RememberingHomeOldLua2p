@@ -16,10 +16,10 @@ local Settings = {
 	},
 }
 
-local filename = "user_settings"
+local USER_SETTINGS_FILENAME = "user_settings"
 
 function Settings.init()
-	local content, exists = Utils.serial.read(filename)
+	local content, exists = Utils.serial.read(USER_SETTINGS_FILENAME)
 	if exists then
 		for k, v in pairs(defaults) do
 			if content[k] == nil then
@@ -46,7 +46,7 @@ function Settings.create_new()
 end
 
 function Settings.overwrite()
-	Utils.serial.write(filename, Settings.current)
+	Utils.serial.write(USER_SETTINGS_FILENAME, Settings.current)
 end
 
 function Settings.set(id, value, should_overwrite)

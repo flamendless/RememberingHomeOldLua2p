@@ -16,8 +16,8 @@ if DEV then
 	Fade.dev_reset()
 end
 
-local f_duration = 1
-local f_delay = 0.5
+local F_DURATION = 1
+local F_DELAY = 0.5
 local f_color = { 0, 0, 0, 0 }
 
 function Fade.fade_out(on_complete, duration, delay)
@@ -29,7 +29,7 @@ function Fade.fade_out(on_complete, duration, delay)
 	end
 
 	Flux.remove_by_object(f_color)
-	local f = Flux.to(f_color, duration or f_duration, { [4] = 1 }):delay(delay or f_delay)
+	local f = Flux.to(f_color, duration or F_DURATION, { [4] = 1 }):delay(delay or F_DELAY)
 
 	if on_complete then
 		f:oncomplete(on_complete)
@@ -47,9 +47,9 @@ function Fade.fade_in(on_complete, duration, delay)
 	Flux.remove_by_object(f_color)
 	local f = Flux.to(
 		f_color,
-		duration or f_duration,
+		duration or F_DURATION,
 		{ [4] = 0 }
-	):delay(delay or f_delay)
+	):delay(delay or F_DELAY)
 
 	if on_complete then
 		f:oncomplete(on_complete)

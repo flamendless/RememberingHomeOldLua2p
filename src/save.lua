@@ -10,19 +10,19 @@ local Save = {
 	exists = false,
 }
 
-local save_filename = "save_data"
-local key_filename = "data_store"
+local SAVE_FILENAME = "save_data"
+local KEY_FILENAME = "data_store"
 
 local function validate_checkpoints(data)
 	assert:type(data, T_TAB)
 end
 
 function Save.init()
-	local content, exists = Utils.file.read(save_filename)
-	local key, exists_key = Utils.file.read(key_filename)
+	local content, exists = Utils.file.read(SAVE_FILENAME)
+	local key, exists_key = Utils.file.read(KEY_FILENAME)
 
 	if exists and exists_key then
-		local hashed = love.data.hash("sha256", content)
+		local hashed = love.data.hash(Enums.hash_algorithm.sha256, content)
 		if key == hashed then
 			local data = Utils.serial.de(content)
 			Save.data = data
@@ -35,8 +35,8 @@ function Save.init()
 				"Data integrity is not valid.\n\
 				Please do not modify the files: '%s' and '%s'.\n\
 				Please delete the files in '%s' and restart the game",
-				save_filename,
-				key_filename,
+				SAVE_FILENAME,
+				KEY_FILENAME,
 				love.filesystem.getSaveDirectory()
 			)
 			error(error_msg)
@@ -50,9 +50,9 @@ function Save.init()
 end
 
 function Save.overwrite()
-	local data = Utils.serial.write(save_filename, Save.data)
-	local hashed = love.data.hash("sha256", data)
-	Utils.file.write(key_filename, hashed)
+	local data = Utils.serial.write(SAVE_FILENAME, Save.data)
+	local hashed = love.data.hash(Enums.hash_algorithm.sha256, data)
+	Utils.file.write(KEY_FILENAME, hashed)
 	Log.info("Save overwritten")
 end
 

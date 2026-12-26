@@ -3,7 +3,7 @@ local Info = {
 	options = {},
 }
 
-local filename = "info.txt"
+local INFO_FILENAME = "info.txt"
 
 local function insert_str(src, dest)
 	assert:type(src, T_TAB)
@@ -91,7 +91,7 @@ function Info.init()
 	}
 
 	local to_write = table.concat(str, "\n")
-	local content, exists = Utils.file.read(filename)
+	local content, exists = Utils.file.read(INFO_FILENAME)
 
 	if DEV then
 		print(to_write)
@@ -100,7 +100,7 @@ function Info.init()
 	if exists then
 		Info.validate_file(content, to_write)
 	else
-		Utils.file.write(filename, to_write)
+		Utils.file.write(INFO_FILENAME, to_write)
 		love.filesystem.write(
 			"PLEASE_DO_NOT_EDIT_ANY_FILES",
 			"Editing any files in this directory will invalidate all your progress"
@@ -111,10 +111,10 @@ end
 function Info.validate_file(content, to_write)
 	local same = Utils.hash.compare(content, to_write)
 	if same then
-		Log.info(filename, "untouched")
+		Log.info(INFO_FILENAME, "untouched")
 	else
-		love.filesystem.write(filename, to_write)
-		Log.info(filename, "overwritten")
+		love.filesystem.write(INFO_FILENAME, to_write)
+		Log.info(INFO_FILENAME, "overwritten")
 	end
 end
 

@@ -8,6 +8,8 @@ Enums.arc_type = Enum("pie", "open", "closed")
 Enums.align_mode = Enum("center", "left", "right", "justify")
 Enums.anchor = Enum("top", "left", "center", "bottom", "right")
 
+Enums.hash_algorithm = Enum("md5", "sha256")
+
 Enums.texture_filter = Enum("nearest", "linear")
 Enums.texture_wrap = Enum("repeat", "clamp", "clampzero")
 Enums.blend_mode = Enum("alpha", "add", "subtract", "multiply", "lighten")

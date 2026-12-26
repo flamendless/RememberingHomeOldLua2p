@@ -5,7 +5,7 @@ local Pause = Concord.system({
 	},
 })
 
-local opt = { "Resume", "Settings", "Quit" }
+local OPTIONS = { "Resume", "Settings", "Quit" }
 
 local function get_glitch_timer()
 	return love.math.random(4, 6)
@@ -63,8 +63,8 @@ function Pause:create_pause_entities()
 	local fnt = Resources.data.fonts.ui
 	local fh = fnt:getHeight() * scale + 8
 
-	self.world:emit("create_list_group", Enums.list_group.pause_choices, true, #opt)
-	for i, str in ipairs(opt) do
+	self.world:emit("create_list_group", Enums.list_group.pause_choices, true, #OPTIONS)
+	for i, str in ipairs(OPTIONS) do
 		local x = ww2
 		local y = by + (i - 1) * fh
 		Concord.entity(self.world):assemble(Assemblages.Pause.choice, str, x, y, scale)

@@ -2,7 +2,7 @@ local Fireflies = Concord.system({
 	pool = { "firefly" },
 })
 
-local col_target = Palette.get_diffuse("firefly")
+local COL_TARGET = Palette.get_diffuse("firefly")
 
 function Fireflies:init(world)
 	assert:world(world)
@@ -38,9 +38,9 @@ function Fireflies:show_fireflies(dur)
 	for _, e in ipairs(self.pool) do
 		e:remove("light_disabled")
 		Flux.to(e:get("diffuse").value, dur, {
-			[1] = col_target[1],
-			[2] = col_target[2],
-			[3] = col_target[3],
+			[1] = COL_TARGET[1],
+			[2] = COL_TARGET[2],
+			[3] = COL_TARGET[3],
 		})
 			:onupdate(function()
 				self.world:emit("update_light_diffuse", e)
