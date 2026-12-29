@@ -2,6 +2,19 @@ local Shed = {
 	lights = {},
 }
 
+function Shed.run_poster(world)
+	assert:world(world)
+	if world:getEntityByKey("tutorial_run_poster") then
+		return
+	end
+	Concord.entity(world)
+		:give("key", "tutorial_run_poster")
+		:give("id", "tutorial_run_poster")
+		:give("sprite", "run_poster", "images")
+		:give("pos", 156, 42)
+		:give("z_index", 5, false)
+end
+
 local pl = Data.Rooms.get_lights(Enums.game_state.Shed).pl
 for i, pos in ipairs(pl.pos) do
 	Shed.lights["pl" .. i] = function(e)

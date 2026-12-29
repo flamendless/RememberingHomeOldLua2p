@@ -174,7 +174,7 @@ ResourcesList[G.Shed] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		{ "shed_lighter_hint", "res/textures/tutorial/shed_lighter_hint.png" },
+		{ "run_poster", "res/textures/tutorial/run_poster.png" },
 		unpack(textures),
 	},
 	[Enums.resource_bucket.array_images] = {

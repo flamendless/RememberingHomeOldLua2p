@@ -163,26 +163,6 @@ function Tutorial:play_window_scratch()
 	e:get("animation").obj:play("default", nil, true)
 end
 
-function Tutorial:show_shed_lighter_hint()
-	if not self.e_player then
-		return
-	end
-	local pos = self.e_player:get("pos")
-	local x = mathx.clamp(math.floor(pos.x - 28), 28, 178)
-	Assemblages.TutorialProps.shed_lighter_hint(self.world, x, 42)
-	local e = self.world:getEntityByKey("tutorial_shed_lighter_hint")
-	if e then
-		e:remove("hidden")
-	end
-end
-
-function Tutorial:hide_shed_lighter_hint()
-	local e = self.world:getEntityByKey("tutorial_shed_lighter_hint")
-	if e then
-		e:give("hidden")
-	end
-end
-
 function Tutorial:set_beat(beat)
 	assert(Enums.tutorial_beat[beat], beat)
 	self.world:emit("tle_log", "beat " .. beat)
@@ -779,8 +759,6 @@ function Tutorial:auto_open_shed_lighter()
 		self.auto_opening_lighter = true
 		pc:on_toggle_equip_lighter()
 		self:pause_timeline()
-	else
-		self:show_shed_lighter_hint()
 	end
 end
 
@@ -865,7 +843,6 @@ end
 function Tutorial:complete_shed_open_lighter()
 	self.shed_lighter_done = true
 	self.phase = "outside_resume"
-	self:hide_shed_lighter_hint()
 	self.e_player:remove("block_lighter_close")
 	self:unblock_shed_exit_door()
 	local pc = self.world:getSystem(ECS.get_system_class("player_controller"))
@@ -1001,7 +978,6 @@ function Tutorial:state_update(dt)
 		local progress = open_lighter_anim_progress(self.e_player)
 		if progress and progress >= 1 then
 			self.auto_opening_lighter = false
-			self:show_shed_lighter_hint()
 			self:resume_timeline()
 		end
 	end

@@ -79,6 +79,8 @@ SceneBootstrap.define_interior_state(Shed, Enums.game_state.Shed, {
 		local doc = Data.RoomRegistry.get_by_state(Enums.game_state.Shed)
 		self.room_sounds = doc.sounds
 
+		Assemblages.Shed.run_poster(self.world)
+
 		for _, v in pairs(Assemblages.Shed.lights) do
 			local e_light = Concord.entity(self.world):assemble(v)
 			if Save.data.shed_generator.on and e_light:has("light_disabled") then
