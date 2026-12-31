@@ -30,6 +30,12 @@ local enemy = {
 	{ "sheet_enemy_suit_lean_return_back", "res/images/enemy_suit/sheet_enemy_lean_return_back.png" },
 }
 
+local lighter_guides = {
+	{ "lighter_guide1", "res/images/tutorial/lighter_guide1.png" },
+	{ "lighter_guide2", "res/images/tutorial/lighter_guide2.png" },
+	{ "lighter_guide3", "res/images/tutorial/lighter_guide3.png" },
+}
+
 local textures = {
 	{ "tex_displacement", "res/textures/displacement.png" },
 	{ "pause_bg",         "res/textures/pause_bg.png" },
@@ -37,6 +43,8 @@ local textures = {
 	{ "pal_hollow",       "res/textures/pal_hollow.png" },
 	{ "tex_hand",         "res/textures/sheet_hand.png" },
 }
+
+local SHARED_IMAGES = tablex.append(lighter_guides, textures)
 
 local sfx_common = {
 	{ "car_door_open",     "res/audio/sfx/car_door_open.ogg" },
@@ -135,9 +143,9 @@ ResourcesList[G.Outside] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		{ "sign",                 "res/textures/tutorial/sign.png" },
-		{ "sheet_window_scratch", "res/textures/tutorial/sheet_window_scratch.png" },
-		unpack(textures),
+		{ "sign",                 "res/images/tutorial/sign.png" },
+		{ "sheet_window_scratch", "res/images/tutorial/sheet_window_scratch.png" },
+		unpack(SHARED_IMAGES),
 	},
 	[Enums.resource_bucket.array_images] = {
 		{ "bg_sky",      "res/images/outside/bg_sky.png" },
@@ -174,8 +182,8 @@ ResourcesList[G.Shed] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		{ "run_poster", "res/textures/tutorial/run_poster.png" },
-		unpack(textures),
+		{ "run_poster", "res/images/tutorial/run_poster.png" },
+		unpack(SHARED_IMAGES),
 	},
 	[Enums.resource_bucket.array_images] = {
 		{ "bg_shed",          "res/images/shed/bg_shed.png" },
@@ -207,7 +215,7 @@ ResourcesList[G.StorageRoom] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		unpack(textures),
+		unpack(SHARED_IMAGES),
 	},
 	[Enums.resource_bucket.array_images] = {
 		{ "storage_room",     "res/images/storage_room/storage_room.png" },
@@ -239,7 +247,7 @@ ResourcesList[G.UtilityRoom] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		unpack(textures),
+		unpack(SHARED_IMAGES),
 	},
 	[Enums.resource_bucket.array_images] = {
 		{ "utility_room",     "res/images/utility_room/utility_room.png" },
@@ -272,7 +280,7 @@ ResourcesList[G.Kitchen] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		unpack(textures),
+		unpack(SHARED_IMAGES),
 	},
 	[Enums.resource_bucket.array_images] = {
 		{ "kitchen",     "res/images/kitchen/kitchen.png" },
@@ -304,7 +312,7 @@ ResourcesList[G.LivingRoom] = {
 		{ "note_cursor",      "res/images/inventory_notes/note_cursor.png" },
 
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
-		unpack(textures),
+		unpack(SHARED_IMAGES),
 	},
 	[Enums.resource_bucket.array_images] = {
 		{ "living_room",     "res/images/living_room/living_room.png" },

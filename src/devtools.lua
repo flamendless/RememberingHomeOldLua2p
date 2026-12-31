@@ -19,6 +19,7 @@ local DevTools = {
 		id = false,
 		light = false,
 		lighter = false,
+		item_examine = false,
 		wind = false,
 		flame = false,
 		candle = false,
@@ -976,6 +977,7 @@ function DevTools.draw_debug_list()
 			Slab.EndTree()
 		end
 	end
+
 	Slab.EndWindow()
 end
 
@@ -1710,8 +1712,6 @@ function DevTools.keypressed(key)
 		GameStates.world:emit("dev_deffered_lighting_full_light")
 	elseif key == "y" and GameStates.world then
 		GameStates.world:emit("toggle_bg_gen")
-	elseif key == "escape" and DevTools.show then
-		love.event.quit()
 	else
 		GameStates.world:emit("debug_keypressed", key)
 	end

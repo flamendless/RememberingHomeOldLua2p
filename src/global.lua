@@ -252,6 +252,7 @@ Assemblages = {
 	Enemy = require("assemblages.enemy"),
 	Intro = require("assemblages.intro"),
 	Inventory = require("assemblages.inventory"),
+	ItemExamine = require("assemblages.item_examine"),
 	Items = require("assemblages.items"),
 	Kitchen = require("assemblages.kitchen"),
 	Light = require("assemblages.light"),

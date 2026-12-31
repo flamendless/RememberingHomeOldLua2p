@@ -5,6 +5,7 @@ local DialoguesSystem = Concord.system()
 local KNOT_ENTER_EMITS = {
 	generator_start_fail = "ev_generator_start_fail",
 	generator_start_success = "ev_generator_start_success",
+	car_run_to_house = "ev_item_examine_lighter_guide",
 }
 
 local BG_PAD_X = 8
@@ -323,9 +324,17 @@ function DialoguesSystem:ev_advance()
 	end
 end
 
+local function dialogue_blocked_by_item_examine(world)
+	local sys = world:getSystem(ECS.get_system_class("item_examine"))
+	return sys and sys.is_open
+end
+
 function DialoguesSystem:state_update(dt)
 	assert:type(dt, T_NUM)
 	if not self.dialogue then return end
+	if dialogue_blocked_by_item_examine(self.world) then
+		return
+	end
 
 	-- if self.dialogue:getCurrentKnot() == Enums.dialogue_knot.fin then
 	-- 	self.current_content = nil
@@ -427,6 +436,9 @@ end
 
 function DialoguesSystem:draw_ui()
 	if not self.dialogue then return end
+	if dialogue_blocked_by_item_examine(self.world) then
+		return
+	end
 	if DEV and self.debug_preview_smear and not self.current_content then
 		self:draw_dialogue_smear()
 	end

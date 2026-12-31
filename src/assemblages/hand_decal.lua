@@ -2,16 +2,138 @@ local HandDecal = {}
 
 HandDecal.HAND_TEX = 64
 HandDecal.FRAME_COUNT = 6
-HandDecal.SKIP_HAND_SCALE = 0.85
-HandDecal.SPLASH_HAND_SCALE = 1.05
-HandDecal.SPLASH_HAND_UV_SCALE = 1.0
-HandDecal.SPLASH_HAND_MARGIN = 20
-HandDecal.SPLASH_HAND_EFFECTS = {
+HandDecal.KEY_LABEL_REFERENCE_SCALE = 0.85
+HandDecal.UI_HINT_HAND_SCALE = 1.05
+HandDecal.UI_HINT_UV_SCALE = 1.0
+HandDecal.UI_HINT_MARGIN = 20
+HandDecal.UI_HINT_BELOW_GAP = 16
+HandDecal.UI_HINT_EFFECTS = {
 	blood_amount = 0.65,
 	damage_amount = 0.5,
 	distort_amount = 0.6,
 }
 HandDecal.KEY_LABEL_OFFSET = { x = 3, y = 5 }
+
+function HandDecal.ui_hint_hand_opts(x, y)
+	assert:type(x, T_NUM)
+	assert:type(y, T_NUM)
+	return {
+		x = x,
+		y = y,
+		scale = HandDecal.UI_HINT_HAND_SCALE,
+		uv_scale = HandDecal.UI_HINT_UV_SCALE,
+		rotation = 0,
+		blood_amount = HandDecal.UI_HINT_EFFECTS.blood_amount,
+		damage_amount = HandDecal.UI_HINT_EFFECTS.damage_amount,
+		distort_amount = HandDecal.UI_HINT_EFFECTS.distort_amount,
+		ui_element = true,
+	}
+end
+
+function HandDecal.ui_hint_anchor(wl, wt, ww, wh, h_anchor)
+	assert:type(wl, T_NUM)
+	assert:type(wt, T_NUM)
+	assert:type(ww, T_NUM)
+	assert:type(wh, T_NUM)
+	assert:type(h_anchor, T_STR)
+	assert(
+		h_anchor == Enums.anchor.left
+			or h_anchor == Enums.anchor.center
+			or h_anchor == Enums.anchor.right,
+		h_anchor
+	)
+	local half = HandDecal.HAND_TEX * HandDecal.UI_HINT_HAND_SCALE * 0.5
+	local y = wt + wh - HandDecal.UI_HINT_MARGIN - half
+	local x
+	if h_anchor == Enums.anchor.left then
+		x = wl + HandDecal.UI_HINT_MARGIN + half
+	elseif h_anchor == Enums.anchor.center then
+		x = wl + ww * 0.5
+	else
+		x = wl + ww - HandDecal.UI_HINT_MARGIN - half
+	end
+	return x, y
+end
+
+function HandDecal.ui_hint_below_rect(lx, ly, lw, lh, h_anchor, gap)
+	assert:type(lx, T_NUM)
+	assert:type(ly, T_NUM)
+	assert:type(lw, T_NUM)
+	assert:type(lh, T_NUM)
+	assert:type(h_anchor, T_STR)
+	assert:type_or_nil(gap, T_NUM)
+	assert(
+		h_anchor == Enums.anchor.left
+			or h_anchor == Enums.anchor.center
+			or h_anchor == Enums.anchor.right,
+		h_anchor
+	)
+	gap = gap or HandDecal.UI_HINT_BELOW_GAP
+	local half = HandDecal.HAND_TEX * HandDecal.UI_HINT_HAND_SCALE * 0.5
+	local y = ly + lh + gap + half
+	local x
+	if h_anchor == Enums.anchor.left then
+		x = lx + half
+	elseif h_anchor == Enums.anchor.center then
+		x = lx + lw * 0.5
+	else
+		x = lx + lw - half
+	end
+	return x, y
+end
+
+function HandDecal.set_ui_hint_opacity(hand, label, opacity)
+	assert:entity(hand)
+	assert:entity(label)
+	assert:type(opacity, T_NUM)
+	assert(hand:has("decals_shaders"), hand)
+	assert(label:has("color"), label)
+	local data = hand:get("decals_shaders").data
+	Flux.remove_by_object(data)
+	data.opacity = opacity
+	label:get("color").value[4] = opacity
+end
+
+function HandDecal.create_ui_hint_pair(world, label_text, opts)
+	assert:world(world)
+	assert:type(label_text, T_STR)
+	assert:type(opts, T_TAB)
+	assert:type(opts.id, T_STR)
+	assert:type(opts.x, T_NUM)
+	assert:type(opts.y, T_NUM)
+	assert:type_or_nil(opts.key, T_STR)
+	assert:type_or_nil(opts.label_id, T_STR)
+	assert:type_or_nil(opts.label_key, T_STR)
+	assert:type_or_nil(opts.start_hidden, T_BOO)
+	assert:type_or_nil(opts.skip, T_BOO)
+
+	local hand_opts = HandDecal.ui_hint_hand_opts(opts.x, opts.y)
+	hand_opts.id = opts.id
+	hand_opts.key = opts.key or opts.id
+	if opts.skip then
+		hand_opts.skip = true
+	end
+
+	local hand = Concord.entity(world):assemble(HandDecal.create, hand_opts)
+
+	local label_id = opts.label_id or (opts.id .. "_label")
+	local label = HandDecal.create_key_label(world, label_text, {
+		id = label_id,
+		key = opts.label_key or label_id,
+		x = opts.x,
+		y = opts.y,
+		hand_scale = HandDecal.UI_HINT_HAND_SCALE,
+		ui_element = true,
+		skip = opts.skip,
+	})
+
+	if opts.start_hidden then
+		hand:give("hidden")
+		label:give("hidden")
+	end
+
+	return hand, label
+end
 
 local DEFAULTS = {
 	scale = 0.4,
@@ -170,15 +292,14 @@ function HandDecal.set_progress(e, progress, base_opacity, label, opts)
 end
 
 function HandDecal.key_label_scale(hand_scale)
-	return hand_scale / HandDecal.SKIP_HAND_SCALE
+	return hand_scale / HandDecal.KEY_LABEL_REFERENCE_SCALE
 end
 
 function HandDecal.create_key_label(world, text, opts)
 	opts = opts or {}
 	assert:type(text, T_STR)
 
-	-- Screen-space labels always match the splash skip hint size.
-	local hand_scale = opts.hand_scale or HandDecal.SKIP_HAND_SCALE
+	local hand_scale = opts.hand_scale or HandDecal.KEY_LABEL_REFERENCE_SCALE
 	local text_scale = HandDecal.key_label_scale(hand_scale)
 	local id = opts.id or "hand_key_label"
 	local e = Concord.entity(world)

@@ -2,6 +2,10 @@ local ItemsSystem = Concord.system({
 	pool = { "item" },
 })
 
+local ITEM_DEF_IDS = {
+	Enums.item_id.lighter1,
+}
+
 local list = {
 	flashlight = {
 		car = {
@@ -33,18 +37,47 @@ function ItemsSystem:destroy_items()
 end
 
 function ItemsSystem:initialize_entities()
-	if self.e_bg and self.e_prev then
-		return
-	end
-	self.e_bg = Concord.entity(self.world)
-		:give("id", "item_preview_bg")
-		:give("sprite", "bg_inventory")
-		:give("transform", 0, 1, 1, 1, 0.5)
-		:give("color", { 1, 1, 1, 1 })
-		:give("item_preview")
+	if not self.e_bg then
+		self.e_bg = Concord.entity(self.world)
+			:give("id", "item_preview_bg")
+			:give("sprite", "bg_inventory")
+			:give("transform", 0, 1, 1, 1, 0.5)
+			:give("color", { 1, 1, 1, 1 })
+			:give("item_preview")
 
-	self.e_prev =
-		Concord.entity(self.world):give("id", "item_preview"):give("color", { 1, 1, 1, 1 }):give("item_preview")
+		self.e_prev = Concord.entity(self.world)
+			:give("id", "item_preview")
+			:give("color", { 1, 1, 1, 1 })
+			:give("item_preview")
+	end
+
+	if not self.item_defs then
+		self.item_defs = {}
+		for _, item_id in ipairs(ITEM_DEF_IDS) do
+			local assemble = Assemblages.Items[item_id]
+			if assemble then
+				self.item_defs[item_id] = Concord.entity(self.world)
+					:assemble(assemble)
+					:give("key", "item_def_" .. item_id)
+					:give("hidden")
+			end
+		end
+	end
+end
+
+function ItemsSystem:get_item_def(item_id)
+	assert:type(item_id, T_STR)
+	assert(Enums.item_id[item_id], item_id)
+	self:initialize_entities()
+	return self.item_defs[item_id]
+end
+
+function ItemsSystem:has_item_examine(item_id)
+	assert:type(item_id, T_STR)
+	assert(Enums.item_id[item_id], item_id)
+	self:initialize_entities()
+	local e = self.item_defs[item_id]
+	return e ~= nil and e:has("item_examine")
 end
 
 function ItemsSystem:create_item_preview(bg_e, item_e)

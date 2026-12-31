@@ -250,7 +250,7 @@ function Tutorial:create_hand_key_label(hand, action)
 		x = hand_pos.x,
 		y = hand_pos.y,
 		ui_element = true,
-		hand_scale = Assemblages.HandDecal.SKIP_HAND_SCALE,
+		hand_scale = Assemblages.HandDecal.KEY_LABEL_REFERENCE_SCALE,
 	})
 	local cam = self.world:getResource("camera")
 	Assemblages.HandDecal.sync_key_label(hand, self.e_hand_key_label, cam)

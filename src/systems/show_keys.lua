@@ -52,11 +52,7 @@ function ShowKeys:create_key_with_text(id, txt, key)
 	return self.keys[id], self.texts[id]
 end
 
-local SPLASH_HAND_SCALE = Assemblages.HandDecal.SPLASH_HAND_SCALE
-local SPLASH_HAND_UV_SCALE = Assemblages.HandDecal.SPLASH_HAND_UV_SCALE
-local SPLASH_HAND_MARGIN = Assemblages.HandDecal.SPLASH_HAND_MARGIN
-local SPLASH_HAND_EFFECTS = Assemblages.HandDecal.SPLASH_HAND_EFFECTS
-local SKIP_HAND_TEX = Assemblages.HandDecal.HAND_TEX
+local HandDecal = Assemblages.HandDecal
 
 local function fade_ui_color(e, duration, on_complete)
 	assert:entity(e)
@@ -74,7 +70,7 @@ function ShowKeys:sync_skip_labels()
 	if not self.skip_hand then
 		return
 	end
-	Assemblages.HandDecal.sync_key_label(self.skip_hand, self.skip_key_label)
+	HandDecal.sync_key_label(self.skip_hand, self.skip_key_label)
 end
 
 function ShowKeys:destroy_skip_hand()
@@ -100,43 +96,21 @@ function ShowKeys:show_skip()
 		wl, wt = 0, 0
 		ww, wh = GameLayout.get_game_size()
 	end
-	local hand_size = SKIP_HAND_TEX * SPLASH_HAND_SCALE
-	local half = hand_size / 2
-	local hx = wl + ww - SPLASH_HAND_MARGIN - half
-	local hy = wt + wh - SPLASH_HAND_MARGIN - half
-
-	self.skip_hand = Concord.entity(self.world):assemble(
-		Assemblages.HandDecal.create,
-		{
-			id = "skip_hand",
-			key = "skip_hand",
-			x = hx,
-			y = hy,
-			scale = SPLASH_HAND_SCALE,
-			uv_scale = SPLASH_HAND_UV_SCALE,
-			rotation = 0,
-			blood_amount = SPLASH_HAND_EFFECTS.blood_amount,
-			damage_amount = SPLASH_HAND_EFFECTS.damage_amount,
-			distort_amount = SPLASH_HAND_EFFECTS.distort_amount,
-			ui_element = true,
-			skip = true,
-		}
-	)
-	Assemblages.HandDecal.pulse_opacity(self.skip_hand, 1, 0, 0, 1)
-
-	self.skip_key_label = Assemblages.HandDecal.create_key_label(
+	local hx, hy = HandDecal.ui_hint_anchor(wl, wt, ww, wh, Enums.anchor.right)
+	self.skip_hand, self.skip_key_label = HandDecal.create_ui_hint_pair(
 		self.world,
 		string.upper(Inputs.rev_map.interact),
 		{
-			id = "skip_key_label",
-			key = "skip_key_label",
+			id = "skip_hand",
+			key = "skip_hand",
+			label_id = "skip_key_label",
+			label_key = "skip_key_label",
 			x = hx,
 			y = hy,
-			hand_scale = SPLASH_HAND_SCALE,
-			ui_element = true,
 			skip = true,
 		}
 	)
+	HandDecal.pulse_opacity(self.skip_hand, 1, 0, 0, 1)
 end
 
 function ShowKeys:fade_skip_hand(duration)
@@ -149,7 +123,7 @@ function ShowKeys:fade_skip_hand(duration)
 	self.skip_key_label = nil
 
 	if hand then
-		Assemblages.HandDecal.fade_out(hand, duration)
+		HandDecal.fade_out(hand, duration)
 	end
 	if label then
 		fade_ui_color(label, duration)

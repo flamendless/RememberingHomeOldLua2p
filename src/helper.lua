@@ -182,7 +182,7 @@ function Helper.get_ltwh(e)
 			ox = w
 		end
 		if oy == 0.5 then
-			ox = h/2
+			oy = h / 2
 		elseif oy == 1 then
 			oy = h
 		end

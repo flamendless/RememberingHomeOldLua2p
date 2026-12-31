@@ -102,6 +102,16 @@ function Inputs.get_binding_labels(map_index)
 	return labels
 end
 
+function Inputs.ui_hint_label(action)
+	assert(Enums.input[action], action)
+	if action == Enums.input.cancel then
+		return "ESC"
+	end
+	local scancode = Inputs.rev_map[action]
+	assert:type(scancode, T_STR)
+	return string.upper(format_key(scancode))
+end
+
 if DEV then
 	Inputs.dev_map = {
 		m = "play",
