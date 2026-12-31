@@ -77,10 +77,7 @@ function ItemExamine:init(world)
 	self.page_res_ids = nil
 	self.saved_caps = nil
 	self.controls = {}
-	self:init_view_entities()
-end
 
-function ItemExamine:init_view_entities()
 	local gw, gh = GameLayout.get_game_size()
 	self.e_page = Concord.entity(self.world):assemble(
 		Assemblages.ItemExamine.page,

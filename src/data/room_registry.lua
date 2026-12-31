@@ -47,10 +47,8 @@ local function build_spawn_index(nodes)
 	return spawn_index
 end
 
-function Registry.ensure_ready()
-	if Registry._ready then
-		return
-	end
+function Registry.build()
+	assert(not Registry._ready, "RoomRegistry.build() already called")
 	assert(Enums, "Enums required before room registry")
 	assert(Palette, "Palette required before room registry")
 	assert(Data and Data.Visibility, "Data.Visibility required before room registry")
@@ -106,32 +104,32 @@ function Registry.ensure_ready()
 end
 
 function Registry.get_by_state(state_id)
-	Registry.ensure_ready()
+	assert:ready(Registry._ready)
 	return Registry.by_state_id[state_id]
 end
 
 function Registry.get_by_scene(scene)
-	Registry.ensure_ready()
+	assert:ready(Registry._ready)
 	return Registry.by_scene[scene]
 end
 
 function Registry.get_node(state_id)
-	Registry.ensure_ready()
+	assert:ready(Registry._ready)
 	return Registry.nodes[state_id]
 end
 
 function Registry.get_spawn_index()
-	Registry.ensure_ready()
+	assert:ready(Registry._ready)
 	return Registry.spawn_index
 end
 
 function Registry.get_lights(state_id)
-	Registry.ensure_ready()
+	assert:ready(Registry._ready)
 	return Registry.lights_by_state[state_id]
 end
 
 function Registry.get_events(scene)
-	Registry.ensure_ready()
+	assert:ready(Registry._ready)
 	return Registry.events_by_scene[scene]
 end
 

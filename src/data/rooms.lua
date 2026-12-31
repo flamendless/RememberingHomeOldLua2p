@@ -2,18 +2,13 @@ local Rooms = class({
 	name = "Rooms",
 })
 
-local function registry()
-	Data.RoomRegistry.ensure_ready()
-	return Data.RoomRegistry
-end
-
 function Rooms.get_nodes()
-	return registry().nodes
+	return Data.RoomRegistry.nodes
 end
 
 function Rooms.get_node(room_id)
 	assert:type(room_id, T_STR)
-	return registry().get_node(room_id)
+	return Data.RoomRegistry.get_node(room_id)
 end
 
 function Rooms.get_bounds(room_id)
@@ -116,7 +111,7 @@ function Rooms.get_next(current_id, door_id)
 end
 
 function Rooms.get_spawn(current_id, prev_id)
-	local spawn_index = registry().get_spawn_index()
+	local spawn_index = Data.RoomRegistry.get_spawn_index()
 	local t = assert(spawn_index[current_id], "No spawn data for current_id " .. tostring(current_id))
 	local d = t[prev_id] or t.default
 	assert(d, "No spawn data given current_id " .. tostring(current_id) .. " and prev_id " .. tostring(prev_id))
@@ -130,13 +125,13 @@ end
 
 function Rooms.get_default_spawn(room_id)
 	assert:type(room_id, T_STR)
-	local t = assert(registry().get_spawn_index()[room_id], "No spawn data for room_id " .. tostring(room_id))
+	local t = assert(Data.RoomRegistry.get_spawn_index()[room_id], "No spawn data for room_id " .. tostring(room_id))
 	return t.default
 end
 
 function Rooms.get_lights(state_id)
 	assert:type(state_id, T_STR)
-	return registry().get_lights(state_id)
+	return Data.RoomRegistry.get_lights(state_id)
 end
 
 function Rooms.get_light_y(room_id, group_key, index)

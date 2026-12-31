@@ -65,10 +65,9 @@ function Shed:sound_preset(key)
 	return key
 end
 
-function Shed:ensure_generator_running_sound()
-	if not self.e_generator or not Save.data.shed_generator.on then
-		return
-	end
+function Shed:start_generator_running_sound()
+	assert:entity(self.e_generator)
+	assert(Save.data.shed_generator.on, "generator must be on")
 	Sfx.emit_play(self.world, self:sound_preset("generator_running"), {
 		entity = self.e_generator,
 	})
@@ -88,11 +87,12 @@ SceneBootstrap.define_interior_state(Shed, Enums.game_state.Shed, {
 			end
 		end
 		self.e_generator = self.world:getEntityByKey("generator")
-		self:ensure_generator_running_sound()
 	end,
 	on_player = function(self, e_player)
 		self.e_player = e_player
-		self:ensure_generator_running_sound()
+		if Save.data.shed_generator.on then
+			self:start_generator_running_sound()
+		end
 
 		local bag = Session.take("tutorial")
 		local tutorial = self.world:getSystem(ECS.get_system_class("tutorial"))
@@ -158,7 +158,7 @@ function Shed:ev_generator_start_success(e_player, _e_gen)
 	self.world:emit("screen_shake", 0.45, 3)
 	self:power_on_shed_lights()
 	self.world:emit("on_shed_generator_started")
-	self:ensure_generator_running_sound()
+	self:start_generator_running_sound()
 end
 
 function Shed:ev_interact_shed_generator(e_player, e_gen)

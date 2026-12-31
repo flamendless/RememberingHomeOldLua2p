@@ -127,6 +127,13 @@ function assert:source(s, msg, stack_level)
 	return s
 end
 
+function assert:ready(ready, msg, stack_level)
+	if not ready then
+		error(("assertion failed: not initialized %s"):format(_extra(msg)), 2 + (stack_level or 0))
+	end
+	return ready
+end
+
 if not DEV and not TEST.mode then
 	assert:nop()
 end
@@ -231,7 +238,7 @@ LoadingScreen = require("loading_screen")
 Notes = require("notes")
 BloodHighlight = require("blood_highlight")
 Palette = require("palette")
-Data.RoomRegistry.ensure_ready()
+Data.RoomRegistry.build()
 Preloader = require("preloader")
 Resources = require("resources")
 Save = require("save")
