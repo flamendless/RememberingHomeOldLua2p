@@ -133,11 +133,17 @@ function ItemExamine:set_control_hint(h_anchor, visible, label_text)
 		set_hint_label_text(label, label_text)
 		hand:remove("hidden")
 		label:remove("hidden")
-		HandDecal.set_ui_hint_opacity(hand, label, 1)
+		local drift = HandDecal.UI_HINT.item_examine
+		HandDecal.start_ui_hint_anim(
+			hand,
+			drift.drift_speed,
+			drift.drift_amount,
+			drift.damage_drift_amount
+		)
 	else
 		hand:give("hidden")
 		label:give("hidden")
-		HandDecal.set_ui_hint_opacity(hand, label, 0)
+		HandDecal.stop_ui_hint_anim(hand, label)
 	end
 end
 

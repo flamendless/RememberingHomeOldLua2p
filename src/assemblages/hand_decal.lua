@@ -3,14 +3,21 @@ local HandDecal = {}
 HandDecal.HAND_TEX = 64
 HandDecal.FRAME_COUNT = 6
 HandDecal.KEY_LABEL_REFERENCE_SCALE = 0.85
-HandDecal.UI_HINT_HAND_SCALE = 1.05
-HandDecal.UI_HINT_UV_SCALE = 1.0
-HandDecal.UI_HINT_MARGIN = 20
-HandDecal.UI_HINT_BELOW_GAP = 16
-HandDecal.UI_HINT_EFFECTS = {
-	blood_amount = 0.65,
-	damage_amount = 0.5,
-	distort_amount = 0.6,
+HandDecal.UI_HINT = {
+	hand_scale = 1.05,
+	uv_scale = 1.0,
+	margin = 20,
+	below_gap = 16,
+	effects = {
+		blood_amount = 0.65,
+		damage_amount = 0.5,
+		distort_amount = 0.6,
+	},
+	item_examine = {
+		drift_speed = 5.6,
+		drift_amount = 0.21,
+		damage_drift_amount = 0.4,
+	},
 }
 HandDecal.KEY_LABEL_OFFSET = { x = 3, y = 5 }
 
@@ -20,12 +27,12 @@ function HandDecal.ui_hint_hand_opts(x, y)
 	return {
 		x = x,
 		y = y,
-		scale = HandDecal.UI_HINT_HAND_SCALE,
-		uv_scale = HandDecal.UI_HINT_UV_SCALE,
+		scale = HandDecal.UI_HINT.hand_scale,
+		uv_scale = HandDecal.UI_HINT.uv_scale,
 		rotation = 0,
-		blood_amount = HandDecal.UI_HINT_EFFECTS.blood_amount,
-		damage_amount = HandDecal.UI_HINT_EFFECTS.damage_amount,
-		distort_amount = HandDecal.UI_HINT_EFFECTS.distort_amount,
+		blood_amount = HandDecal.UI_HINT.effects.blood_amount,
+		damage_amount = HandDecal.UI_HINT.effects.damage_amount,
+		distort_amount = HandDecal.UI_HINT.effects.distort_amount,
 		ui_element = true,
 	}
 end
@@ -42,15 +49,15 @@ function HandDecal.ui_hint_anchor(wl, wt, ww, wh, h_anchor)
 			or h_anchor == Enums.anchor.right,
 		h_anchor
 	)
-	local half = HandDecal.HAND_TEX * HandDecal.UI_HINT_HAND_SCALE * 0.5
-	local y = wt + wh - HandDecal.UI_HINT_MARGIN - half
+	local half = HandDecal.HAND_TEX * HandDecal.UI_HINT.hand_scale * 0.5
+	local y = wt + wh - HandDecal.UI_HINT.margin - half
 	local x
 	if h_anchor == Enums.anchor.left then
-		x = wl + HandDecal.UI_HINT_MARGIN + half
+		x = wl + HandDecal.UI_HINT.margin + half
 	elseif h_anchor == Enums.anchor.center then
 		x = wl + ww * 0.5
 	else
-		x = wl + ww - HandDecal.UI_HINT_MARGIN - half
+		x = wl + ww - HandDecal.UI_HINT.margin - half
 	end
 	return x, y
 end
@@ -68,8 +75,8 @@ function HandDecal.ui_hint_below_rect(lx, ly, lw, lh, h_anchor, gap)
 			or h_anchor == Enums.anchor.right,
 		h_anchor
 	)
-	gap = gap or HandDecal.UI_HINT_BELOW_GAP
-	local half = HandDecal.HAND_TEX * HandDecal.UI_HINT_HAND_SCALE * 0.5
+	gap = gap or HandDecal.UI_HINT.below_gap
+	local half = HandDecal.HAND_TEX * HandDecal.UI_HINT.hand_scale * 0.5
 	local y = ly + lh + gap + half
 	local x
 	if h_anchor == Enums.anchor.left then
@@ -92,6 +99,65 @@ function HandDecal.set_ui_hint_opacity(hand, label, opacity)
 	Flux.remove_by_object(data)
 	data.opacity = opacity
 	label:get("color").value[4] = opacity
+end
+
+function HandDecal.tick_ui_hint_shader(hand)
+	assert:entity(hand)
+	assert(hand:has("decals_shaders") and hand:has("ui_hint_anim"), hand)
+	local anim = hand:get("ui_hint_anim")
+	local data = hand:get("decals_shaders").data
+	local t = data.time
+	local speed = anim.drift_speed
+	local blood_amp = anim.drift_amount
+	local damage_amp = anim.damage_drift_amount
+	local base = HandDecal.UI_HINT.effects
+	data.blood_amount = math.min(
+		1,
+		math.max(0, base.blood_amount * (1 + blood_amp * math.sin(t * speed)))
+	)
+	data.damage_amount = math.min(
+		1,
+		math.max(0, base.damage_amount * (1 + damage_amp * math.sin(t * speed + 0.9)))
+	)
+end
+
+function HandDecal.start_ui_hint_anim(hand, drift_speed, drift_amount, damage_drift_amount)
+	assert:entity(hand)
+	assert:type_or_nil(drift_speed, T_NUM)
+	assert:type_or_nil(drift_amount, T_NUM)
+	assert:type_or_nil(damage_drift_amount, T_NUM)
+	assert(hand:has("decals_shaders"), hand)
+	if hand:has("ui_hint_anim") then
+		return
+	end
+	if drift_speed == nil and drift_amount == nil and damage_drift_amount == nil then
+		hand:give("ui_hint_anim")
+	else
+		hand:give("ui_hint_anim", drift_speed, drift_amount, damage_drift_amount)
+	end
+	local data = hand:get("decals_shaders").data
+	Flux.remove_by_object(data)
+	data.opacity = 1
+end
+
+function HandDecal.stop_ui_hint_anim(hand, label)
+	assert:entity(hand)
+	if label ~= nil then
+		assert:entity(label)
+	end
+	assert(hand:has("decals_shaders"), hand)
+	hand:remove("ui_hint_anim")
+	local data = hand:get("decals_shaders").data
+	Flux.remove_by_object(data)
+	data.opacity = 0
+	data.frame = 1
+	local base = HandDecal.UI_HINT.effects
+	data.blood_amount = base.blood_amount
+	data.damage_amount = base.damage_amount
+	data.distort_amount = base.distort_amount
+	if label and label:has("color") then
+		label:get("color").value[4] = 0
+	end
 end
 
 function HandDecal.create_ui_hint_pair(world, label_text, opts)
@@ -122,7 +188,7 @@ function HandDecal.create_ui_hint_pair(world, label_text, opts)
 		key = opts.label_key or label_id,
 		x = opts.x,
 		y = opts.y,
-		hand_scale = HandDecal.UI_HINT_HAND_SCALE,
+		hand_scale = HandDecal.UI_HINT.hand_scale,
 		ui_element = true,
 		skip = opts.skip,
 	})

@@ -110,7 +110,7 @@ function ShowKeys:show_skip()
 			skip = true,
 		}
 	)
-	HandDecal.pulse_opacity(self.skip_hand, 1, 0, 0, 1)
+	HandDecal.start_ui_hint_anim(self.skip_hand)
 end
 
 function ShowKeys:fade_skip_hand(duration)

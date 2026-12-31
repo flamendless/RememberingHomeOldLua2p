@@ -110,6 +110,9 @@ function Decals.update(dt, e)
 		local c_decals = e:get("decals")
 		if c_decals.kind == Enums.decals.hand then
 			c_decals_shaders.data.time = c_decals_shaders.data.time + dt
+			if e:has("ui_hint_anim") then
+				Assemblages.HandDecal.tick_ui_hint_shader(e)
+			end
 		end
 		Decals.send_uniforms(e)
 	end
