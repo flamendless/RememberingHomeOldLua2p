@@ -72,13 +72,12 @@ function Preloader.load(data, userdata, container, on_complete)
 			if data_type == "Image" then
 				local tt = pdata:getTextureType()
 				pdata:setFilter(Enums.texture_filter.nearest, Enums.texture_filter.nearest)
-				local rb = Enums.resource_bucket
 				if tt == "array" then
-					assert:type(container[rb.array_images], T_TAB)
-					container[rb.array_images][pid] = pdata
+					assert:type(container[Enums.resource_bucket.array_images], T_TAB)
+					container[Enums.resource_bucket.array_images][pid] = pdata
 				end
-				assert:type(container[rb.images], T_TAB)
-				container[rb.images][pid] = pdata
+				assert:type(container[Enums.resource_bucket.images], T_TAB)
+				container[Enums.resource_bucket.images][pid] = pdata
 			elseif data_type == "ImageData" then
 				assert:type(container[Enums.resource_bucket.image_data], T_TAB)
 				container[Enums.resource_bucket.image_data][pid] = pdata

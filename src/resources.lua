@@ -23,9 +23,12 @@ function Resources.get_meta(key)
 	assert(src, "key " .. key .. " is invalid")
 	local t = tablex.copy(src)
 
-	local rb = Enums.resource_bucket
-	t[rb.images] = tablex.append({}, src[rb.images], src[rb.array_images])
-	t[rb.array_images] = nil
+	t[Enums.resource_bucket.images] = tablex.append(
+		{},
+		src[Enums.resource_bucket.images],
+		src[Enums.resource_bucket.array_images]
+	)
+	t[Enums.resource_bucket.array_images] = nil
 
 	return t
 end
@@ -43,9 +46,8 @@ end
 
 function Resources.copy_array_images(resources)
 	assert:type(resources, T_TAB)
-	local rb = Enums.resource_bucket
-	for k, v in pairs(resources[rb.array_images]) do
-		resources[rb.images][k] = v
+	for k, v in pairs(resources[Enums.resource_bucket.array_images]) do
+		resources[Enums.resource_bucket.images][k] = v
 	end
 end
 

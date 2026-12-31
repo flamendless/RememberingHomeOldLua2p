@@ -40,8 +40,6 @@ function GameStatesSystem:load_game()
 end
 
 if DEV then
-	local states = Enums.ordered.game_state
-
 	function GameStatesSystem:debug_update(dt)
 	assert:type(dt, T_NUM)
 		if not self.debug_show then
@@ -53,7 +51,7 @@ if DEV then
 			ConstrainPosition = GameLayout.active(),
 		})
 		if Slab.BeginComboBox("cb_gs", { Selected = self.world.current_id }) then
-			for _, v in ipairs(states) do
+			for _, v in ipairs(Enums.ordered.game_state) do
 				if Slab.TextSelectable(v) then
 					self:switch_state(v, 1.5, 0.5)
 					break
@@ -73,8 +71,8 @@ if DEV then
 			Fade.set_alpha(0)
 		else
 			local i = tonumber(key)
-			if i and i >= 1 and i <= (#states - 2) then
-				self:switch_state(states[i + 2], 0)
+			if i and i >= 1 and i <= (#Enums.ordered.game_state - 2) then
+				self:switch_state(Enums.ordered.game_state[i + 2], 0)
 			end
 		end
 	end

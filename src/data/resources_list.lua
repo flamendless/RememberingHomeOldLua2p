@@ -1,5 +1,4 @@
 local ResourcesList = {}
-local G = Enums.game_state
 
 local fnt_common = {
 	{ "ui",       "res/fonts/Jamboree.ttf",     32, "default" },
@@ -65,7 +64,7 @@ local sfx_common = {
 	{ "house_scream",      "res/audio/sfx/house_scream.ogg" },
 }
 
-ResourcesList[G.Splash] = {
+ResourcesList[Enums.game_state.Splash] = {
 	[Enums.resource_bucket.images] = {
 		{ "flamendless_logo", "res/images/splash/flamendless_logo.png" },
 		{ "sheet_wits",       "res/images/splash/sheet_wits.png" },
@@ -80,7 +79,7 @@ ResourcesList[G.Splash] = {
 	},
 }
 
-ResourcesList[G.Menu] = {
+ResourcesList[Enums.game_state.Menu] = {
 	[Enums.resource_bucket.images] = {
 		{ "bg_door",     "res/images/menu/bg_door.png" },
 		{ "bg_hallway",  "res/images/menu/bg_hallway.png" },
@@ -101,7 +100,7 @@ ResourcesList[G.Menu] = {
 	},
 }
 
-ResourcesList[G.Intro] = {
+ResourcesList[Enums.game_state.Intro] = {
 	[Enums.resource_bucket.images] = {
 		{ "intro",     "res/images/intro/bg.png" },
 		{ "intro_gen", "res/images/intro/bg_gen.png" },
@@ -128,7 +127,7 @@ ResourcesList[G.Intro] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.Outside] = {
+ResourcesList[Enums.game_state.Outside] = {
 	[Enums.resource_bucket.images] = {
 		{ "rain_drop",        "res/images/rain/rain_drop.png" },
 		{ "rain_drop2",       "res/images/rain/rain_drop2.png" },
@@ -172,7 +171,7 @@ ResourcesList[G.Outside] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.Shed] = {
+ResourcesList[Enums.game_state.Shed] = {
 	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
@@ -205,7 +204,7 @@ ResourcesList[G.Shed] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.StorageRoom] = {
+ResourcesList[Enums.game_state.StorageRoom] = {
 	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
@@ -237,7 +236,7 @@ ResourcesList[G.StorageRoom] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.UtilityRoom] = {
+ResourcesList[Enums.game_state.UtilityRoom] = {
 	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
@@ -270,7 +269,7 @@ ResourcesList[G.UtilityRoom] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.Kitchen] = {
+ResourcesList[Enums.game_state.Kitchen] = {
 	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
@@ -302,7 +301,7 @@ ResourcesList[G.Kitchen] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.LivingRoom] = {
+ResourcesList[Enums.game_state.LivingRoom] = {
 	[Enums.resource_bucket.images] = {
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
 		{ "bg_desc",          "res/images/inventory_notes/bg_desc.png" },
@@ -332,16 +331,16 @@ ResourcesList[G.LivingRoom] = {
 	},
 	[Enums.resource_bucket.sources] = sfx_common,
 }
-ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
-	ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images],
+ResourcesList[Enums.game_state.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
+	ResourcesList[Enums.game_state.LivingRoom][Enums.resource_bucket.array_images],
 	player
 )
-ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
-	ResourcesList[G.LivingRoom][Enums.resource_bucket.array_images],
+ResourcesList[Enums.game_state.LivingRoom][Enums.resource_bucket.array_images] = tablex.append(
+	ResourcesList[Enums.game_state.LivingRoom][Enums.resource_bucket.array_images],
 	enemy
 )
 
-ResourcesList[G.Office1] = {
+ResourcesList[Enums.game_state.Office1] = {
 	[Enums.resource_bucket.images] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
@@ -367,7 +366,7 @@ ResourcesList[G.Office1] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.Office2] = {
+ResourcesList[Enums.game_state.Office2] = {
 	[Enums.resource_bucket.images] = {
 		{ "atlas_keys",       "res/ui/atlas_keys.png" },
 		{ "bg_inventory",     "res/images/inventory_notes/bg_inventory.png" },
@@ -394,7 +393,7 @@ ResourcesList[G.Office2] = {
 	[Enums.resource_bucket.sources] = sfx_common,
 }
 
-ResourcesList[G.TotallyDarkRoom] = ResourcesList[G.LivingRoom]
+ResourcesList[Enums.game_state.TotallyDarkRoom] = ResourcesList[Enums.game_state.LivingRoom]
 
 if DEV then
 	local sfx_ids = {}

@@ -1,12 +1,10 @@
 local get_dt = love.timer.getDelta
 local lm_random = love.math.random
 
-local bt_enemy = Enums.bt.enemy
-
 local function set_node(e, tag)
 	assert(e.__isEntity and e:has("behavior_tree"), e)
 	assert:type(tag, T_STR)
-	e:get("behavior_tree").current_node = bt_enemy[tag]
+	e:get("behavior_tree").current_node = Enums.bt.enemy[tag]
 end
 
 local function set_node_bt(e, tag)
@@ -193,9 +191,9 @@ local function caught_other(world, e)
 	assert:world(world)
 	assert(e.__isEntity and e:has("behavior_tree"), e)
 	return Beehive.Sequence({
-		is_current_node_bt(e, bt_enemy.chase, bt_enemy.walk, bt_enemy.caught_other),
+		is_current_node_bt(e, Enums.bt.enemy.chase, Enums.bt.enemy.walk, Enums.bt.enemy.caught_other),
 		has_collide_with,
-		set_node_bt(e, bt_enemy.caught_other),
+		set_node_bt(e, Enums.bt.enemy.caught_other),
 		skip_collider_update,
 	})
 end
@@ -204,10 +202,10 @@ local function lean_return_back(world, e)
 	assert:world(world)
 	assert(e.__isEntity and e:has("behavior_tree"), e)
 	return Beehive.Sequence({
-		is_current_anim_bt(e, bt_enemy.lean_back),
+		is_current_anim_bt(e, Enums.bt.enemy.lean_back),
 		Beehive.Invert(is_other_behind),
-		set_node_bt(e, bt_enemy.lean_return_back),
-		is_current_anim_done_bt(e, bt_enemy.lean_return_back),
+		set_node_bt(e, Enums.bt.enemy.lean_return_back),
+		is_current_anim_done_bt(e, Enums.bt.enemy.lean_return_back),
 		Beehive.Fail,
 	})
 end
@@ -217,7 +215,7 @@ local function lean_back(world, e)
 	assert(e.__isEntity and e:has("behavior_tree"), e)
 	return Beehive.Sequence({
 		is_other_behind,
-		set_node_bt(e, bt_enemy.lean_back),
+		set_node_bt(e, Enums.bt.enemy.lean_back),
 	})
 end
 
@@ -229,7 +227,7 @@ local function chase(world, e)
 		random({
 			chase_other,
 		}),
-		set_node_bt(e, bt_enemy.chase),
+		set_node_bt(e, Enums.bt.enemy.chase),
 	})
 end
 
@@ -250,8 +248,8 @@ local function wait(world, e)
 	return Beehive.Sequence({
 		wait_random_bt(e, min, max),
 		random_bt({
-			set_node_bt(e, bt_enemy.idle),
-			set_node_bt(e, bt_enemy.walk),
+			set_node_bt(e, Enums.bt.enemy.idle),
+			set_node_bt(e, Enums.bt.enemy.walk),
 		}),
 	})
 end

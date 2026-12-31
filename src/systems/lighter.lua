@@ -19,38 +19,35 @@ local WALK_LIGHTER_BOB_DOWN = { [1] = true, [5] = true }
 local WALK_EXTINGUISH_GRACE = 0.5
 local WALK_EXTINGUISH_INTERVAL = 0.45
 
-local FT = Enums.lighter_fuel_tier
-local SI = Enums.lighter_spark_intensity
-
 local WALK_EXTINGUISH_CHANCE = {
-	[FT.full] = 0.15,
-	[FT.medium] = 0.25,
-	[FT.low] = 0.35,
-	[FT.critical] = 0.50,
+	[Enums.lighter_fuel_tier.full] = 0.15,
+	[Enums.lighter_fuel_tier.medium] = 0.25,
+	[Enums.lighter_fuel_tier.low] = 0.35,
+	[Enums.lighter_fuel_tier.critical] = 0.50,
 }
 
 local IGNITION_SEQUENCES = {
-	[FT.full] = {
+	[Enums.lighter_fuel_tier.full] = {
 		{ at = 0, sfx = Enums.sfx.lighter_click },
 		{ at = 0.08, sfx = Enums.sfx.lighter_on, ignite = true },
 	},
-	[FT.medium] = {
+	[Enums.lighter_fuel_tier.medium] = {
 		{ at = 0, sfx = Enums.sfx.lighter_click },
 		{ at = 0.08, sfx = Enums.sfx.lighter_on, ignite = true },
 	},
-	[FT.low] = {
+	[Enums.lighter_fuel_tier.low] = {
 		{ at = 0, sfx = Enums.sfx.lighter_click },
 		{ at = 0.25, sfx = Enums.sfx.lighter_click },
 		{ at = 0.45, sfx = Enums.sfx.lighter_on, ignite = true },
 	},
-	[FT.critical] = {
+	[Enums.lighter_fuel_tier.critical] = {
 		{ at = 0, sfx = Enums.sfx.lighter_click },
 		{ at = 0.12, sfx = Enums.sfx.lighter_click },
 		{ at = 0.25, sfx = Enums.sfx.lighter_spark },
 		{ at = 0.40, sfx = Enums.sfx.lighter_click },
 		{ at = 0.55, sfx = Enums.sfx.lighter_on, ignite = true },
 	},
-	[FT.empty] = {
+	[Enums.lighter_fuel_tier.empty] = {
 		{ at = 0, sfx = Enums.sfx.lighter_click },
 		{ at = 0.12, sfx = Enums.sfx.lighter_click },
 		{ at = 0.25, sfx = Enums.sfx.lighter_spark },
@@ -205,7 +202,7 @@ function Lighter:update_walk_extinguish(dt)
 	self.walk_extinguish_roll = self.walk_extinguish_roll - WALK_EXTINGUISH_INTERVAL
 
 	local tier = self:resolve_fuel_tier()
-	local chance = WALK_EXTINGUISH_CHANCE[tier and tier.id or FT.full]
+	local chance = WALK_EXTINGUISH_CHANCE[tier and tier.id or Enums.lighter_fuel_tier.full]
 	if not chance then
 		return
 	end
@@ -299,7 +296,7 @@ function Lighter:emit_sparks_at_wick(intensity)
 	local dir = self.e_player:get("body").dir
 	local color = self:get_spark_tier_color()
 
-	if intensity == SI.strong then
+	if intensity == Enums.lighter_spark_intensity.strong then
 		self.sparks:burst_strong(x, y, dir, color)
 	else
 		self.sparks:burst_subtle(x, y, dir, color)
@@ -311,7 +308,7 @@ function Lighter:emit_instability_sparks()
 		return
 	end
 
-	self:emit_sparks_at_wick(SI.strong)
+	self:emit_sparks_at_wick(Enums.lighter_spark_intensity.strong)
 end
 
 function Lighter:try_emit_pending_spark(frame)
@@ -329,11 +326,11 @@ end
 
 function Lighter:queue_ignition_spark(sfx)
 	if sfx == Enums.sfx.lighter_spark then
-		self.pending_ignition_spark = SI.strong
+		self.pending_ignition_spark = Enums.lighter_spark_intensity.strong
 		Log.debug("lighter spark queued", self.pending_ignition_spark)
 	elseif sfx == Enums.sfx.lighter_click then
-		if self.pending_ignition_spark ~= SI.strong then
-			self.pending_ignition_spark = SI.subtle
+		if self.pending_ignition_spark ~= Enums.lighter_spark_intensity.strong then
+			self.pending_ignition_spark = Enums.lighter_spark_intensity.subtle
 		end
 		Log.debug("lighter spark queued", self.pending_ignition_spark)
 	end
@@ -355,7 +352,7 @@ function Lighter:start_ignition(tier_id)
 	assert:type(tier_id, T_STR)
 	self.ignition_complete = false
 	self.ignition_timer = 0
-	self.ignition_steps = IGNITION_SEQUENCES[tier_id] or IGNITION_SEQUENCES[FT.full]
+	self.ignition_steps = IGNITION_SEQUENCES[tier_id] or IGNITION_SEQUENCES[Enums.lighter_fuel_tier.full]
 	self.ignition_step_idx = 1
 	self.pending_ignition_spark = nil
 end
@@ -429,18 +426,18 @@ function Lighter:update_instability(dt)
 		return
 	end
 
-	if tier.id == FT.full then
+	if tier.id == Enums.lighter_fuel_tier.full then
 		return
-	elseif tier.id == FT.medium then
+	elseif tier.id == Enums.lighter_fuel_tier.medium then
 		instability.next_roll = 0.5 + love.math.random() * 0.5
 		self:trigger_flicker_boost()
-	elseif tier.id == FT.low then
+	elseif tier.id == Enums.lighter_fuel_tier.low then
 		instability.next_roll = 0.4 + love.math.random() * 0.8
 		self:trigger_flicker_boost()
 		if love.math.random() < 0.4 then
 			instability.shrink_timer = 0.15
 		end
-	elseif tier.id == FT.critical then
+	elseif tier.id == Enums.lighter_fuel_tier.critical then
 		instability.next_roll = 0.2 + love.math.random() * 0.5
 		self:trigger_flicker_boost()
 		local roll = love.math.random()
@@ -471,12 +468,12 @@ function Lighter:anim_open_lighter(e_player)
 	if not flame_health or flame_health.health <= 0 then
 		self.pending_ignition_spark = nil
 		self.pause_open_at_frame = EMPTY_OPEN_FRAME
-		self:start_ignition(FT.empty)
+		self:start_ignition(Enums.lighter_fuel_tier.empty)
 		return
 	end
 
 	local tier = self:resolve_fuel_tier()
-	local tier_id = tier and tier.id or FT.full
+	local tier_id = tier and tier.id or Enums.lighter_fuel_tier.full
 	self.pending_ignition_spark = nil
 	self:start_ignition(tier_id)
 end

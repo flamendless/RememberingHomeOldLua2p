@@ -21,14 +21,13 @@ function GameStates.after(delay, fn)
 end
 
 function GameStates.preload()
-	local rb = Enums.resource_bucket
 	local resources = {
 		atlas = {},
-		[rb.images] = {},
-		[rb.image_data] = {},
-		[rb.array_images] = {},
-		[rb.fonts] = {},
-		[rb.sources] = {},
+		[Enums.resource_bucket.images] = {},
+		[Enums.resource_bucket.image_data] = {},
+		[Enums.resource_bucket.array_images] = {},
+		[Enums.resource_bucket.fonts] = {},
+		[Enums.resource_bucket.sources] = {},
 	}
 	local list = Resources.get_meta(GameStates.current_id)
 

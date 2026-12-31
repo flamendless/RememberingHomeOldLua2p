@@ -18,18 +18,17 @@ function SceneBootstrap.set_player_caps(world, e_player, caps)
 	if not caps then
 		return
 	end
-	local cap = Enums.player_cap
 	if caps.move ~= nil then
-		world:emit("toggle_component", e_player, cap.can_move, caps.move)
+		world:emit("toggle_component", e_player, Enums.player_cap.can_move, caps.move)
 	end
 	if caps.interact ~= nil then
-		world:emit("toggle_component", e_player, cap.can_interact, caps.interact)
+		world:emit("toggle_component", e_player, Enums.player_cap.can_interact, caps.interact)
 	end
 	if caps.run ~= nil then
-		world:emit("toggle_component", e_player, cap.can_run, caps.run)
+		world:emit("toggle_component", e_player, Enums.player_cap.can_run, caps.run)
 	end
 	if caps.lighter ~= nil then
-		world:emit("toggle_component", e_player, cap.can_lighter, caps.lighter)
+		world:emit("toggle_component", e_player, Enums.player_cap.can_lighter, caps.lighter)
 	end
 end
 

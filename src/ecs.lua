@@ -1,7 +1,5 @@
 local ECS = {}
 
-local G = Enums.game_state
-
 local components = {}
 Concord.utils.loadNamespace("components", components)
 
@@ -12,7 +10,7 @@ local states = {}
 Concord.utils.loadNamespace("states", states)
 
 local state_systems = {}
-state_systems[G.Splash] = {
+state_systems[Enums.game_state.Splash] = {
 	"animation",
 	"color",
 	"show_keys",
@@ -25,7 +23,7 @@ state_systems[G.Splash] = {
 	"atlas",
 }
 
-state_systems[G.Menu] = {
+state_systems[Enums.game_state.Menu] = {
 	"animation",
 	"bounding_box",
 	"click",
@@ -43,7 +41,7 @@ state_systems[G.Menu] = {
 	"list",
 }
 
-state_systems[G.Intro] = {
+state_systems[Enums.game_state.Intro] = {
 	"animation",
 	"atlas",
 	"camera",
@@ -66,7 +64,7 @@ state_systems[G.Intro] = {
 	"room",
 }
 
-state_systems[G.Outside] = {
+state_systems[Enums.game_state.Outside] = {
 	"animation",
 	"animation_sync",
 	"atlas",
@@ -115,7 +113,7 @@ state_systems[G.Outside] = {
 	"atmospheric_specs",
 }
 
-state_systems[G.Shed] = {
+state_systems[Enums.game_state.Shed] = {
 	"animation",
 	"animation_sync",
 	"atlas",
@@ -164,7 +162,7 @@ state_systems[G.Shed] = {
 	"visibility",
 }
 
-state_systems[G.StorageRoom] = {
+state_systems[Enums.game_state.StorageRoom] = {
 	"animation",
 	"animation_sync",
 	"atlas",
@@ -215,7 +213,7 @@ state_systems[G.StorageRoom] = {
 	"light_wind_pass",
 }
 
-state_systems[G.UtilityRoom] = {
+state_systems[Enums.game_state.UtilityRoom] = {
 	"animation",
 	"animation_sync",
 	"atlas",
@@ -263,7 +261,7 @@ state_systems[G.UtilityRoom] = {
 	"light_wind_pass",
 }
 
-state_systems[G.Kitchen] = {
+state_systems[Enums.game_state.Kitchen] = {
 	"animation",
 	"animation_sync",
 	"atlas",
@@ -311,7 +309,7 @@ state_systems[G.Kitchen] = {
 	"light_wind_pass",
 }
 
-state_systems[G.LivingRoom] = {
+state_systems[Enums.game_state.LivingRoom] = {
 	"animation",
 	"animation_sync",
 	"atlas",
@@ -359,9 +357,9 @@ state_systems[G.LivingRoom] = {
 	"light_wind_pass",
 	"visibility",
 }
-state_systems[G.TotallyDarkRoom] = state_systems[G.LivingRoom]
+state_systems[Enums.game_state.TotallyDarkRoom] = state_systems[Enums.game_state.LivingRoom]
 
-state_systems[G.Office1] = {
+state_systems[Enums.game_state.Office1] = {
 	"tween",
 	"animation",
 	"animation_sync",
@@ -411,7 +409,7 @@ state_systems[G.Office1] = {
 	"light_wind_pass",
 }
 
-state_systems[G.Office2] = tablex.copy(state_systems[G.Office1])
+state_systems[Enums.game_state.Office2] = tablex.copy(state_systems[Enums.game_state.Office1])
 
 local unpausable_list = {
 	"pause",
